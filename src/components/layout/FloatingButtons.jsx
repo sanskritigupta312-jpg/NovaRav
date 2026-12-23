@@ -36,7 +36,7 @@ export default function FloatingButtons() {
 
         <a
           href={callHref}
-          aria-label="Call MarketMinds"
+          aria-label="Call Novarav"
           className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold-gradient text-ink shadow-[0_8px_24px_-6px_rgba(201,162,39,0.6)] transition-transform duration-300 hover:scale-105 active:scale-95"
         >
           <span className="absolute inset-0 rounded-full bg-gold-500 animate-ping opacity-30" />
@@ -68,7 +68,7 @@ export default function FloatingButtons() {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat with MarketMinds on WhatsApp"
+          aria-label="Chat with Novarav on WhatsApp"
           className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_-6px_rgba(37,211,102,0.6)] transition-transform duration-300 hover:scale-105 active:scale-95"
         >
           <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-30" />

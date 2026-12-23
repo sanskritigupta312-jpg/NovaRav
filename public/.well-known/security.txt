@@ -1,4 +1,4 @@
-# Security policy for MarketMinds
+# Security policy for Novarav
 # https://market-minds-phi.vercel.app/.well-known/security.txt
 
 Contact: mailto:marketmindsenquiry@gmail.com

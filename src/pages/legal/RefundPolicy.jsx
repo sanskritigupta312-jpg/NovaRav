@@ -213,7 +213,7 @@ export default function RefundPolicy() {
                 <div className="space-y-2">
                   <h3 className="text-sm font-semibold text-charcoal dark:text-ivory">Non-Refundable Media Disbursements</h3>
                   <p className="text-xs leading-relaxed text-charcoal-muted dark:text-ivory-muted">
-                    Media spends paid directly to advertising networks (Google Ads, Meta Ads, LinkedIn Campaign Manager), custom domain registrations, and third-party SaaS licenses are paid directly to those respective vendors and cannot be refunded by MarketMinds under any circumstance.
+                    Media spends paid directly to advertising networks (Google Ads, Meta Ads, LinkedIn Campaign Manager), custom domain registrations, and third-party SaaS licenses are paid directly to those respective vendors and cannot be refunded by Novarav under any circumstance.
                   </p>
                 </div>
               </div>

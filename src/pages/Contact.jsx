@@ -10,7 +10,7 @@ export default function Contact() {
     <PageTransition>
       <Seo
         title="Contact"
-        description="Tell us about your project and where you're stuck. MarketMinds replies within one business day — no sales script."
+        description="Tell us about your project and where you're stuck. Novarav replies within one business day — no sales script."
         path="/contact"
       />
       <PageHero

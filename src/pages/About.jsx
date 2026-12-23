@@ -35,13 +35,13 @@ export default function About() {
     <PageTransition>
       <Seo
         title="About Us"
-        description="MarketMinds is a small studio built to think like a growth team — led by founder Dhruv Verma, judged on outcomes, not activity."
+        description="Novarav is a small studio built to think like a growth team — led by founder Dhruv Verma, judged on outcomes, not activity."
         path="/about"
       />
       <PageHero
-        eyebrow="About MarketMinds"
+        eyebrow="About Novarav"
         title="A small studio, built to think like a growth team."
-        description="MarketMinds exists because most marketing work is judged on activity — posts published, ads launched — instead of outcomes. We built the studio around the opposite standard."
+        description="Novarav exists because most marketing work is judged on activity — posts published, ads launched — instead of outcomes. We built the studio around the opposite standard."
       />
       <FounderSpotlight />
       <section className="section-pad py-24 sm:py-32">

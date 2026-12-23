@@ -14,7 +14,7 @@ export default function FounderSpotlight() {
               <div className="pointer-events-none absolute inset-0 bg-gold-500/10 mix-blend-overlay" />
               <img
                 src={dhruvPhoto}
-                alt="Dhruv Verma, Founder & Creative Director of MarketMinds"
+                alt="Dhruv Verma, Founder & Creative Director of Novarav"
                 loading="lazy"
                 decoding="async"
                 className="relative aspect-[4/5] w-full object-cover object-top"

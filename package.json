@@ -1,8 +1,8 @@
 {
-  "name": "marketminds-website",
+  "name": "novarav-website",
   "private": true,
   "version": "1.0.0",
-  "description": "MarketMinds — digital marketing & growth agency website. React + Tailwind CSS + Framer Motion.",
+  "description": "Novarav — digital marketing & growth agency website. React + Tailwind CSS + Framer Motion.",
   "author": "Dhruv Verma",
   "type": "module",
   "engines": {

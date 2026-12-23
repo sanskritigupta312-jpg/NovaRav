@@ -189,7 +189,7 @@ export default function Terms() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-gold-500 shrink-0" />
-                  <span><strong>Agency Portfolio Rights:</strong> MarketMinds reserves the right to display approved final designs, anonymized campaign metrics, and case studies in our public studio portfolio, unless restricted under an active NDA.</span>
+                  <span><strong>Agency Portfolio Rights:</strong> Novarav reserves the right to display approved final designs, anonymized campaign metrics, and case studies in our public studio portfolio, unless restricted under an active NDA.</span>
                 </li>
               </ul>
             </article>
@@ -260,7 +260,7 @@ export default function Terms() {
                 We execute all strategy, design, and code with meticulous craft. However, digital marketing metrics (such as search ranking algorithms, ad auction costs, and platform policy shifts) are governed by external platforms (Google, Meta, Apple).
               </p>
               <div className="p-4 rounded-xl bg-gold-500/10 border border-gold-500/20 text-xs text-charcoal dark:text-ivory leading-relaxed">
-                <strong>Liability Cap:</strong> To the maximum extent permitted under applicable law, MarketMinds&rsquo; total aggregate liability arising out of or related to any project engagement is strictly limited to the total fees received by the agency for that specific project or the immediately preceding month of retainer services.
+                <strong>Liability Cap:</strong> To the maximum extent permitted under applicable law, Novarav&rsquo;s total aggregate liability arising out of or related to any project engagement is strictly limited to the total fees received by the agency for that specific project or the immediately preceding month of retainer services.
               </div>
             </article>
 

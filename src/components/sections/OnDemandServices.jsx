@@ -32,7 +32,7 @@ export default function OnDemandServices() {
                 </div>
                 <a
                   href={`https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
-                    `Hi MarketMinds — I'd like a quote for ${s.title}.`
+                    `Hi Novarav — I'd like a quote for ${s.title}.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

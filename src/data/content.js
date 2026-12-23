@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const brand = {
-  name: 'MarketMinds',
+  name: 'Novarav',
   tagline: 'Digital Growth Agency',
   founder: 'Dhruv Verma',
   founderPortfolio: 'https://dhruv-portfolio-one-tau.vercel.app/',
@@ -19,7 +19,7 @@ export const brand = {
   phoneDisplay: '+91 87078 58634',
   phoneHref: '+918707858634',
   whatsappNumber: '918707858634', // digits only, country code first, no +
-  whatsappDefaultMessage: "Hi MarketMinds — I'd like to talk about a project.",
+  whatsappDefaultMessage: "Hi Novarav — I'd like to talk about a project.",
   address: 'Lucknow, UP, India',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/market.minds001?igsh=aG5jM2tsY25rYnpy' },
@@ -165,7 +165,7 @@ export const differentiators = [
 export const testimonials = [
   {
     quote:
-      "MarketMinds treated our launch like it was their own company. The strategy work upfront made every campaign after it easier to run.",
+      "Novarav treated our launch like it was their own company. The strategy work upfront made every campaign after it easier to run.",
     name: 'Founder',
     company: 'D2C Wellness Brand — sample quote, replace before launch',
   },
@@ -187,7 +187,7 @@ export const founderBio = {
   name: 'Dhruv Verma',
   role: 'Founder & Creative Director',
   paragraphs: [
-    "Dhruv started MarketMinds on a simple frustration: most agencies sell activity, not outcomes. He built MarketMinds to be judged the way clients actually judge marketing — by whether it moved the number that mattered.",
+    "Dhruv started Novarav on a simple frustration: most agencies sell activity, not outcomes. He built Novarav to be judged the way clients actually judge marketing — by whether it moved the number that mattered.",
     'He leads strategy and creative direction on every account personally, and still reviews every brief before it leaves the building — a habit the studio has kept as it’s grown.',
   ],
   portfolioLabel: 'View product & design portfolio',

@@ -10,13 +10,13 @@ export default function Work() {
     <PageTransition>
       <Seo
         title="Our Approach"
-        description="Discover, Strategy, Build, Launch, Grow — the exact five-stage sequence every MarketMinds engagement follows, no black boxes."
+        description="Discover, Strategy, Build, Launch, Grow — the exact five-stage sequence every Novarav engagement follows, no black boxes."
         path="/work"
       />
       <PageHero
         eyebrow="Our approach"
         title="How the work actually gets made."
-        description="No black boxes. Here's the exact sequence every MarketMinds engagement follows, and what each discipline looks like once it's live."
+        description="No black boxes. Here's the exact sequence every Novarav engagement follows, and what each discipline looks like once it's live."
       />
       <ProcessTimeline />
       <WorkShowcase />

@@ -13,7 +13,7 @@ export default function Home() {
     <PageTransition>
       <Seo
         title="Digital Marketing & Growth Agency"
-        description="MarketMinds is a full-service digital agency crafting brand, web and performance marketing strategies that turn attention into growth. Led by Dhruv Verma."
+        description="Novarav is a full-service digital agency crafting brand, web and performance marketing strategies that turn attention into growth. Led by Dhruv Verma."
         path="/"
       />
       <Hero />

@@ -71,7 +71,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory/15 text-ivory-muted transition-colors duration-300 hover:border-gold-500 hover:text-gold-400"
-                    aria-label={`MarketMinds on ${s.label}`}
+                    aria-label={`Novarav on ${s.label}`}
                   >
                     {Icon ? <Icon /> : s.label.slice(0, 1)}
                   </a>
@@ -83,7 +83,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory/15 text-ivory-muted transition-colors duration-300 hover:border-[#25D366] hover:text-[#25D366]"
-                aria-label="Chat with MarketMinds on WhatsApp"
+                aria-label="Chat with Novarav on WhatsApp"
               >
                 <MessageCircle size={15} />
               </a>

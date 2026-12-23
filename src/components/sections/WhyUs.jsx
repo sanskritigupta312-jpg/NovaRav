@@ -7,7 +7,7 @@ export default function WhyUs() {
     <section className="bg-ink/95 text-ivory">
       <div className="section-pad py-24 sm:py-32">
         <SectionHeading
-          eyebrow="Why MarketMinds"
+          eyebrow="Why Novarav"
           title="Opinionated, on purpose."
           description="We'd rather tell you the truth and lose the project than tell you what you want to hear and lose your trust."
           className="mb-16 sm:mb-20"

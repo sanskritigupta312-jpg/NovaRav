@@ -12,7 +12,7 @@ export default class ErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     // TODO: send this to Sentry (or similar) once you've wired one up.
-    console.error('MarketMinds — uncaught error:', error, info);
+    console.error('Novarav — uncaught error:', error, info);
   }
 
   render() {

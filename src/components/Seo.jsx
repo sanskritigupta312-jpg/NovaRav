@@ -9,7 +9,7 @@ const DEFAULT_OG_IMAGE = OG_IMAGE;
  * <title>, meta description, canonical URL and social preview.
  *
  *   <Seo
- *     title="Services — MarketMinds"
+ *     title="Services — Novarav"
  *     description="What we do, one line."
  *     path="/services"
  *   />

@@ -1,4 +1,4 @@
-# MarketMinds — Digital Marketing & Growth Agency
+# Novarav — Digital Marketing & Growth Agency
 
 [![Live Site](https://img.shields.io/badge/Live-market--minds--phi.vercel.app-gold?style=flat-square)](https://market-minds-phi.vercel.app/)
 [![React 19](https://img.shields.io/badge/React-19.2-blue?style=flat-square&logo=react)](https://react.dev/)
@@ -6,13 +6,13 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![Deployment](https://img.shields.io/badge/Deploy-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/)
 
-A production-grade, hardened website for **MarketMinds**, a digital growth agency led by **Dhruv Verma**. Engineered with React 19, Vite, Tailwind CSS, Framer Motion, and Three.js WebGL.
+A production-grade, hardened website for **Novarav**, a digital growth agency led by **Dhruv Verma**. Engineered with React 19, Vite, Tailwind CSS, Framer Motion, and Three.js WebGL.
 
 ---
 
 ## 🌟 Executive Overview
 
-**MarketMinds** is a digital marketing and growth agency built on a core philosophy: *“Attention is earned, not bought.”* The web platform delivers a sleek, performance-oriented experience that combines bespoke aesthetic craft with modern frontend engineering standards.
+**Novarav** is a digital marketing and growth agency built on a core philosophy: *“Attention is earned, not bought.”* The web platform delivers a sleek, performance-oriented experience that combines bespoke aesthetic craft with modern frontend engineering standards.
 
 ---
 
@@ -98,10 +98,10 @@ npm run build
 
 ## 🏢 Studio Information
 
-- **Agency**: MarketMinds
+- **Agency**: Novarav
 - **Creative Director & Founder**: Dhruv Verma
 - **Location**: Lucknow, UP, India
 
 ---
 
-Crafted with intention for **MarketMinds**.
+Crafted with intention for **Novarav**.

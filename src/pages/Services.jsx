@@ -13,7 +13,7 @@ export default function Services() {
     <PageTransition>
       <Seo
         title="Services"
-        description="Digital marketing, SEO, web design and brand strategy from MarketMinds — one team accountable for everything your brand needs to grow online."
+        description="Digital marketing, SEO, web design and brand strategy from Novarav — one team accountable for everything your brand needs to grow online."
         path="/services"
       />
       <PageHero

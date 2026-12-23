@@ -100,7 +100,7 @@ export default function ServicesCardGrid({ showHeading = true }) {
                         <Icon size={20} strokeWidth={1.75} />
                       </div>
                       <span className="font-mono text-[11px] uppercase tracking-widest text-charcoal-muted dark:text-ivory-muted">
-                        MarketMinds Service
+                        Novarav Service
                       </span>
                     </div>
 
