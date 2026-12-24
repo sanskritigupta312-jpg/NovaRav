@@ -70,9 +70,9 @@ export default function Footer() {
       />
 
       <div className="section-pad relative z-10 py-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
           {/* Brand column */}
-          <div className="flex flex-col gap-5">
+          <div className="col-span-2 flex flex-col gap-4 lg:col-span-1 lg:gap-5">
             <Logo />
             <p className="max-w-xs text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
               A digital agency for brands who&rsquo;d rather be remembered than just seen —
@@ -109,9 +109,9 @@ export default function Footer() {
           </div>
 
           {/* Navigate */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 lg:gap-4">
             <span className="eyebrow">Navigate</span>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2.5 lg:gap-3">
               {navLinks.map((l) => (
                 <li key={l.to}>
                   <Link
@@ -126,9 +126,9 @@ export default function Footer() {
           </div>
 
           {/* Services */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 lg:gap-4">
             <span className="eyebrow">Services</span>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2.5 lg:gap-3">
               {services.slice(0, 5).map((s) => {
                 const slugMap = {
                   'web-design': '/services/website-design',
@@ -150,9 +150,9 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-4">
+          <div className="col-span-2 flex flex-col gap-3 lg:col-span-1 lg:gap-4">
             <span className="eyebrow">Get in touch</span>
-            <ul className="flex flex-col gap-3 text-sm text-charcoal-muted dark:text-ivory-muted">
+            <ul className="flex flex-col gap-2.5 text-sm text-charcoal-muted dark:text-ivory-muted lg:gap-3">
               <li>
                 <a href={`mailto:${brand.email}`} className="flex items-center gap-2 transition-colors hover:text-gold-700 dark:hover:text-gold-300">
                   <Mail size={14} className="text-gold-700 dark:text-gold-500" /> {brand.email}
