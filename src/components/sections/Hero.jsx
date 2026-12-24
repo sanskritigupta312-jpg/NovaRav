@@ -94,10 +94,10 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-between pt-[82px] pb-4 sm:pt-28 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+          className="flex min-h-[100svh] flex-col justify-end pt-[80px] pb-4 sm:pt-24 sm:pb-6 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
-          {/* Mobile top group: compact animated availability badge + main hero content */}
-          <div className="flex flex-1 flex-col justify-center lg:block">
+          {/* Main hero content tightly grouped above the bottom trust row */}
+          <div className="flex flex-col lg:block">
             {/* Eye-catching animated live status pill with orbiting dot */}
             <motion.div variants={item} className="mb-3 inline-flex w-fit items-center gap-2.5 sm:mb-4">
               <Link
