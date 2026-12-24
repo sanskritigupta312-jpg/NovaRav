@@ -51,14 +51,22 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-charcoal/20 bg-paper-soft text-charcoal dark:border-ivory/10 dark:bg-ink-soft/85 dark:text-ivory">
-      {/* Matching light & dark growth-themed background artwork */}
+      {/* Matching subtle grid backdrop for tall mobile footers (connects seamlessly to the wide growth banner below) */}
+      <div
+        aria-hidden="true"
+        className="footer-mobile-grid pointer-events-none absolute inset-0 md:hidden"
+      />
+      {/* Matching light & dark growth-themed background artwork:
+          - Desktop (md+): full-bleed object-cover across the wide horizontal footer
+          - Mobile (< md): anchored un-cropped at bottom with soft top fade so both
+            the constellation (left) and rising chart (right) stay clearly visible */}
       <img
         src="/footer-bg-light.jpg"
         alt=""
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-bottom dark:hidden"
+        className="footer-mobile-fade pointer-events-none absolute inset-x-0 bottom-0 block h-auto w-full object-contain object-bottom md:inset-0 md:h-full md:object-cover dark:hidden"
       />
       <img
         src="/footer-bg-dark.jpg"
@@ -66,7 +74,7 @@ export default function Footer() {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-bottom opacity-35 dark:block"
+        className="footer-mobile-fade pointer-events-none absolute inset-x-0 bottom-0 hidden h-auto w-full object-contain object-bottom opacity-60 md:inset-0 md:h-full md:object-cover md:opacity-35 dark:block"
       />
 
       <div className="section-pad relative z-10 py-10">
