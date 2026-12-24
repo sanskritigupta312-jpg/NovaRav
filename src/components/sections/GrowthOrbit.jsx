@@ -206,7 +206,7 @@ const OUTER_RING = {
   duration: 28,
   reverse: true,
   planets: [
-    { name: 'ChatGPT', role: 'AI Workflows', angle: 0, glow: '#DDB56C', Component: ChatGPTMark },
+    { name: 'ChatGPT', role: 'AI Workflows', angle: 0, glow: '#7D5822', Component: ChatGPTMark },
     { name: 'Gemini', role: 'AI Research', angle: 60, glow: '#9B72CB', Component: GeminiMark },
     { name: 'Claude AI', role: 'AI Strategy', angle: 120, glow: '#D97757', Component: ClaudeMark },
     { name: 'Google Cloud', role: 'Web Scale', angle: 180, glow: '#4285F4', Component: GoogleCloudMark },
@@ -262,7 +262,7 @@ function OrbitRing3D({ ring, isDark, activeName, onHover }) {
         animate={{ rotateZ: reverse ? -360 : 360 }}
         transition={{ duration, ease: 'linear', repeat: Infinity }}
       >
-        {/* Bright comet head traveling along the ring */}
+        {/* Bright comet head with trailing tail glow traveling along the ring */}
         <span
           aria-hidden="true"
           className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -270,7 +270,19 @@ function OrbitRing3D({ ring, isDark, activeName, onHover }) {
             left: `${50 + radiusPct}%`,
             top: '50%',
             backgroundColor: cometColor,
-            boxShadow: `0 0 12px 3px ${cometColor}`,
+            boxShadow: isDark
+              ? `0 0 14px 4px ${cometColor}, 0 0 28px 6px rgba(221,181,108,0.45)`
+              : `0 0 12px 3px ${cometColor}, 0 0 24px 5px rgba(125,88,34,0.35)`,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75"
+          style={{
+            left: `${50 - radiusPct}%`,
+            top: '50%',
+            backgroundColor: cometColor,
+            boxShadow: `0 0 10px 2px ${cometColor}`,
           }}
         />
 
@@ -309,13 +321,13 @@ function OrbitRing3D({ ring, isDark, activeName, onHover }) {
                     onClick={() => onHover(isActive ? null : planet)}
                     style={{
                       boxShadow: isActive
-                        ? `0 0 0 2px ${planet.glow}, 0 0 22px 2px ${planet.glow}80, 0 8px 20px rgba(0,0,0,0.4)`
+                        ? `0 0 0 2px ${planet.glow}, 0 0 26px 4px ${planet.glow}88, 0 10px 24px rgba(0,0,0,0.45)`
                         : isDark
-                          ? '0 0 0 1px rgba(221,181,108,0.45), 0 8px 18px rgba(0,0,0,0.55)'
-                          : '0 0 0 1px rgba(157,113,48,0.4), 0 8px 18px rgba(0,0,0,0.18)',
+                          ? '0 0 0 1px rgba(221,181,108,0.52), 0 0 14px -4px rgba(221,181,108,0.35), 0 8px 20px rgba(0,0,0,0.58)'
+                          : '0 0 0 1.25px rgba(125,88,34,0.55), 0 8px 18px rgba(46,30,0,0.18)',
                     }}
-                    className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-black transition-transform duration-200 dark:bg-[#141311] dark:text-white sm:h-11 sm:w-11 ${
-                      isActive ? 'scale-125' : 'hover:scale-[1.15]'
+                    className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-black transition-transform duration-200 dark:bg-[#141311] dark:text-white sm:h-12 sm:w-12 ${
+                      isActive ? 'scale-125' : 'hover:scale-[1.16]'
                     }`}
                   >
                     <IconComp />
@@ -383,80 +395,99 @@ export default function GrowthOrbit() {
           {/* Right side: 3D Tilted Crossing-Ellipse Solar System */}
           <div className="order-1 flex items-center justify-center py-6 lg:order-2 lg:py-0">
             <div
-              className="relative aspect-square w-full max-w-[330px] select-none sm:max-w-[390px] lg:max-w-[400px] xl:max-w-[440px]"
-              style={{ perspective: '1000px', transformStyle: 'preserve-3d' }}
+              className="relative aspect-square w-full max-w-[335px] select-none sm:max-w-[400px] lg:max-w-[410px] xl:max-w-[450px]"
+              style={{ perspective: '1050px', transformStyle: 'preserve-3d' }}
             >
-              {/* Soft layered golden nebula aura behind the solar system */}
-              <div
+              {/* Soft breathing layered nebula corona behind the solar system */}
+              <motion.div
                 aria-hidden="true"
+                animate={{ scale: [0.95, 1.06, 0.95], opacity: [0.8, 1, 0.8] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
                 className="pointer-events-none absolute inset-0 rounded-full"
                 style={{
                   background: isDark
-                    ? 'radial-gradient(circle at center, rgba(221,181,108,0.28) 0%, rgba(157,113,48,0.12) 34%, rgba(62,74,47,0.08) 54%, transparent 72%)'
-                    : 'radial-gradient(circle at center, rgba(157,113,48,0.2) 0%, rgba(221,181,108,0.1) 36%, transparent 70%)',
+                    ? 'radial-gradient(circle at center, rgba(221,181,108,0.34) 0%, rgba(157,113,48,0.16) 32%, rgba(62,74,47,0.1) 52%, transparent 72%)'
+                    : 'radial-gradient(circle at center, rgba(125,88,34,0.22) 0%, rgba(157,113,48,0.1) 36%, transparent 70%)',
                 }}
               />
 
-              {/* Subtle twinkling golden stars around the orbits */}
+              {/* Subtle 3rd faint equatorial halo ring */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[12%] rounded-full border border-dashed border-gold-600/25 dark:border-gold-400/25"
+              />
+              <motion.div
+                aria-hidden="true"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 48, ease: 'linear', repeat: Infinity }}
+                className="pointer-events-none absolute inset-[21%] rounded-full border border-gold-600/20 dark:border-gold-400/20"
+              />
+
+              {/* Subtle twinkling stars around the orbits (bronze in light mode, gold in dark mode) */}
               {STARS.map((st, idx) => (
                 <motion.span
                   key={idx}
                   aria-hidden="true"
-                  animate={{ opacity: [0.25, 0.95, 0.25], scale: [0.8, 1.3, 0.8] }}
+                  animate={{ opacity: [0.25, 0.95, 0.25], scale: [0.8, 1.35, 0.8] }}
                   transition={{ duration: 3 + (idx % 3), repeat: Infinity, delay: st.d }}
                   style={{ left: `${st.x}%`, top: `${st.y}%`, width: st.s, height: st.s }}
                   className="pointer-events-none absolute rounded-full bg-gold-600 dark:bg-gold-400"
                 />
               ))}
 
-              {/* Central glowing Sun Hub (dynamically shows hovered/tapped platform!) */}
+              {/* Central glowing Sun Hub — ONLY exact Navbar geometric NOVARAV wordmark */}
               <div
-                className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-[32%] w-[32%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-gold-500/65 bg-paper px-2 text-center shadow-[0_0_32px_rgba(221,181,108,0.32),0_0_0_7px_rgba(221,181,108,0.1)] dark:bg-[#0B0A08]"
-                style={{ transform: 'translate(-50%, -50%) translateZ(0px)' }}
+                className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border px-3 text-center backdrop-blur-sm"
+                style={{
+                  transform: 'translate(-50%, -50%) translateZ(0px)',
+                  background: isDark
+                    ? 'radial-gradient(circle at 35% 30%, #1F1B14 0%, #090806 72%)'
+                    : 'radial-gradient(circle at 35% 30%, #FFFFFF 0%, #EFE5D1 78%)',
+                  borderColor: isDark ? 'rgba(221,181,108,0.68)' : 'rgba(90,61,2,0.58)',
+                  boxShadow: isDark
+                    ? '0 0 42px rgba(221,181,108,0.34), 0 0 0 8px rgba(221,181,108,0.08), inset 0 1px 0 rgba(255,255,255,0.18)'
+                    : '0 0 30px rgba(125,88,34,0.22), 0 0 0 8px rgba(125,88,34,0.08), inset 0 1px 0 rgba(255,255,255,0.85)',
+                }}
               >
-                {/* Slow rotating inner shimmer ring */}
+                {/* Slow rotating inner dashed ring */}
                 <motion.span
                   aria-hidden="true"
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 14, ease: 'linear', repeat: Infinity }}
+                  transition={{ duration: 16, ease: 'linear', repeat: Infinity }}
                   className="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-gold-600/45 dark:border-gold-400/45"
                 />
 
                 {hovered ? (
                   <>
-                    <span
-                      className="font-display text-[15px] font-medium leading-tight text-black dark:text-white sm:text-[17px]"
-                    >
+                    <span className="font-display text-[15px] font-medium leading-tight text-black dark:text-white sm:text-[17px]">
                       {hovered.name}
                     </span>
-                    <span className="mt-1 font-sans text-[8.5px] font-bold uppercase tracking-[0.14em] text-gold-600 dark:text-gold-400 sm:text-[9.5px]">
+                    <span className="mt-1 font-sans text-[8px] font-bold uppercase tracking-[0.14em] text-gold-600 dark:text-gold-400 sm:text-[9px]">
                       {hovered.role}
                     </span>
                   </>
                 ) : (
-                  <>
-                    {/* Mini twin-ribbon Novarav emblem */}
-                    <svg
-                      viewBox="0 0 44 36"
-                      fill="none"
-                      aria-hidden="true"
-                      className="mb-1 h-[18px] w-[22px] text-gold-600 dark:text-gold-400 sm:h-[20px] sm:w-[25px]"
+                  <svg
+                    viewBox="0 0 182 22"
+                    fill="none"
+                    aria-label={brand.name}
+                    className="relative h-auto w-[82%] text-[#000000] dark:text-[#FFFFFF]"
+                  >
+                    <g
+                      stroke="currentColor"
+                      strokeWidth="2.85"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
                     >
-                      <path
-                        d="M4 32 C4 16, 4.5 9, 8.5 5.5 C11.5 3, 14.5 5.5, 19.5 13 L30.5 29 C33 32.5, 36.5 32.5, 38 29 C39.5 25.5, 40 16, 40 4"
-                        stroke="currentColor"
-                        strokeWidth="3.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span className="font-display text-[16px] font-medium leading-none tracking-tight text-black dark:text-white sm:text-[18px]">
-                      {brand.name}
-                    </span>
-                    <span className="mt-1 font-sans text-[7.5px] font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400 sm:text-[8.5px]">
-                      Growth Hub
-                    </span>
-                  </>
+                      <path d="M2 19.5V2.5L17.5 19.5V2.5" />
+                      <rect x="28" y="2.5" width="18" height="17" rx="6" />
+                      <path d="M55.5 2.5L64.5 19.5L73.5 2.5" />
+                      <path d="M81.5 19.5L90.5 2.5L99.5 19.5" />
+                      <path d="M110 19.5V2.5H119.5C123.5 2.5 125.5 4.6 125.5 7.4C125.5 10.2 123.5 12.2 119.5 12.2H110M119 12.2L126 19.5" />
+                      <path d="M135 19.5L144 2.5L153 19.5" />
+                      <path d="M161 2.5L170 19.5L179 2.5" />
+                    </g>
+                  </svg>
                 )}
               </div>
 

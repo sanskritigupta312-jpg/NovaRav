@@ -39,10 +39,16 @@
     @apply bg-paper dark:bg-ink;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gold-600/45 dark:bg-gold-400/35;
+    background-color: rgba(90, 61, 2, 0.45);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: rgba(221, 181, 108, 0.35);
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gold-600/70 dark:bg-gold-400/55;
+    background-color: rgba(90, 61, 2, 0.7);
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(221, 181, 108, 0.55);
   }
 
   h1, h2, h3, h4 {
@@ -82,10 +88,10 @@
   .btn-outline {
     @apply btn text-charcoal dark:text-ivory hover:bg-gold-500/10 hover:text-gold-600 dark:hover:text-gold-400;
     background:
-      linear-gradient(to right, rgba(157, 113, 48, 0.8) 55%, transparent 0) top / 9px 1.5px repeat-x,
-      linear-gradient(to right, rgba(157, 113, 48, 0.8) 55%, transparent 0) bottom / 9px 1.5px repeat-x,
-      linear-gradient(to bottom, rgba(157, 113, 48, 0.8) 55%, transparent 0) left / 1.5px 9px repeat-y,
-      linear-gradient(to bottom, rgba(157, 113, 48, 0.8) 55%, transparent 0) right / 1.5px 9px repeat-y;
+      linear-gradient(to right, rgba(90, 61, 2, 0.82) 55%, transparent 0) top / 9px 1.5px repeat-x,
+      linear-gradient(to right, rgba(90, 61, 2, 0.82) 55%, transparent 0) bottom / 9px 1.5px repeat-x,
+      linear-gradient(to bottom, rgba(90, 61, 2, 0.82) 55%, transparent 0) left / 1.5px 9px repeat-y,
+      linear-gradient(to bottom, rgba(90, 61, 2, 0.82) 55%, transparent 0) right / 1.5px 9px repeat-y;
   }
   .dark .btn-outline {
     background:
@@ -208,54 +214,98 @@ html:not(.dark) .minimal-band-bg {
   }
 }
 
-/* Light mode unified antique bronze gold system (#9D7130 / #7D5822 / #4A3200)
-   while keeping dark mode & .bg-ink / .bg-black bands luminous #DDB56C */
-html:not(.dark) main .text-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) main .text-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) main .text-gold-600:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) main .text-gold-700:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+/* Light mode unified antique BRONZE GOLD system (#9D7130 / #7D5822 / #5A3D02 / #3E2800)
+   across ALL buttons, pills, borders, ticks, icons, links, and accents —
+   while keeping dark mode & dark obsidian (.bg-ink / .bg-black / .bg-[#0F0E0D]) bands luminous #DDB56C */
+html:not(.dark) main .text-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
+html:not(.dark) main .text-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
+html:not(.dark) main .text-gold-600:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
+html:not(.dark) main .text-gold-700:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
 html:not(.dark) header .text-gold-400,
 html:not(.dark) header .text-gold-500,
 html:not(.dark) header .text-gold-600,
-html:not(.dark) header .text-gold-700 {
-  color: #7D5822;
+html:not(.dark) header .text-gold-700,
+html:not(.dark) .hover\:text-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .hover\:text-gold-600:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .hover\:text-gold-700:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  color: #5A3D02;
 }
 
-html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
-  background-image: linear-gradient(135deg, #5A3D02 0%, #3E2800 55%, #1E1300 100%);
+/* Deep bronze metallic primary buttons in Light Mode (with crisp warm-ivory text) */
+html:not(.dark) .mv-tag-btn:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .btn-primary:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  background-image: linear-gradient(135deg, #8A621E 0%, #5A3D02 52%, #3B2600 100%);
+  color: #F6F0E6;
+  box-shadow: inset 0 0 0 1px rgba(30, 19, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px -4px rgba(46, 30, 0, 0.45);
+}
+html:not(.dark) .mv-tag-btn:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) svg,
+html:not(.dark) .btn-primary:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) svg {
   color: #F6F0E6;
 }
-html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) svg {
+html:not(.dark) .mv-tag-btn:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) span.rounded-full {
+  background-color: rgba(246, 240, 230, 0.45);
+}
+
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  background-image: linear-gradient(135deg, #8A621E 0%, #5A3D02 55%, #3B2600 100%);
   color: #F6F0E6;
 }
-html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) svg.fill-ink {
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) svg {
+  color: #F6F0E6;
+}
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) svg.fill-ink {
   fill: #F6F0E6;
   stroke: #F6F0E6;
 }
-html:not(.dark) button:has(> .bg-gold-gradient):not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+html:not(.dark) button:has(> .bg-gold-gradient):not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
   color: #F6F0E6;
   border-color: #3E2800;
 }
-html:not(.dark) .bg-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) .bg-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
-  background-color: #9D7130;
+html:not(.dark) .bg-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .bg-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .bg-gold-600:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  background-color: #6E4C05;
 }
-html:not(.dark) .bg-gold-500\/10:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
-  background-color: rgba(157, 113, 48, 0.11);
+html:not(.dark) .bg-gold-500\/10:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  background-color: rgba(90, 61, 2, 0.1);
 }
-html:not(.dark) .bg-gold-500\/15:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
-  background-color: rgba(157, 113, 48, 0.16);
+html:not(.dark) .bg-gold-500\/15:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  background-color: rgba(90, 61, 2, 0.15);
 }
-html:not(.dark) .border-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) .border-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
-  border-color: #9D7130;
+html:not(.dark) .bg-gold-600\/45:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  background-color: rgba(90, 61, 2, 0.45);
 }
-html:not(.dark) .border-gold-500\/30:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) .border-gold-500\/35:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
-  border-color: rgba(157, 113, 48, 0.38);
+html:not(.dark) .bg-gold-600\/90:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  background-color: rgba(90, 61, 2, 0.9);
 }
-html:not(.dark) .border-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) .border-gold-500\/50:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) .border-gold-500\/65:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
-  border-color: rgba(157, 113, 48, 0.6);
+html:not(.dark) .border-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-600:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  border-color: #5A3D02;
+}
+html:not(.dark) .border-gold-500\/20:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-500\/25:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-600\/20:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-600\/25:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  border-color: rgba(90, 61, 2, 0.28);
+}
+html:not(.dark) .border-gold-500\/30:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-500\/35:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-600\/35:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  border-color: rgba(90, 61, 2, 0.38);
+}
+html:not(.dark) .border-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-500\/45:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-500\/50:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-500\/65:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .border-gold-600\/45:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  border-color: rgba(90, 61, 2, 0.56);
+}
+html:not(.dark) .hover\:border-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .hover\:border-gold-600:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .focus\:border-gold-500:focus:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+  border-color: #5A3D02;
+}
+html:not(.dark) .gold-text {
+  color: #5A3D02;
 }
