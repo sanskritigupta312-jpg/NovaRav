@@ -65,10 +65,10 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-paper/60 dark:to-[#050504]/60" />
       </div>
 
-      {/* Mobile / tablet luxury sculptural background tightly matched to the fitted hero */}
+      {/* Mobile / tablet luxury sculptural background covering the full 100svh hero screen */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[660px] overflow-hidden min-[769px]:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] overflow-hidden min-[769px]:hidden"
       >
         <img
           src="/hero-mobile-light.jpg"
@@ -94,10 +94,10 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex flex-col pt-[84px] pb-7 sm:pt-28 sm:pb-8 lg:block lg:pt-0 lg:pb-0"
+          className="flex min-h-[100svh] flex-col justify-between pt-[96px] pb-7 sm:pt-28 sm:pb-9 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
-          {/* Main hero content with even, balanced fitted spacing */}
-          <div className="flex flex-col lg:block">
+          {/* Main hero content — fills cleanly down to the 3 trust items with zero peeking below */}
+          <div className="flex flex-1 flex-col justify-evenly lg:block">
             {/* Eye-catching animated live status pill with orbiting dot */}
             <motion.div variants={item} className="mb-5 inline-flex w-fit items-center gap-2.5 sm:mb-4">
               <Link
@@ -241,7 +241,7 @@ export default function Hero() {
 
             <Link
               to={heroContent.ctaSecondary.to}
-              className="btn-outline group h-[46px] w-full gap-1.5 whitespace-nowrap px-3 text-[12.5px] sm:h-[56px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14.5px]"
+              className="btn-outline group h-[46px] w-full gap-1.5 whitespace-nowrap bg-paper/70 px-3 text-[12.5px] backdrop-blur-[3px] dark:bg-black/55 sm:h-[56px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14.5px]"
             >
               <span>{heroContent.ctaSecondary.label}</span>
               <ArrowRight
