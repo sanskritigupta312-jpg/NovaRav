@@ -27,7 +27,7 @@ export default function Hero() {
       {/* Mobile / tablet luxury sculptural background (matches desktop WebGL skip <= 768px) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden min-[769px]:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[72%] overflow-hidden min-[769px]:hidden"
       >
         <img
           src="/hero-mobile-light.jpg"
@@ -43,8 +43,10 @@ export default function Hero() {
           fetchPriority="high"
           className="hidden h-full w-full object-cover object-bottom opacity-95 dark:block"
         />
-        {/* Soft upper scrim for crisp headline contrast while letting the gold silk wave shine */}
-        <div className="absolute inset-0 bg-gradient-to-b from-paper/35 via-transparent to-paper/25 dark:from-ink/30 dark:via-transparent dark:to-ink/25" />
+        {/* Soft top scrim for headline contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-paper/30 via-transparent to-transparent dark:from-ink/25 dark:via-transparent dark:to-transparent" />
+        {/* Smooth bottom fade so the raised wave melts seamlessly into the page */}
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-paper dark:to-ink" />
       </div>
 
       <div className="section-pad relative grid grid-cols-1 items-center gap-10 pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
