@@ -8,26 +8,32 @@ const GMB_RESULTS = [
   {
     id: 'profile',
     tab: 'GMB Profile',
-    src: '/results/gbp-profile.jpg',
-    alt: 'Google My Business SEO result for Bluepeak managed by Novarav',
+    src: '/results/gmb-profile.jpg',
+    alt: 'Google My Business SEO profile for Hariom Home Nursing Services managed by Novarav',
   },
   {
-    id: 'overview',
+    id: 'interactions',
     tab: 'Interactions',
-    src: '/results/gbp-overview.jpg',
-    alt: 'Google My Business interactions result showing 284 total interactions',
-  },
-  {
-    id: 'calls',
-    tab: 'Calls',
-    src: '/results/gbp-calls.jpg',
-    alt: 'Google My Business calls result showing 73 total calls',
+    src: '/results/gmb-interactions.jpg',
+    alt: 'Google My Business interactions showing 196 interactions and +29.8% growth',
   },
   {
     id: 'views',
     tab: 'Views & Searches',
-    src: '/results/gbp-views-searches.jpg',
-    alt: 'Google My Business views and search terms showing 1,785 views',
+    src: '/results/gmb-views.jpg',
+    alt: 'Google My Business views and search terms showing 7,533 views and 815 searches',
+  },
+  {
+    id: 'calls-total',
+    tab: 'Total Calls',
+    src: '/results/gmb-calls-total.jpg',
+    alt: 'Google My Business calls report showing 360 total calls from Jun to Nov 2026',
+  },
+  {
+    id: 'calls-oct',
+    tab: 'Monthly Calls',
+    src: '/results/gmb-calls-oct.jpg',
+    alt: 'Google My Business monthly calls showing 105 calls and +18.0% growth',
   },
 ];
 
@@ -214,6 +220,7 @@ export default function ResultsShowcase() {
           items={GMB_RESULTS}
           onZoom={setZoomedItem}
           isZoomOpen={Boolean(zoomedItem)}
+          slideBg="bg-white"
         />
 
         <ResultCarousel
