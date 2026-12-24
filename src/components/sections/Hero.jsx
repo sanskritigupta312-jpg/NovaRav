@@ -131,17 +131,35 @@ export default function Hero() {
             {heroContent.sub}
           </motion.p>
 
-          {/* Signature CTAs: riveted metallic glint tag + stitched dashed outline */}
+          {/* Compact live social-proof micro-row */}
           <motion.div
             variants={item}
-            className="mt-4 flex w-full flex-col gap-2 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-medium text-charcoal-muted dark:text-[#f6f0e6cc] sm:mt-4 sm:text-[12.5px]"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-600 dark:bg-gold-400" />
+              7+ Active Accounts
+            </span>
+            <span className="opacity-40" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1 text-black dark:text-white">
+              <span className="text-gold-600 dark:text-gold-400">★</span>
+              5.0 Rated
+            </span>
+            <span className="opacity-40" aria-hidden="true">·</span>
+            <span>Reply in 24h</span>
+          </motion.div>
+
+          {/* Signature CTAs: side-by-side on ONE line on both mobile and desktop */}
+          <motion.div
+            variants={item}
+            className="mt-4 grid w-full grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
           >
             <MagneticButton className="w-full sm:w-auto" strength={10}>
               <Link
                 to={heroContent.ctaPrimary.to}
-                className="mv-tag-btn group flex h-[48px] w-full items-center justify-center gap-2.5 px-7 text-[14px] font-bold tracking-[0.02em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:gap-3 sm:pl-[62px] sm:pr-8 sm:text-[14.5px]"
+                className="mv-tag-btn group flex h-[46px] w-full items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[12.5px] font-bold tracking-[0.01em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:gap-3 sm:pl-[62px] sm:pr-8 sm:text-[14.5px]"
               >
-                {/* Embossed Novarav twin-ribbon N monogram (matches Drawer & Footer logo) */}
+                {/* Clean embossed N mark comfortably clear of the left rivet */}
                 <svg
                   viewBox="0 0 44 36"
                   fill="none"
@@ -167,30 +185,30 @@ export default function Hero() {
                 {/* Subtle metallic rivet dots at left/right ends */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-2 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)]"
+                  className="pointer-events-none absolute left-2 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] sm:block"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-2 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)]"
+                  className="pointer-events-none absolute right-2 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] sm:block"
                 />
                 <span className="relative z-10">{heroContent.ctaPrimary.label}</span>
                 <ArrowRight
-                  size={17}
+                  size={15}
                   strokeWidth={2}
-                  className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
+                  className="relative z-10 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:h-[17px] sm:w-[17px]"
                 />
               </Link>
             </MagneticButton>
 
             <Link
               to={heroContent.ctaSecondary.to}
-              className="btn-outline group h-[48px] w-full px-7 text-[14px] sm:h-[56px] sm:w-auto sm:text-[14.5px]"
+              className="btn-outline group h-[46px] w-full gap-1.5 whitespace-nowrap px-3 text-[12.5px] sm:h-[56px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14.5px]"
             >
               <span>{heroContent.ctaSecondary.label}</span>
               <ArrowRight
-                size={17}
+                size={15}
                 strokeWidth={1.8}
-                className="text-gold-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-gold-400"
+                className="shrink-0 text-gold-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-gold-400 sm:h-[17px] sm:w-[17px]"
               />
             </Link>
           </motion.div>
