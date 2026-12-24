@@ -10,7 +10,7 @@ export default function SectionHeading({
   action,
 }) {
   const isCenter = align === 'center';
-  const titleClass = 'font-display text-2xl sm:text-[1.75rem] font-medium leading-tight tracking-[-0.01em]';
+  const titleClass = 'font-display text-[1.45rem] sm:text-[1.75rem] font-medium leading-[1.12] tracking-[-0.015em]';
   const titleColor = invert ? 'text-ivory' : 'text-charcoal dark:text-ivory';
   const descColor = invert ? 'text-ivory-muted' : 'text-charcoal-muted dark:text-ivory-muted';
   const eyebrowColor = invert ? '!text-gold-400' : '';

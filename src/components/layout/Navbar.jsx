@@ -319,13 +319,13 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-charcoal/15 bg-paper/95 backdrop-blur-lg dark:border-ivory/10 dark:bg-ink/95'
-            : 'border-b border-charcoal/10 bg-paper/85 backdrop-blur-md dark:border-ivory/10 dark:bg-ink/85'
+            ? 'border-b border-charcoal/15 bg-paper/95 backdrop-blur-lg dark:border-ivory/10 dark:bg-[#0B0B0D]/95'
+            : 'border-b border-charcoal/10 bg-paper/90 backdrop-blur-md dark:border-ivory/10 dark:bg-[#0B0B0D]/90'
         }`}
       >
         {/* Signature 3-column luxury bar: Menu left · Centered Brand · Utility Icons right */}
-        <div className="section-pad grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3">
-          {/* Left: hamburger trigger (desktop & mobile) */}
+        <div className="section-pad grid h-[60px] grid-cols-[1fr_auto_1fr] items-center gap-2">
+          {/* Left: crisp hamburger trigger (desktop & mobile) */}
           <div className="flex items-center justify-start">
             <button
               type="button"
@@ -333,33 +333,33 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="site-drawer"
               onClick={() => setOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory dark:hover:text-gold-400"
+              className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300"
             >
               <Menu size={22} strokeWidth={1.65} />
             </button>
           </div>
 
-          {/* Center: Clean bespoke NOVARAV wordmark (mirrors reference header balance) */}
+          {/* Center: Clean bespoke NOVARAV wordmark */}
           <div className="flex items-center justify-center">
-            <Logo size="sm" showMark={false} />
+            <Logo size="md" showMark={false} />
           </div>
 
-          {/* Right: compact utility icon group */}
-          <div className="flex items-center justify-end gap-1 sm:gap-2">
+          {/* Right: crisp uniform utility icon group matching reference size & color */}
+          <div className="flex items-center justify-end gap-1 sm:gap-2.5">
             <a
               href={`tel:${brand.phoneHref}`}
               aria-label="Call Novarav"
-              className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory/85 dark:hover:text-gold-400 sm:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300 sm:flex"
             >
-              <Phone size={18} strokeWidth={1.6} />
+              <Phone size={20} strokeWidth={1.55} />
             </a>
 
             <Link
               to="/contact"
               aria-label="Start a project"
-              className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory/85 dark:hover:text-gold-400 sm:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300 sm:flex"
             >
-              <Mail size={18} strokeWidth={1.6} />
+              <Mail size={20} strokeWidth={1.55} />
             </Link>
 
             <button
@@ -367,9 +367,9 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
               aria-pressed={isDark}
-              className="flex h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory/85 dark:hover:text-gold-400"
+              className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300"
             >
-              {isDark ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
+              {isDark ? <Sun size={20} strokeWidth={1.55} /> : <Moon size={20} strokeWidth={1.55} />}
             </button>
           </div>
         </div>

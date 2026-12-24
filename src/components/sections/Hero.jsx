@@ -28,7 +28,7 @@ const TICKS = Array.from({ length: 27 }, (_, i) => i);
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden lg:pt-28">
+    <section className="relative overflow-hidden lg:pt-[60px]">
       {/* subtle backdrop texture */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03] dark:opacity-[0.06]" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-gold-500/10 blur-[140px]" />
@@ -59,15 +59,15 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper dark:to-ink" />
       </div>
 
-      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10 lg:pb-12">
+      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-8 lg:min-h-[calc(100svh-60px)] lg:grid-cols-[1.28fr_0.72fr] lg:gap-8 lg:py-8">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-center pt-20 pb-12 sm:pt-24 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+          className="flex min-h-[100svh] flex-col justify-center pt-16 pb-10 sm:pt-20 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
           {/* Eyebrow + precision horizontal tick ruler */}
-          <motion.div variants={item} className="mb-5 flex flex-col gap-2.5 sm:mb-6">
+          <motion.div variants={item} className="mb-4 flex flex-col gap-2 sm:mb-5">
             <span className="eyebrow">{heroContent.eyebrow}</span>
             <div
               aria-hidden="true"
@@ -90,7 +90,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Dramatic serif editorial headline */}
-          <h1 className="font-display font-medium leading-[0.99] tracking-[-0.02em] text-charcoal dark:text-ivory text-[clamp(2.85rem,11vw,5.25rem)] sm:text-[clamp(3.35rem,6.4vw,5.25rem)]">
+          <h1 className="font-display font-medium leading-[1.03] tracking-[-0.02em] text-charcoal dark:text-ivory text-[clamp(2.7rem,10.5vw,4.85rem)] sm:text-[clamp(3.2rem,5.4vw,4.85rem)]">
             <motion.span variants={item} className="block text-balance">
               {heroContent.headlineTop}
             </motion.span>
@@ -105,7 +105,7 @@ export default function Hero() {
           {/* Subtitle */}
           <motion.p
             variants={item}
-            className="mt-5 max-w-xl text-[15px] leading-[1.65] text-charcoal-muted dark:text-ivory-muted sm:mt-6 sm:text-[17px]"
+            className="mt-4 max-w-lg text-[14.5px] leading-[1.6] text-charcoal-muted dark:text-ivory-muted sm:mt-5 sm:text-[16px]"
           >
             {heroContent.sub}
           </motion.p>
@@ -113,12 +113,12 @@ export default function Hero() {
           {/* Signature CTAs: full-width stacked on mobile, side-by-side on desktop */}
           <motion.div
             variants={item}
-            className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            className="mt-6 flex w-full flex-col gap-2.5 sm:mt-7 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5"
           >
             <MagneticButton className="w-full sm:w-auto" strength={12}>
               <Link
                 to={heroContent.ctaPrimary.to}
-                className="group relative flex h-[54px] w-full items-center justify-center gap-3 overflow-hidden rounded-[4px] bg-gold-gradient px-8 text-[15px] font-semibold tracking-wide text-ink shadow-[0_12px_28px_-10px_rgba(201,162,39,0.55)] transition-all duration-300 ease-signature hover:brightness-110 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:px-9"
+                className="group relative flex h-[50px] w-full items-center justify-center gap-3 overflow-hidden rounded-[4px] bg-gold-gradient px-7 text-[14.5px] font-semibold tracking-wide text-ink shadow-[0_12px_28px_-10px_rgba(201,162,39,0.55)] transition-all duration-300 ease-signature hover:brightness-110 active:scale-[0.99] sm:h-[52px] sm:w-auto sm:px-8"
               >
                 {/* Delicate metallic edge sheen + subtle corner dots */}
                 <span
@@ -135,7 +135,7 @@ export default function Hero() {
                 />
                 <span className="relative">{heroContent.ctaPrimary.label}</span>
                 <ArrowRight
-                  size={17}
+                  size={16}
                   strokeWidth={2}
                   className="relative transition-transform duration-300 group-hover:translate-x-1"
                 />
@@ -144,11 +144,11 @@ export default function Hero() {
 
             <Link
               to={heroContent.ctaSecondary.to}
-              className="group flex h-[54px] w-full items-center justify-center gap-3 rounded-[4px] border border-dashed border-gold-500/65 bg-paper/30 px-8 text-[15px] font-medium tracking-wide text-charcoal backdrop-blur-[2px] transition-all duration-300 ease-signature hover:border-solid hover:border-gold-500 hover:bg-gold-500/10 dark:border-gold-400/55 dark:bg-ink/25 dark:text-ivory dark:hover:border-gold-300 dark:hover:bg-gold-500/10 sm:h-[56px] sm:w-auto sm:px-9"
+              className="group flex h-[50px] w-full items-center justify-center gap-3 rounded-[4px] border border-dashed border-gold-500/65 bg-paper/30 px-7 text-[14.5px] font-medium tracking-wide text-charcoal backdrop-blur-[2px] transition-all duration-300 ease-signature hover:border-solid hover:border-gold-500 hover:bg-gold-500/10 dark:border-gold-400/55 dark:bg-ink/25 dark:text-ivory dark:hover:border-gold-300 dark:hover:bg-gold-500/10 sm:h-[52px] sm:w-auto sm:px-8"
             >
               <span>{heroContent.ctaSecondary.label}</span>
               <ArrowRight
-                size={17}
+                size={16}
                 strokeWidth={1.8}
                 className="text-gold-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-gold-400"
               />
@@ -158,7 +158,7 @@ export default function Hero() {
           {/* 3-pillar trust row with crisp square icon badges */}
           <motion.div
             variants={item}
-            className="mt-7 grid grid-cols-3 gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
+            className="mt-6 grid grid-cols-3 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-6"
           >
             {TRUST_PILLARS.map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-2 sm:gap-2.5">

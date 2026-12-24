@@ -37,14 +37,14 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Fraunces"', 'ui-serif', 'Georgia', 'serif'],
+        display: ['"Playfair Display"', 'ui-serif', 'Georgia', 'serif'],
         sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['clamp(2.5rem, 5.5vw, 4.75rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
-        'display-lg': ['clamp(1.9rem, 3.4vw, 3rem)', { lineHeight: '1.06', letterSpacing: '-0.015em' }],
-        'display-md': ['clamp(1.55rem, 2.35vw, 2.2rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
+        'display-xl': ['clamp(2.45rem, 5vw, 4.4rem)', { lineHeight: '1.03', letterSpacing: '-0.02em' }],
+        'display-lg': ['clamp(1.75rem, 3vw, 2.65rem)', { lineHeight: '1.08', letterSpacing: '-0.015em' }],
+        'display-md': ['clamp(1.4rem, 2.1vw, 1.95rem)', { lineHeight: '1.12', letterSpacing: '-0.01em' }],
       },
       letterSpacing: {
         widest2: '0.28em',
