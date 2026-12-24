@@ -44,7 +44,7 @@ export default function About() {
         description="Novarav exists because most marketing work is judged on activity — posts published, ads launched — instead of outcomes. We built the studio around the opposite standard."
       />
       <FounderSpotlight />
-      <section className="section-pad py-10">
+      <section className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10">
         <SectionHeading
           eyebrow="Our values"
           title="Our Values"

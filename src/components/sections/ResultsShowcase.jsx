@@ -204,7 +204,7 @@ export default function ResultsShowcase() {
     <section
       id="results"
       aria-label="Client results"
-      className="section-pad py-10"
+      className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10"
     >
       <SectionHeading
         eyebrow="Results"

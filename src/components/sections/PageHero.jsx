@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function PageHero({ eyebrow, title, description }) {
   return (
-    <section className="relative overflow-hidden pt-28 pb-10 sm:pt-32">
+    <section className="relative overflow-hidden border-b border-charcoal/15 pt-28 pb-10 dark:border-ivory/10 sm:pt-32">
       <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-gold-500/10 blur-[120px]" />
       <div className="section-pad relative flex flex-col items-start gap-2.5">
         <motion.span

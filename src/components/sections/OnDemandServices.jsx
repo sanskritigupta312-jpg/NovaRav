@@ -7,7 +7,7 @@ import { serviceIcons } from '../../data/serviceIcons';
 
 export default function OnDemandServices() {
   return (
-    <section className="section-pad py-10">
+    <section className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10">
       <SectionHeading
         eyebrow="Custom work"
         title="Custom Services"

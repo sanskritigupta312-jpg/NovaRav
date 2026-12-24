@@ -5,7 +5,7 @@ import { testimonials } from '../../data/content';
 
 export default function Testimonials() {
   return (
-    <section className="border-y border-charcoal/10 bg-paper-soft/45 dark:border-ivory/10 dark:bg-ink-soft/45">
+    <section className="border-b border-charcoal/15 bg-paper-soft/45 dark:border-ivory/10 dark:bg-ink-soft/45">
       <div className="section-pad py-10">
       <SectionHeading
         eyebrow="Reviews"

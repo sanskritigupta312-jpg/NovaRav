@@ -8,7 +8,7 @@ export default function WhyUs() {
   const [activeIdx, setActiveIdx] = useState(0);
 
   return (
-    <section className="minimal-band-bg border-y border-charcoal/15 bg-paper-soft/85 text-charcoal dark:border-ivory/10 dark:bg-ink-soft/85 dark:text-ivory">
+    <section className="minimal-band-bg border-b border-charcoal/15 bg-paper-soft/85 text-charcoal dark:border-ivory/10 dark:bg-ink-soft/85 dark:text-ivory">
       <div className="section-pad py-10">
         <SectionHeading
           eyebrow="Why Novarav"

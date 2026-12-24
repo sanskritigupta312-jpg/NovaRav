@@ -21,7 +21,7 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
   const list = limit ? allServices.slice(0, limit) : allServices;
 
   return (
-    <section className="border-y border-charcoal/5 bg-paper-soft/35 dark:border-ivory/5 dark:bg-ink-soft/25">
+    <section className="border-b border-charcoal/15 bg-paper-soft/35 dark:border-ivory/10 dark:bg-ink-soft/25">
       <div className="section-pad py-10">
       {showHeading && (
         <SectionHeading

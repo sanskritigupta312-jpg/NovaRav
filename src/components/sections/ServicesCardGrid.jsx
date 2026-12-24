@@ -20,7 +20,7 @@ const ICON_COLORS = [
 
 export default function ServicesCardGrid({ showHeading = true }) {
   return (
-    <section className="section-pad py-10">
+    <section className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10">
       {showHeading && (
         <div className="mb-8 flex flex-col items-start justify-between gap-6 sm:mb-10 lg:flex-row lg:items-end">
           <SectionHeading
