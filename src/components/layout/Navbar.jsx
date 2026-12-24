@@ -64,10 +64,10 @@ export default function Navbar() {
               <NavLink
                 key={link.to}
                 to={link.to}
-                className={`relative py-1 font-mono text-[12px] uppercase tracking-widest2 transition-colors duration-300 ${
+                className={`relative py-1 font-mono text-[12px] font-medium uppercase tracking-widest2 transition-colors duration-300 ${
                   isCurrent
-                    ? 'text-gold-500'
-                    : 'text-charcoal/80 dark:text-ivory/80 hover:text-gold-500'
+                    ? 'text-gold-700 dark:text-gold-400'
+                    : 'text-charcoal dark:text-ivory/85 hover:text-gold-700 dark:hover:text-gold-400'
                 }`}
               >
                 {link.label}
@@ -137,7 +137,7 @@ export default function Navbar() {
                       to={link.to}
                       className={({ isActive }) =>
                         `flex items-center justify-between border-b border-charcoal/10 dark:border-ivory/10 py-4 font-display text-2xl ${
-                          isActive ? 'text-gold-500' : 'text-charcoal dark:text-ivory'
+                          isActive ? 'text-gold-700 dark:text-gold-400' : 'text-charcoal dark:text-ivory'
                         }`
                       }
                     >

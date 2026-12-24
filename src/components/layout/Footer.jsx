@@ -55,7 +55,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
           {/* Brand column */}
           <div className="flex flex-col gap-6">
-            <Logo />
+            <Logo invert />
             <p className="max-w-xs text-sm leading-relaxed text-ivory-muted">
               A digital agency for brands who'd rather be remembered than just seen —
               strategy, design and performance marketing under one roof.

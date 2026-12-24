@@ -48,7 +48,7 @@
 
 @layer components {
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-widest2 text-gold-600 dark:text-gold-400;
+    @apply font-mono text-[11px] font-semibold uppercase tracking-widest2 text-gold-700 dark:font-normal dark:text-gold-400;
   }
 
   .section-pad {
@@ -56,11 +56,15 @@
   }
 
   .hairline {
-    @apply border-t border-charcoal/10 dark:border-ivory/10;
+    @apply border-t border-charcoal/15 dark:border-ivory/10;
   }
 
   .gold-text {
-    @apply bg-gold-gradient bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #5A3D02 0%, #3E2800 55%, #1E1300 100%);
+    @apply bg-clip-text text-transparent;
+  }
+  .dark .gold-text {
+    background-image: linear-gradient(135deg, #F3DFA0 0%, #C9A227 45%, #8B6F1F 100%);
   }
 
   .btn {
@@ -70,14 +74,14 @@
     @apply btn bg-gold-gradient text-ink shadow-gold hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0;
   }
   .btn-outline {
-    @apply btn border border-charcoal/20 dark:border-ivory/20 text-charcoal dark:text-ivory hover:border-gold-500 hover:text-gold-600 dark:hover:text-gold-300 hover:-translate-y-0.5;
+    @apply btn border border-charcoal/30 dark:border-ivory/20 text-charcoal dark:text-ivory hover:border-gold-700 hover:text-gold-700 dark:hover:border-gold-500 dark:hover:text-gold-300 hover:-translate-y-0.5;
   }
   .btn-ghost {
-    @apply btn text-charcoal dark:text-ivory hover:text-gold-600 dark:hover:text-gold-300;
+    @apply btn text-charcoal dark:text-ivory hover:text-gold-700 dark:hover:text-gold-300;
   }
 
   .card {
-    @apply relative rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-paper-raised dark:bg-ink-soft shadow-card;
+    @apply relative rounded-2xl border border-charcoal/15 dark:border-ivory/10 bg-paper-raised dark:bg-ink-soft shadow-card;
   }
 }
 
@@ -88,4 +92,60 @@
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* Light mode ultra-high-contrast text: deep near-black body & dark bronze gold
+   on cream/white surfaces while leaving dark ink bands & footer luminous. */
+html:not(.dark) main .text-gold-400:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-gold-500:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-gold-600:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-gold-700:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) header .text-gold-500,
+html:not(.dark) header .text-gold-600,
+html:not(.dark) header .text-gold-700 {
+  color: #4A3200;
+}
+
+html:not(.dark) main .text-charcoal:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main h1:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main h2:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main h3:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main h4:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) header .text-charcoal {
+  color: #050507;
+}
+
+html:not(.dark) main .text-charcoal-muted:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-charcoal\/50:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-charcoal\/55:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-charcoal\/60:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-charcoal\/70:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-charcoal\/80:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) header .text-charcoal-muted {
+  color: #1A1916;
+}
+
+html:not(.dark) main .text-charcoal-muted\/70:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) main .text-charcoal-muted\/75:not(:is(.bg-ink, .bg-ink\/95) *) {
+  color: #2D2B26;
+}
+
+html:not(.dark) main input::placeholder,
+html:not(.dark) main textarea::placeholder {
+  color: #4A463E;
+}
+
+/* Keep light-mode card backgrounds bright & crisp over terrain */
+html:not(.dark) .text-ivory-muted {
+  color: #D4CFC3;
+}
+
+/* Override light-mode dark ink band labels & gold-text so they stay luminous on dark */
+html:not(.dark) .bg-ink .eyebrow,
+html:not(.dark) .bg-ink\/95 .eyebrow {
+  color: #D4AF37;
+}
+html:not(.dark) .bg-ink .gold-text,
+html:not(.dark) .bg-ink\/95 .gold-text {
+  background-image: linear-gradient(135deg, #F3DFA0 0%, #C9A227 45%, #8B6F1F 100%);
 }

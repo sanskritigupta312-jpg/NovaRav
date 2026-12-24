@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import logoMarkSrc from '../../assets/images/logo-mark.png';
 
-export default function Logo({ className = '', showWordmark = true, size = 'md' }) {
+export default function Logo({ className = '', showWordmark = true, size = 'md', invert = false }) {
   const badgeSize = size === 'sm' ? 'h-9 w-9' : 'h-11 w-11';
   const textSize = size === 'sm' ? 'text-base' : 'text-lg';
+  const wordColor = invert ? 'text-ivory' : 'text-charcoal dark:text-ivory';
+  const accentColor = invert ? 'text-gold-400' : 'text-gold-700 dark:text-gold-400';
 
   return (
     <Link to="/" className={`group flex items-center gap-3 ${className}`} aria-label="Novarav — home">
@@ -19,8 +21,8 @@ export default function Logo({ className = '', showWordmark = true, size = 'md' 
         />
       </span>
       {showWordmark && (
-        <span className={`font-display ${textSize} leading-none tracking-tight text-charcoal dark:text-ivory`}>
-          Nova<span className="italic text-gold-500">rav</span>
+        <span className={`font-display ${textSize} leading-none tracking-tight ${wordColor}`}>
+          Nova<span className={`italic ${accentColor}`}>rav</span>
         </span>
       )}
     </Link>

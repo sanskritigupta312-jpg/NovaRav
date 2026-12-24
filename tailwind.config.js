@@ -23,17 +23,17 @@ export default {
           300: '#E8CD7A',
           400: '#D4AF37',
           500: '#C9A227',
-          600: '#A5811E',
-          700: '#8B6F1F',
-          900: '#4A3B10',
+          600: '#6E4C05',
+          700: '#4A3200',
+          900: '#2E1E00',
         },
         ivory: {
           DEFAULT: '#F3EFE4',
           muted: '#A7A39A',
         },
         charcoal: {
-          DEFAULT: '#17161A',
-          muted: '#6B675E',
+          DEFAULT: '#050507',
+          muted: '#1A1916',
         },
       },
       fontFamily: {
