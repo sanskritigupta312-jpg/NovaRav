@@ -10,7 +10,7 @@ export const webServices = [
     slug: '/services/seo-services',
     title: 'SEO Services',
     tagline: 'Rank higher. Get found. Grow organically.',
-    image: '/service-seo.png',
+    image: '/service-seo.jpg',
     icon: 'TrendingUp',
     short: 'On-Page SEO, Full SEO (On-Page + Off-Page), and Google My Business / Google Map SEO that drive compounding organic traffic.',
     overview: `SEO is a strategy which allows you to improve the visibility of your website on the search engine's and rank you higher. It helps drive huge amount of traffic to your website which can convert into high-value sales. We Offer Following Type Of SEO -
@@ -84,7 +84,7 @@ Google My Business (GMB) SEO refers to the strategies and practices used to opti
     slug: '/services/digital-marketing',
     title: 'Digital Marketing',
     tagline: 'Reach more customers across every digital channel.',
-    image: '/service-digital-marketing.png',
+    image: '/service-digital-marketing.jpg',
     icon: 'Target',
     short: 'SMM, SEM, SEO, SMO, SMS & WhatsApp Marketing, Content & Email Marketing — all under one roof.',
     overview: `Digital marketing comprises of a number of activities for the web apart from marketing and each and every activity needs to be executed with focus on the end users to ensure success.
@@ -174,7 +174,7 @@ Content marketing is a form of marketing focused on creating, publishing, and di
     slug: '/services/website-design',
     title: 'Website Design',
     tagline: 'Websites that convert visitors into customers.',
-    image: '/service-website-design.png',
+    image: '/service-website-design.jpg',
     icon: 'LayoutTemplate',
     short: 'Static, Dynamic, WordPress & E-commerce websites — mobile-friendly, fast-loading, and SEO-ready from day one.',
     overview: `We offer following types of Website Design Services -

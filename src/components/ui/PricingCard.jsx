@@ -13,13 +13,13 @@ export default function PricingCard({ plan, delay = 0 }) {
         }`}
       >
         {popular && (
-          <span className="absolute -top-3 left-7 rounded-full bg-gold-gradient px-3 py-1 font-mono text-[10px] uppercase tracking-widest2 text-ink">
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold-gradient px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest2 text-ink shadow-sm">
             Most booked
           </span>
         )}
 
-        <div className="flex flex-col gap-1 items-center text-center pb-4 border-b border-charcoal/10 dark:border-ivory/10">
-          <h3 className="font-display text-xl text-charcoal dark:text-ivory mb-1.5">{name}</h3>
+        <div className="flex flex-col items-center gap-1 border-b border-charcoal/10 pb-4 pt-1 text-center dark:border-ivory/10">
+          <h3 className="mb-1 font-display text-xl font-medium text-charcoal dark:text-ivory">{name}</h3>
           <div className="flex items-baseline justify-center gap-2">
             <span className="font-display text-3xl text-charcoal dark:text-ivory sm:text-4xl">{price}</span>
           </div>
@@ -32,18 +32,18 @@ export default function PricingCard({ plan, delay = 0 }) {
             return (
               <li
                 key={idx}
-                className={`flex items-start gap-2.5 text-sm leading-snug border-b border-charcoal/5 dark:border-ivory/5 pb-2 last:border-0 ${
+                className={`flex items-start gap-2.5 border-b border-charcoal/5 pb-2 text-left text-[13px] leading-snug last:border-0 dark:border-ivory/5 ${
                   !isExcluded
                     ? 'text-charcoal dark:text-ivory'
-                    : 'text-charcoal-muted/75 dark:text-ivory-muted/50'
+                    : 'text-charcoal-muted/75 dark:text-ivory-muted/65'
                 }`}
               >
                 {!isExcluded ? (
-                  <Check size={16} className="mt-0.5 shrink-0 text-gold-500" strokeWidth={2.5} />
+                  <Check size={15} className="mt-0.5 shrink-0 text-gold-500" strokeWidth={2.4} />
                 ) : (
-                  <X size={16} className="mt-0.5 shrink-0 opacity-50" strokeWidth={2.5} />
+                  <X size={15} className="mt-0.5 shrink-0 opacity-60" strokeWidth={2.2} />
                 )}
-                <span className="flex-1 text-center font-medium">{label}</span>
+                <span className="flex-1 font-medium">{label}</span>
               </li>
             );
           })}

@@ -9,17 +9,13 @@ import { brand } from '../../data/content';
 
 
 const ACCENT_COLORS = [
-  'from-violet-500/20 to-purple-500/5 border-violet-500/20',
-  'from-emerald-500/20 to-teal-500/5 border-emerald-500/20',
-  'from-blue-500/20 to-cyan-500/5 border-blue-500/20',
-  'from-amber-500/20 to-orange-500/5 border-amber-500/20',
+  'from-gold-500/[0.08] via-paper-raised/90 to-paper-raised dark:via-ink-soft dark:to-ink-soft border-gold-500/20',
+  'from-gold-500/[0.06] via-paper-raised/90 to-paper-raised dark:via-ink-soft dark:to-ink-soft border-charcoal/10 dark:border-ivory/10',
 ];
 
 const ICON_COLORS = [
-  'text-violet-400',
-  'text-emerald-400',
-  'text-blue-400',
-  'text-amber-400',
+  'text-gold-600 dark:text-gold-400',
+  'text-gold-600 dark:text-gold-400',
 ];
 
 export default function ServicesCardGrid({ showHeading = true }) {

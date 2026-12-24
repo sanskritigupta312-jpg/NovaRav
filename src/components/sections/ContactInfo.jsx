@@ -89,7 +89,7 @@ export default function ContactInfo() {
                   target={item.href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
                   aria-label={`Open ${item.label}`}
-                  className="flex h-8 w-8 items-center justify-center text-charcoal/30 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-500 dark:text-ivory/30"
+                  className="flex h-8 w-8 items-center justify-center text-charcoal/55 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-500 dark:text-ivory/55"
                 >
                   <ArrowUpRight size={16} />
                 </a>

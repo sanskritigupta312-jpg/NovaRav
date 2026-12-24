@@ -15,6 +15,7 @@ const GOALS = [
     summary: 'High-intent Google & Meta ads built to bring steady inquiries straight to your phone or WhatsApp.',
     steps: ['Audit offer & landing page', 'Launch targeted ad sets', 'Optimize weekly for lower cost'],
     link: '/services/digital-marketing',
+    contactService: 'Google / Meta Ads',
   },
   {
     id: 'seo',
@@ -25,6 +26,7 @@ const GOALS = [
     summary: 'Fix technical gaps, target real buyer keywords and build steady organic traffic without ad spend.',
     steps: ['Technical site & speed check', 'Keyword & content plan', 'On-page & local Google Maps SEO'],
     link: '/services/seo-services',
+    contactService: 'SEO',
   },
   {
     id: 'website',
@@ -35,6 +37,7 @@ const GOALS = [
     summary: 'A fast, mobile-friendly site designed to build trust and turn visitors into real calls.',
     steps: ['Clean structure & copy flow', 'Custom mobile-first design', 'Launch with speed & SEO ready'],
     link: '/services/website-design',
+    contactService: 'Website Design',
   },
   {
     id: 'social',
@@ -45,6 +48,7 @@ const GOALS = [
     summary: 'Consistent reels, posts and brand visuals that keep your business visible and memorable.',
     steps: ['Monthly content calendar', 'Reels & creative production', 'Community growth & reporting'],
     link: '/services',
+    contactService: 'Social Media',
   },
 ];
 
@@ -137,9 +141,15 @@ export default function GrowthFinder() {
                   <MessageCircle size={14} />
                   Ask on WhatsApp
                 </a>
-                <Link to={current.link} className="btn-outline !px-5 !py-2.5 text-[13px]">
-                  Explore service
+                <Link
+                  to={`/contact?service=${encodeURIComponent(current.contactService)}`}
+                  className="btn-outline !px-5 !py-2.5 text-[13px]"
+                >
+                  Get a plan
                   <ArrowUpRight size={14} />
+                </Link>
+                <Link to={current.link} className="btn-ghost !px-3 !py-2.5 text-[13px]">
+                  Explore service
                 </Link>
               </div>
             </div>

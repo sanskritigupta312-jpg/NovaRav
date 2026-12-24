@@ -33,6 +33,16 @@ export default function Navbar() {
     };
   }, [open]);
 
+  // Close mobile menu on Escape key for keyboard accessibility
+  useEffect(() => {
+    if (!open) return undefined;
+    function onKeyDown(e) {
+      if (e.key === 'Escape') setOpen(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -97,41 +107,52 @@ export default function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden bg-paper dark:bg-ink border-t border-charcoal/10 dark:border-ivory/10"
-          >
-            <nav className="section-pad flex flex-col gap-1 py-6">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.to}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <NavLink
-                    to={link.to}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between border-b border-charcoal/10 dark:border-ivory/10 py-4 font-display text-2xl ${
-                        isActive ? 'text-gold-500' : 'text-charcoal dark:text-ivory'
-                      }`
-                    }
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-x-0 top-20 bottom-0 bg-ink/50 backdrop-blur-xs lg:hidden"
+            />
+            <motion.div
+              id="mobile-nav"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative overflow-hidden border-t border-charcoal/10 bg-paper dark:border-ivory/10 dark:bg-ink lg:hidden"
+            >
+              <nav className="section-pad flex flex-col gap-1 py-6">
+                {navLinks.map((link, i) => (
+                  <motion.div
+                    key={link.to}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {link.label}
-                    <ArrowUpRight size={20} className="opacity-40" />
-                  </NavLink>
-                </motion.div>
-              ))}
-              <Link to="/contact" className="btn-primary mt-6 w-full">
-                Start a project
-                <ArrowUpRight size={15} />
-              </Link>
-            </nav>
-          </motion.div>
+                    <NavLink
+                      to={link.to}
+                      className={({ isActive }) =>
+                        `flex items-center justify-between border-b border-charcoal/10 dark:border-ivory/10 py-4 font-display text-2xl ${
+                          isActive ? 'text-gold-500' : 'text-charcoal dark:text-ivory'
+                        }`
+                      }
+                    >
+                      {link.label}
+                      <ArrowUpRight size={20} className="opacity-40" />
+                    </NavLink>
+                  </motion.div>
+                ))}
+                <Link to="/contact" className="btn-primary mt-6 w-full">
+                  Start a project
+                  <ArrowUpRight size={15} />
+                </Link>
+              </nav>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
       {/* Thin metallic gold scroll progress indicator along bottom of sticky navbar */}

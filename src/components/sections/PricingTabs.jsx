@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import PricingCard from '../ui/PricingCard';
 import { pricingCategories, pricingFootnote } from '../../data/pricing';
 
 export default function PricingTabs() {
-  const [activeId, setActiveId] = useState(pricingCategories[0]?.id);
-  const activeCat = pricingCategories.find((c) => c.id === activeId) || pricingCategories[0];
+  const [searchParams, setSearchParams] = useSearchParams();
+  const paramTab = searchParams.get('tab');
+  const activeCat =
+    pricingCategories.find((c) => c.id === paramTab) || pricingCategories[0];
+
+  function selectTab(id) {
+    setSearchParams({ tab: id }, { replace: true });
+  }
 
   return (
     <section className="section-pad py-10">
-      {/* Interactive category tabs — avoids stacking 4 tall pricing grids vertically */}
+      {/* Interactive shareable category tabs */}
       <div className="mb-7 flex justify-center">
         <div
           role="tablist"
@@ -24,10 +30,10 @@ export default function PricingTabs() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveId(cat.id)}
+                onClick={() => selectTab(cat.id)}
                 className={`rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition-all duration-300 sm:px-5 ${
                   isActive
-                    ? 'bg-gold-gradient text-ink shadow-gold font-bold'
+                    ? 'bg-gold-gradient font-bold text-ink shadow-gold'
                     : 'text-charcoal-muted hover:text-charcoal dark:text-ivory-muted dark:hover:text-ivory'
                 }`}
               >
@@ -45,13 +51,13 @@ export default function PricingTabs() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mb-7 text-center">
             <h3 className="mb-1.5 font-display text-2xl font-medium leading-tight tracking-[-0.01em] text-charcoal dark:text-ivory sm:text-[1.75rem]">
               {activeCat.label}
             </h3>
-            <p className="mx-auto max-w-2xl text-sm text-charcoal-muted dark:text-ivory-muted sm:text-base">
+            <p className="mx-auto max-w-2xl text-[13px] text-charcoal-muted dark:text-ivory-muted">
               {activeCat.tagline}
             </p>
           </div>

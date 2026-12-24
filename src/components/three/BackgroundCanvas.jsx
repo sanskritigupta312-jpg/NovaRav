@@ -36,7 +36,8 @@ export default function BackgroundCanvas() {
 
   const isLowEnd =
     typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2;
-  if (isLowEnd) return null;
+  // Skip heavy WebGL background on mobile phones to keep scrolling silky and save battery
+  if (isLowEnd || isSmallViewport) return null;
 
   const isDark = theme === 'dark';
   const edgeColor = '#C9A227'; // gold-500, constant across themes
