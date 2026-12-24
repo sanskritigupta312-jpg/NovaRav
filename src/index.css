@@ -214,31 +214,3 @@ html:not(.dark) main .grid.gap-px.rounded-2xl {
 html:not(.dark) main a.group.bg-paper-raised:hover {
   background-color: #DDD0B0;
 }
-
-/* Mobile / small-screen hero background (shown where WebGL terrain waves are skipped <= 768px) */
-.mobile-hero-ambient {
-  background-image:
-    radial-gradient(ellipse 85% 55% at 50% -8%, rgba(201, 162, 39, 0.2), transparent 68%),
-    radial-gradient(ellipse 65% 45% at 100% 62%, rgba(212, 175, 55, 0.14), transparent 72%),
-    radial-gradient(ellipse 60% 40% at 0% 92%, rgba(139, 111, 31, 0.12), transparent 70%);
-}
-html:not(.dark) .mobile-hero-ambient {
-  background-image:
-    radial-gradient(ellipse 85% 55% at 50% -8%, rgba(180, 134, 24, 0.18), transparent 68%),
-    radial-gradient(ellipse 65% 45% at 100% 62%, rgba(168, 126, 20, 0.14), transparent 72%),
-    radial-gradient(ellipse 60% 40% at 0% 92%, rgba(120, 88, 12, 0.12), transparent 70%);
-}
-
-.mobile-hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 95% 75% at 50% 30%, black 25%, transparent 82%);
-  -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 30%, black 25%, transparent 82%);
-}
-html:not(.dark) .mobile-hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(110, 78, 10, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(110, 78, 10, 0.09) 1px, transparent 1px);
-}
