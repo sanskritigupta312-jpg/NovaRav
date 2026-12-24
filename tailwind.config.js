@@ -6,10 +6,10 @@ export default {
     extend: {
       colors: {
         ink: {
-          DEFAULT: '#0B0B0D',
-          soft: '#131316',
-          raised: '#1B1B1F',
-          border: 'rgba(255,255,255,0.08)',
+          DEFAULT: '#141519',
+          soft: '#1E2027',
+          raised: '#262932',
+          border: 'rgba(255,255,255,0.11)',
         },
         paper: {
           DEFAULT: '#FAF6EC',

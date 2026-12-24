@@ -85,6 +85,23 @@
   }
 }
 
+/* Dark mode refined surface depth: slightly lifted charcoal cards with faint rim light */
+.dark .card {
+  background-color: #1E2027;
+  border-color: rgba(243, 239, 228, 0.12);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 38px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle architectural dot/grid micro-surface utility for select dark & light bands */
+.minimal-band-bg {
+  background-image: radial-gradient(rgba(201, 162, 39, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+html:not(.dark) .minimal-band-bg {
+  background-image: radial-gradient(rgba(110, 78, 10, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 @layer utilities {
   .mask-fade-x {
     mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);

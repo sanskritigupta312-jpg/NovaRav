@@ -66,7 +66,7 @@ export default function GrowthFinder() {
         className="mb-8"
       />
 
-      <div className="card overflow-hidden p-5 sm:p-6">
+      <div className="card minimal-band-bg overflow-hidden p-5 sm:p-6">
         {/* Goal selector pills with sliding active highlight */}
         <div
           role="tablist"
