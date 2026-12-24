@@ -20,7 +20,7 @@ export default function Logo({
   const markSize =
     size === 'sm' ? 'h-[24px] w-[30px]' : size === 'lg' ? 'h-[34px] w-[42px]' : 'h-[28px] w-[35px]';
   const wordSize =
-    size === 'sm' ? 'h-[15px] w-auto sm:h-[17px]' : size === 'lg' ? 'h-[22px] w-auto' : 'h-[18px] w-auto';
+    size === 'sm' ? 'h-[16px] w-auto sm:h-[18px]' : size === 'lg' ? 'h-[24px] w-auto' : 'h-[20px] w-auto sm:h-[22px]';
   const wordColor = invert ? 'text-ivory' : 'text-charcoal dark:text-ivory';
 
   const gStart = isDark ? '#F3DFA0' : '#5A3D02';

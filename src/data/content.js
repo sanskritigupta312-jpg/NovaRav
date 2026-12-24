@@ -36,11 +36,12 @@ export const navLinks = [
 ];
 
 export const heroContent = {
-  eyebrow: 'Digital Marketing & Growth Agency',
-  headlineTop: 'Attention is',
-  headlineGold: 'earned,',
-  headlineBottom: 'not bought.',
-  sub: "We build brands, websites and performance campaigns for companies who'd rather be remembered than just seen. Strategy‑first, craft‑obsessed, results‑accountable.",
+  eyebrow: 'Performance Marketing & Web Studio',
+  headlineTop: 'Digital growth,',
+  headlineMid: 'crafted for real',
+  headlineBottomPrefix: 'business',
+  headlineGold: 'results.',
+  sub: 'SEO, Google & Meta Ads, and fast websites built to bring real calls, qualified leads, and steady revenue — tracked clearly every month.',
   ctaPrimary: { label: 'Start a project', to: '/contact' },
   ctaSecondary: { label: 'See our results', to: '/results' },
   marquee: [

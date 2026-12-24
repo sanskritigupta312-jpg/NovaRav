@@ -336,7 +336,7 @@ export default function Navbar() {
       >
         {/* Signature 3-column luxury bar: Menu left · Centered Brand · Utility Icons right */}
         <div className="section-pad grid h-[60px] grid-cols-[1fr_auto_1fr] items-center gap-2">
-          {/* Left: crisp hamburger trigger (desktop & mobile) */}
+          {/* Left: bold crisp hamburger trigger (desktop & mobile) */}
           <div className="flex items-center justify-start">
             <button
               type="button"
@@ -344,9 +344,9 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="site-drawer"
               onClick={() => setOpen((v) => !v)}
-              className="-ml-1.5 flex h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300"
+              className="-ml-1.5 flex h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
             >
-              <Menu size={22} strokeWidth={1.65} />
+              <Menu size={25} strokeWidth={1.9} />
             </button>
           </div>
 
@@ -355,22 +355,22 @@ export default function Navbar() {
             <Logo size="md" showMark={false} />
           </div>
 
-          {/* Right: crisp uniform utility icon group matching reference size & color */}
-          <div className="flex items-center justify-end gap-1 sm:gap-2.5">
+          {/* Right: crisp pure-white large utility icons */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3.5">
             <a
               href={`tel:${brand.phoneHref}`}
               aria-label="Call Novarav"
-              className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300 sm:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400 sm:flex"
             >
-              <Phone size={20} strokeWidth={1.55} />
+              <Phone size={22} strokeWidth={1.85} />
             </a>
 
             <Link
               to="/contact"
               aria-label="Start a project"
-              className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300 sm:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400 sm:flex"
             >
-              <Mail size={20} strokeWidth={1.55} />
+              <Mail size={22} strokeWidth={1.85} />
             </Link>
 
             <button
@@ -378,9 +378,9 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
               aria-pressed={isDark}
-              className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:text-gold-600 dark:text-white dark:hover:text-gold-300"
+              className="-mr-1.5 flex h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
             >
-              {isDark ? <Sun size={20} strokeWidth={1.55} /> : <Moon size={20} strokeWidth={1.55} />}
+              {isDark ? <Sun size={22} strokeWidth={1.85} /> : <Moon size={22} strokeWidth={1.85} />}
             </button>
           </div>
         </div>

@@ -28,11 +28,21 @@ const TICKS = Array.from({ length: 27 }, (_, i) => i);
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-black/15 bg-paper dark:border-ivory/10 dark:bg-black lg:pt-[60px]">
+    <section className="relative overflow-hidden border-b border-black/15 bg-paper dark:border-ivory/10 dark:bg-[#050504] lg:pt-[60px]">
       {/* Subtle film-grain backdrop texture */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.025] dark:opacity-[0.045]" />
 
-      {/* Mobile / tablet luxury sculptural background covering the full first screen (matches desktop WebGL skip <= 768px) */}
+      {/* Warm studio atmospheric gold glow bridging left copy and right Blueprint sheet */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 68% at 72% 48%, rgba(221, 181, 108, 0.14), transparent 72%), radial-gradient(ellipse 40% 45% at 15% 18%, rgba(157, 113, 48, 0.09), transparent 70%)',
+        }}
+      />
+
+      {/* Mobile / tablet luxury sculptural background covering the full first screen */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] overflow-hidden min-[769px]:hidden"
@@ -53,10 +63,10 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-paper/40 via-transparent to-transparent dark:from-black/45 dark:via-transparent dark:to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-paper/55 via-paper/15 to-transparent dark:from-black/70 dark:via-black/25 dark:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper dark:to-black" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper dark:to-[#050504]" />
       </div>
 
-      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:min-h-[calc(100svh-60px)] lg:grid-cols-[1.25fr_0.75fr] lg:gap-10 lg:py-10">
+      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:min-h-[calc(100svh-60px)] lg:grid-cols-[1.18fr_0.82fr] lg:gap-8 lg:py-8">
         <motion.div
           variants={container}
           initial="hidden"
@@ -83,28 +93,31 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* True semantic H1 in Marcellus display serif */}
-          <h1 className="font-display font-normal text-display-xl text-black dark:text-white">
+          {/* True semantic H1 in Marcellus — 3 balanced lines with inline italic gold punch word */}
+          <h1 className="font-display font-normal text-[clamp(2.7rem,9.8vw,5.1rem)] leading-[1.03] tracking-[0.002em] text-black dark:text-white sm:text-[clamp(3.25rem,5.4vw,5.1rem)]">
             <motion.span variants={item} className="block text-balance">
               {heroContent.headlineTop}
             </motion.span>
-            <motion.span variants={item} className="block italic text-gold-600 dark:text-gold-400 text-balance">
-              {heroContent.headlineGold}
+            <motion.span variants={item} className="block text-balance">
+              {heroContent.headlineMid}
             </motion.span>
             <motion.span variants={item} className="block text-balance">
-              {heroContent.headlineBottom}
+              {heroContent.headlineBottomPrefix}{' '}
+              <span className="italic text-gold-600 dark:text-gold-400">
+                {heroContent.headlineGold}
+              </span>
             </motion.span>
           </h1>
 
-          {/* Refined Instrument Sans lead copy */}
+          {/* Clear, high-converting Instrument Sans lead copy */}
           <motion.p
             variants={item}
-            className="mt-5 max-w-[48ch] font-sans text-[15.5px] leading-[1.65] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-6 sm:text-[17.5px]"
+            className="mt-5 max-w-[46ch] font-sans text-[15.5px] leading-[1.65] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-6 sm:text-[17.5px]"
           >
             {heroContent.sub}
           </motion.p>
 
-          {/* Signature Maviinci-grade CTAs: riveted metallic glint tag + stitched dashed outline */}
+          {/* Signature CTAs: riveted metallic glint tag + stitched dashed outline */}
           <motion.div
             variants={item}
             className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
@@ -114,21 +127,21 @@ export default function Hero() {
                 to={heroContent.ctaPrimary.to}
                 className="mv-tag-btn group flex h-[54px] w-full items-center justify-center gap-3 px-8 text-[14.5px] font-bold tracking-[0.02em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:pl-[62px] sm:pr-8"
               >
-                {/* Embossed N monogram watermark on left */}
+                {/* Clean embossed N mark comfortably clear of the left rivet */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-1/2 hidden -translate-y-1/2 font-display text-[32px] leading-none text-black/20 sm:block"
+                  className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 font-display text-[26px] leading-none text-black/20 sm:block"
                 >
                   N
                 </span>
                 {/* Subtle metallic rivet dots at left/right ends */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-2 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)]"
+                  className="pointer-events-none absolute left-2 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-2 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)]"
+                  className="pointer-events-none absolute right-2 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)]"
                 />
                 <span className="relative z-10">{heroContent.ctaPrimary.label}</span>
                 <ArrowRight
@@ -152,7 +165,7 @@ export default function Hero() {
             </Link>
           </motion.div>
 
-          {/* 3-pillar trust strip with sewn olive-accent square icon badges */}
+          {/* 3-pillar trust strip with sewn olive square icon badges */}
           <motion.div
             variants={item}
             className="mt-7 grid grid-cols-3 gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
@@ -178,16 +191,15 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right visual card (desktop) + floating notched proof ticket below on desktop */}
+        {/* Right visual card + notched proof ticket (cleared from floating bottom-right buttons) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="flex flex-col items-center gap-4 pt-10 lg:items-end lg:pt-0"
+          className="flex flex-col items-center gap-4 pt-10 lg:items-end lg:pt-0 lg:pr-14"
         >
           <HeroMark />
 
-          {/* Floating notched proof ticket echoing Maviinci's bottom-right "Ready in 10 days" card */}
           <Link
             to="/results"
             className="chamfer-sm group relative hidden w-full max-w-sm border border-gold-500/35 bg-black px-5 py-4 text-ivory transition-colors hover:border-gold-400 dark:bg-ink-soft lg:block"
