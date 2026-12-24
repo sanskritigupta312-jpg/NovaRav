@@ -5,18 +5,18 @@ import { testimonials } from '../../data/content';
 
 export default function Testimonials() {
   return (
-    <section className="section-pad py-24 sm:py-32">
+    <section className="section-pad py-10">
       <SectionHeading
-        eyebrow="Kind words"
-        title="What it's like to work with us."
+        eyebrow="Reviews"
+        title="Client Reviews"
         align="center"
-        className="mb-16 sm:mb-20"
+        className="mb-8 sm:mb-10"
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {testimonials.map((t, i) => (
           <RevealOnScroll key={i} delay={i * 0.1} className="h-full">
-            <figure className="card flex h-full flex-col gap-6 p-8">
+            <figure className="card flex h-full flex-col gap-4 p-6">
               <Quote className="text-gold-500/50" size={28} strokeWidth={1.5} />
               <blockquote className="flex-1 text-base leading-relaxed text-charcoal dark:text-ivory">
                 “{t.quote}”

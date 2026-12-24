@@ -9,26 +9,22 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
   const list = limit ? allServices.slice(0, limit) : allServices;
 
   return (
-    <section className="section-pad py-24 sm:py-32">
+    <section className="section-pad py-10">
       {showHeading && (
-        <div className="mb-16 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            eyebrow="What we do"
-            title="Full-service digital marketing, done right."
-            description="Nine disciplines, one senior team — from SEO and paid advertising to social media marketing, lead generation and web development in Lucknow and beyond."
-          />
-          {showCta && (
-            <RevealOnScroll delay={0.15}>
-              <Link
-                to="/services"
-                className="btn-outline shrink-0"
-              >
+        <SectionHeading
+          eyebrow="What we do"
+          title="Our Services"
+          description="Websites, SEO, ads and social media — all handled by one team."
+          className="mb-8 sm:mb-10"
+          action={
+            showCta && (
+              <Link to="/services" className="btn-outline shrink-0">
                 All services
                 <ArrowUpRight size={15} />
               </Link>
-            </RevealOnScroll>
-          )}
-        </div>
+            )
+          }
+        />
       )}
 
       <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-charcoal/10 dark:bg-ivory/10 sm:grid-cols-2 lg:grid-cols-3">
@@ -38,7 +34,7 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
             <RevealOnScroll key={service.id} delay={(i % 3) * 0.08} className="h-full">
               <Link
                 to="/services"
-                className="group relative flex h-full flex-col gap-6 bg-paper-raised dark:bg-ink-soft p-8 transition-colors duration-500 hover:bg-paper-soft dark:hover:bg-ink-raised sm:p-10"
+                className="group relative flex h-full flex-col gap-4 bg-paper-raised dark:bg-ink-soft p-6 transition-colors duration-500 hover:bg-paper-soft dark:hover:bg-ink-raised sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/15 dark:border-ivory/15 text-gold-500 transition-colors duration-500 group-hover:border-gold-500 group-hover:bg-gold-500/10">

@@ -83,7 +83,7 @@ export default function ContactForm() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="card flex flex-col items-center gap-4 p-12 text-center"
+        className="card flex flex-col items-center gap-4 p-8 text-center"
       >
         <CheckCircle2 className="text-gold-500" size={40} strokeWidth={1.5} />
         <h3 className="font-display text-2xl text-charcoal dark:text-ivory">Message sent</h3>
@@ -98,7 +98,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card flex flex-col gap-5 p-8 sm:p-10">
+    <form onSubmit={handleSubmit} className="card flex flex-col gap-4 p-6 sm:p-7">
       {/* Honeypot — hidden from real visitors, bots tend to fill every field */}
       <input
         type="text"

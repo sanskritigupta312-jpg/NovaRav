@@ -33,7 +33,7 @@ export default class ErrorBoundary extends Component {
             </div>
 
             <div className="space-y-2">
-              <h2 className="font-display text-2xl font-medium">Something went wrong</h2>
+              <h3 className="font-display text-2xl font-medium">Something went wrong</h3>
               <p className="text-sm text-charcoal-muted dark:text-ivory-muted leading-relaxed">
                 An unexpected display error occurred. Please refresh or return to the homepage.
               </p>

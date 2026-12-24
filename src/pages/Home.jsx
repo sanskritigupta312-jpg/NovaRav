@@ -1,5 +1,6 @@
 import Hero from "../components/sections/Hero";
 import MarqueeStrip from "../components/sections/MarqueeStrip";
+import GrowthOrbit from "../components/sections/GrowthOrbit";
 import ServicesGrid from "../components/sections/ServicesGrid";
 import FounderSpotlight from "../components/sections/FounderSpotlight";
 import WhyUs from "../components/sections/WhyUs";
@@ -18,6 +19,7 @@ export default function Home() {
       />
       <Hero />
       <MarqueeStrip />
+      <GrowthOrbit />
       <ServicesGrid />
       <FounderSpotlight />
       <WhyUs />

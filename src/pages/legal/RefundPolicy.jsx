@@ -47,7 +47,7 @@ export default function RefundPolicy() {
       />
 
       {/* ── Page Header ── */}
-      <section className="relative overflow-hidden pt-36 pb-14 sm:pt-44 sm:pb-20 border-b border-charcoal/10 dark:border-ivory/10">
+      <section className="relative overflow-hidden pt-28 pb-10 sm:pt-32 border-b border-charcoal/10 dark:border-ivory/10">
         <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-gold-500/10 blur-[140px]" />
         <div className="section-pad max-w-6xl mx-auto">
           {/* Back Navigation */}
@@ -92,8 +92,8 @@ export default function RefundPolicy() {
       </section>
 
       {/* ── Main Layout (Sidebar + Content) ── */}
-      <section className="section-pad py-12 sm:py-20 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[260px_1fr]">
+      <section className="section-pad py-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
           {/* Sticky Sidebar Navigation */}
           <aside className="lg:sticky lg:top-28 lg:h-fit">
             <div className="card p-5 sm:p-6 border border-charcoal/10 dark:border-ivory/10">
@@ -133,16 +133,16 @@ export default function RefundPolicy() {
           </aside>
 
           {/* ── Detailed Policy Sections ── */}
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-8 sm:space-y-10">
             {/* Section 01 */}
             <article id="retainers" className="scroll-mt-32 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   01
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Monthly Retainers &amp; No-Lock-in Promise
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 We believe in earning our clients&rsquo; trust each month through tangible performance. We do not lock brands into 6-month or 12-month punitive contracts.
@@ -175,9 +175,9 @@ export default function RefundPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   02
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Milestone Projects &amp; Upfront Deposits
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 For custom website builds, full brand identities, and standalone design sprints:
@@ -204,9 +204,9 @@ export default function RefundPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   03
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Third-Party &amp; Direct Ad Spend
-                </h2>
+                </h3>
               </div>
               <div className="card p-5 border border-charcoal/10 dark:border-ivory/10 flex items-start gap-3">
                 <Ban size={20} className="text-gold-500 shrink-0 mt-0.5" />
@@ -225,9 +225,9 @@ export default function RefundPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   04
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Revisions &amp; Quality Guarantee
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 Instead of rigid disputes, we build revision rounds into every project milestone. If a concept or campaign draft does not meet your expectations, we collaborate closely during the revision stage to iterate until the deliverable aligns with your strategic objectives.
@@ -240,9 +240,9 @@ export default function RefundPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   05
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   How to Request a Cancellation
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 To pause or cancel an active retainer or upcoming milestone:
@@ -269,9 +269,9 @@ export default function RefundPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   06
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Dispute Resolution
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 In the rare event of a disagreement regarding deliverables or billing, both parties agree to engage in constructive dialogue with agency leadership before taking formal legal steps. Our goal is always a fair resolution that respects both parties&rsquo; time and investment.
@@ -284,9 +284,9 @@ export default function RefundPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   07
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Billing &amp; Invoice Inquiries
-                </h2>
+                </h3>
               </div>
               <div className="card p-6 sm:p-8 bg-paper-soft dark:bg-ink-soft border border-gold-500/30 rounded-2xl space-y-4">
                 <p className="text-sm text-charcoal-muted dark:text-ivory-muted leading-relaxed">

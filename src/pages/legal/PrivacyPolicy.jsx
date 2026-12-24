@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
       />
 
       {/* ── Page Header ── */}
-      <section className="relative overflow-hidden pt-36 pb-14 sm:pt-44 sm:pb-20 border-b border-charcoal/10 dark:border-ivory/10">
+      <section className="relative overflow-hidden pt-28 pb-10 sm:pt-32 border-b border-charcoal/10 dark:border-ivory/10">
         <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-gold-500/10 blur-[140px]" />
         <div className="section-pad max-w-6xl mx-auto">
           {/* Back Navigation */}
@@ -92,8 +92,8 @@ export default function PrivacyPolicy() {
       </section>
 
       {/* ── Main Layout (Sidebar + Content) ── */}
-      <section className="section-pad py-12 sm:py-20 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[260px_1fr]">
+      <section className="section-pad py-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
           {/* Sticky Sidebar Navigation (Desktop) / Horizontal pills (Mobile) */}
           <aside className="lg:sticky lg:top-28 lg:h-fit">
             <div className="card p-5 sm:p-6 border border-charcoal/10 dark:border-ivory/10">
@@ -133,16 +133,16 @@ export default function PrivacyPolicy() {
           </aside>
 
           {/* ── Detailed Policy Sections ── */}
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-8 sm:space-y-10">
             {/* Section 01 */}
             <article id="collection" className="scroll-mt-32 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   01
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Information We Collect
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 We collect minimal information necessary to evaluate growth proposals, communicate regarding engagements, and deliver strategic services. We never collect data we do not require.
@@ -176,9 +176,9 @@ export default function PrivacyPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   02
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   How We Use Your Data
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 All collected information is processed solely for legitimate commercial requirements, including:
@@ -208,9 +208,9 @@ export default function PrivacyPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   03
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Third-Party Processors
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 To guarantee top-tier uptime and enterprise-grade security, we work with vetted external infrastructure partners:
@@ -240,9 +240,9 @@ export default function PrivacyPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   04
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Data Security &amp; Storage
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 All communications sent across this website are protected via modern transport layer security (HTTPS/TLS). Access to client accounts, ad accounts, and briefing materials is strictly limited to active team members bound by non-disclosure agreements.
@@ -258,9 +258,9 @@ export default function PrivacyPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   05
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Cookies &amp; Tracking Technologies
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 We use essential session tokens and privacy-focused performance cookies to remember your theme preferences (dark/light mode) and measure page load speed. You may adjust your browser settings at any time to reject non-essential cookies.
@@ -273,9 +273,9 @@ export default function PrivacyPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   06
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Your Legal Rights
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 Under relevant data protection legislation (including India&rsquo;s Digital Personal Data Protection Act and international privacy frameworks), you possess the right to:
@@ -302,9 +302,9 @@ export default function PrivacyPolicy() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   07
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Grievance Redressal &amp; Contact
-                </h2>
+                </h3>
               </div>
               <div className="card p-6 sm:p-8 bg-paper-soft dark:bg-ink-soft border border-gold-500/30 rounded-2xl space-y-4">
                 <p className="text-sm text-charcoal-muted dark:text-ivory-muted leading-relaxed">

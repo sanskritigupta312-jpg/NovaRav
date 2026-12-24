@@ -18,8 +18,8 @@ const cardDetails = [
 
 export default function FounderSpotlight() {
   return (
-    <section className="section-pad py-24 sm:py-32">
-      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+    <section className="section-pad py-10">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <RevealOnScroll direction="right">
           <div className="relative mx-auto w-full max-w-sm">
             {/* Subtle outer offset frame echoing the studio's editorial aesthetic */}
@@ -33,7 +33,7 @@ export default function FounderSpotlight() {
               style={{ transform: 'rotate(-2.5deg) translateY(6px)' }}
             />
 
-            <div className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/95 p-8 shadow-card backdrop-blur-sm dark:border-ivory/10 dark:bg-ink-soft/90 sm:p-9">
+            <div className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/95 p-6 shadow-card backdrop-blur-sm dark:border-ivory/10 dark:bg-ink-soft/90 sm:p-7">
               {/* Soft ambient gold sheen */}
               <div
                 aria-hidden="true"
@@ -51,11 +51,11 @@ export default function FounderSpotlight() {
 
               <div className="relative flex flex-col gap-5 py-2">
                 <span className="h-px w-10 bg-gold-500" />
-                <blockquote className="font-display text-2xl font-medium leading-snug text-balance text-charcoal dark:text-ivory sm:text-[1.9rem]">
+                <blockquote className="font-display text-xl font-medium leading-snug text-balance text-charcoal dark:text-ivory sm:text-2xl">
                   “Attention is <span className="italic text-gold-500">earned,</span> not bought.”
                 </blockquote>
                 <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
-                  Every brief reviewed personally. Built to be measured by what moved the number, not how busy it looked.
+                  We check every project personally and focus on real results that help your business grow.
                 </p>
               </div>
 
@@ -82,15 +82,15 @@ export default function FounderSpotlight() {
           </div>
         </RevealOnScroll>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           <span className="eyebrow flex items-center gap-3">
             <span className="h-px w-8 bg-gold-500" />
             Meet the founder
           </span>
           <RevealOnScroll delay={0.05}>
-            <h2 className="text-display-md font-display font-medium text-balance text-charcoal dark:text-ivory">
-              Built by someone who’s shipped the work himself.
-            </h2>
+            <h3 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-balance text-charcoal dark:text-ivory">
+              Meet the Founder
+            </h3>
           </RevealOnScroll>
 
           {founderBio.paragraphs.map((p, i) => (

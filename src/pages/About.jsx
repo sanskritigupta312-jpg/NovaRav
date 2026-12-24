@@ -10,23 +10,23 @@ import Seo from "../components/Seo";
 const values = [
   {
     icon: Eye,
-    title: "Clarity over noise",
-    desc: "If a strategy needs three slides of jargon to explain, it isn\u2019t ready. We keep thinking sharp enough to say out loud in one sentence.",
+    title: "Keep it simple",
+    desc: "Good plans are easy to understand. We explain everything clearly with no confusing jargon.",
   },
   {
     icon: ShieldCheck,
-    title: "Honesty over comfort",
-    desc: "We\u2019ll tell a client when their idea won\u2019t work before we take the budget for it. Short-term awkward beats long-term wasted spend.",
+    title: "Always honest",
+    desc: "If an idea won\u2019t help your business, we tell you upfront so you never waste your budget.",
   },
   {
     icon: Zap,
-    title: "Craft over shortcuts",
-    desc: "Templates and stock strategy are how brands start looking like everyone else. We build from the brief, every time.",
+    title: "Built just for you",
+    desc: "We don\u2019t copy-paste the same plan for everyone. Every project is made to fit your goals.",
   },
   {
     icon: Heart,
-    title: "Ownership over excuses",
-    desc: "Every account has a senior person who treats the outcome like it\u2019s their own business, not a client project on a list.",
+    title: "Full responsibility",
+    desc: "A senior team member looks after your work like their own business from day one.",
   },
 ];
 
@@ -44,16 +44,16 @@ export default function About() {
         description="Novarav exists because most marketing work is judged on activity — posts published, ads launched — instead of outcomes. We built the studio around the opposite standard."
       />
       <FounderSpotlight />
-      <section className="section-pad py-24 sm:py-32">
+      <section className="section-pad py-10">
         <SectionHeading
-          eyebrow="What we believe"
-          title="The principles behind every brief."
-          className="mb-16 sm:mb-20"
+          eyebrow="Our values"
+          title="Our Values"
+          className="mb-8 sm:mb-10"
         />
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {values.map((v, i) => (
             <RevealOnScroll key={v.title} delay={i * 0.08}>
-              <div className="card flex h-full gap-5 p-8">
+              <div className="card flex h-full gap-4 p-5 sm:p-6">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/30 text-gold-500">
                   <v.icon size={19} strokeWidth={1.75} />
                 </span>

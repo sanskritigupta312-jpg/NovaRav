@@ -4,12 +4,12 @@ import { process } from '../../data/content';
 
 export default function ProcessTimeline() {
   return (
-    <section className="section-pad py-24 sm:py-32">
+    <section className="section-pad py-10">
       <SectionHeading
         eyebrow="How we work"
-        title="Five stages. No skipped steps."
-        description="Every engagement moves through the same disciplined sequence — it's slower on day one and faster for every day after."
-        className="mb-16 sm:mb-20"
+        title="Our Process"
+        description="Five simple steps so you always know what comes next."
+        className="mb-8 sm:mb-10"
       />
 
       <div className="relative">
@@ -18,7 +18,7 @@ export default function ProcessTimeline() {
         <div className="flex flex-col">
           {process.map((step, i) => (
             <RevealOnScroll key={step.number} delay={i * 0.08}>
-              <div className="group flex gap-6 border-b border-charcoal/10 dark:border-ivory/10 py-8 last:border-none sm:gap-10">
+              <div className="group flex gap-5 border-b border-charcoal/10 dark:border-ivory/10 py-5 last:border-none sm:gap-8 sm:py-6">
                 <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-charcoal/15 dark:border-ivory/15 bg-paper dark:bg-ink font-mono text-sm text-gold-500 transition-colors duration-500 group-hover:border-gold-500 group-hover:bg-gold-500/10">
                   {step.number}
                 </div>

@@ -51,8 +51,8 @@ export default function Footer() {
 
   return (
     <footer className="relative bg-ink/95 text-ivory">
-      <div className="section-pad py-20">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="section-pad py-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
           {/* Brand column */}
           <div className="flex flex-col gap-6">
             <Logo />

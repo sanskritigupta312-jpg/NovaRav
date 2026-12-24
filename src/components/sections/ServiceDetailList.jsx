@@ -4,7 +4,7 @@ import { serviceIcons } from '../../data/serviceIcons';
 
 export default function ServiceDetailList() {
   return (
-    <section className="section-pad py-4 sm:py-8">
+    <section className="section-pad py-10">
       <div className="flex flex-col">
         {services.map((service) => {
           const Icon = serviceIcons[service.icon] || serviceIcons.Sparkles;
@@ -12,7 +12,7 @@ export default function ServiceDetailList() {
             <RevealOnScroll key={service.id} delay={0.05}>
               <div
                 id={service.id}
-                className="grid scroll-mt-28 grid-cols-1 gap-8 border-b border-charcoal/10 dark:border-ivory/10 py-14 lg:grid-cols-[auto_1fr_1fr] lg:gap-16"
+                className="grid scroll-mt-28 grid-cols-1 gap-6 border-b border-charcoal/10 dark:border-ivory/10 py-8 last:border-none lg:grid-cols-[auto_1fr_1fr] lg:gap-10"
               >
                 <div className="flex items-center gap-5 lg:flex-col lg:items-start lg:gap-6">
                   <span className="font-mono text-3xl text-gold-500/60">{service.number}</span>

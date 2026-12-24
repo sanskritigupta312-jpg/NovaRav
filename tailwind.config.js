@@ -42,9 +42,9 @@ export default {
         mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['clamp(3rem, 7vw, 6.5rem)', { lineHeight: '0.98', letterSpacing: '-0.02em' }],
-        'display-lg': ['clamp(2.5rem, 5vw, 4.5rem)', { lineHeight: '1.02', letterSpacing: '-0.015em' }],
-        'display-md': ['clamp(2rem, 3.5vw, 3rem)', { lineHeight: '1.05', letterSpacing: '-0.01em' }],
+        'display-xl': ['clamp(2.5rem, 5.5vw, 4.75rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
+        'display-lg': ['clamp(1.9rem, 3.4vw, 3rem)', { lineHeight: '1.06', letterSpacing: '-0.015em' }],
+        'display-md': ['clamp(1.55rem, 2.35vw, 2.2rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
       },
       letterSpacing: {
         widest2: '0.28em',

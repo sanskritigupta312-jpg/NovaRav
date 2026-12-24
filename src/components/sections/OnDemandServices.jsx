@@ -7,20 +7,20 @@ import { serviceIcons } from '../../data/serviceIcons';
 
 export default function OnDemandServices() {
   return (
-    <section className="section-pad py-20 sm:py-28">
+    <section className="section-pad py-10">
       <SectionHeading
-        eyebrow="Scoped on request"
-        title="A few things worth a proper conversation."
-        description="These don't fit neatly into a fixed-price shelf — the scope swings too much project to project. Tell us what you're building and we'll come back with a number within a day."
-        className="mb-14"
+        eyebrow="Custom work"
+        title="Custom Services"
+        description="Tell us what you need and we'll share a clear price within a day."
+        className="mb-8 sm:mb-10"
       />
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         {onDemandServices.map((s, i) => {
           const Icon = serviceIcons[s.icon];
           return (
             <RevealOnScroll key={s.id} delay={i * 0.08} className="h-full">
-              <div className="card flex h-full flex-col gap-5 p-7 sm:p-8">
+              <div className="card flex h-full flex-col gap-4 p-5 sm:p-6">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/15 text-gold-500 dark:border-ivory/15">
                   <Icon size={20} strokeWidth={1.75} />
                 </span>

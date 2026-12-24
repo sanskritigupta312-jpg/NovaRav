@@ -5,16 +5,16 @@ import { differentiators } from '../../data/content';
 export default function WhyUs() {
   return (
     <section className="bg-ink/95 text-ivory">
-      <div className="section-pad py-24 sm:py-32">
+      <div className="section-pad py-10">
         <SectionHeading
           eyebrow="Why Novarav"
-          title="Opinionated, on purpose."
-          description="We'd rather tell you the truth and lose the project than tell you what you want to hear and lose your trust."
-          className="mb-16 sm:mb-20"
+          title="Why Choose Us"
+          description="We focus on what works so you never waste time or money."
+          className="mb-10 sm:mb-12"
           invert
         />
 
-        <div className="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
           {differentiators.map((d, i) => (
             <RevealOnScroll key={d.title} delay={i * 0.08}>
               <div className="flex gap-6 border-t border-ivory/10 pt-6">

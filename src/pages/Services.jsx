@@ -25,8 +25,8 @@ export default function Services() {
       {/* 6 Service Cards */}
       <ServicesCardGrid showHeading={false} />
 
-      <section className="section-pad py-24 sm:py-32">
-        <SectionHeading eyebrow="Questions" title="Before you reach out." className="mb-14" />
+      <section className="section-pad py-10">
+        <SectionHeading eyebrow="FAQ" title="FAQs" className="mb-8 sm:mb-10" />
         <RevealOnScroll>
           <Accordion items={faqs} />
         </RevealOnScroll>

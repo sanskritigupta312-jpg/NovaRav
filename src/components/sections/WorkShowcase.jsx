@@ -6,25 +6,25 @@ const tiles = [
   {
     icon: Palette,
     title: 'Brand systems',
-    desc: 'Identity work that holds up from a business card to a billboard — built on a real positioning document, not a mood board.',
+    desc: 'Logos, colors and brand style that look great everywhere — online and in print.',
     pattern: 'circles',
   },
   {
     icon: Code2,
     title: 'Web experiences',
-    desc: 'Interfaces engineered around one goal per page: get the right visitor to take one clear, well-earned action.',
+    desc: 'Clean, fast websites built to turn visitors into real calls and inquiries.',
     pattern: 'grid',
   },
   {
     icon: Megaphone,
     title: 'Performance campaigns',
-    desc: 'Media plans that treat every rupee of spend as accountable to a number, reviewed and re-cut on a weekly rhythm.',
+    desc: 'Ad campaigns focused on real results, checked and improved every week.',
     pattern: 'waves',
   },
   {
     icon: PenTool,
     title: 'Content systems',
-    desc: 'Editorial calendars and short-form video built to sound like one brand voice across every single platform.',
+    desc: 'Posts, reels and stories that speak clearly in your brand voice on every app.',
     pattern: 'diagonal',
   },
 ];
@@ -77,18 +77,18 @@ function TilePattern({ pattern }) {
 
 export default function WorkShowcase() {
   return (
-    <section className="section-pad py-24 sm:py-32">
+    <section className="section-pad py-10">
       <SectionHeading
-        eyebrow="What the work looks like"
-        title="Four disciplines, one consistent standard."
-        description="We're intentionally light on public case studies while client NDAs run their course — ask us in a call and we'll walk you through recent work directly."
-        className="mb-16 sm:mb-20"
+        eyebrow="Our work"
+        title="What We Do"
+        description="Book a quick call and we'll gladly walk you through our recent work."
+        className="mb-8 sm:mb-10"
       />
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {tiles.map((tile, i) => (
           <RevealOnScroll key={tile.title} delay={i * 0.08}>
-            <div className="group relative overflow-hidden rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-ink p-10">
+            <div className="group relative overflow-hidden rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-ink p-6 sm:p-7">
               <TilePattern pattern={tile.pattern} />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
               <div className="relative flex flex-col gap-5">

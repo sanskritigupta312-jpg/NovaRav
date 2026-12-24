@@ -19,14 +19,14 @@ const item = {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-32 sm:pt-40">
+    <section className="relative overflow-hidden pt-24 sm:pt-28">
       {/* backdrop texture */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03] dark:opacity-[0.06]" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-gold-500/10 blur-[140px]" />
 
-      <div className="section-pad relative grid grid-cols-1 items-center gap-16 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:pb-28">
+      <div className="section-pad relative grid grid-cols-1 items-center gap-10 pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
         <motion.div variants={container} initial="hidden" animate="show">
-          <motion.span variants={item} className="eyebrow mb-6 flex items-center gap-3">
+          <motion.span variants={item} className="eyebrow mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-gold-500" />
             {heroContent.eyebrow}
           </motion.span>
@@ -45,12 +45,12 @@ export default function Hero() {
 
           <motion.p
             variants={item}
-            className="mt-8 max-w-lg text-base leading-relaxed text-charcoal-muted dark:text-ivory-muted sm:text-lg"
+            className="mt-5 max-w-lg text-base leading-relaxed text-charcoal-muted dark:text-ivory-muted sm:text-lg"
           >
             {heroContent.sub}
           </motion.p>
 
-          <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-5">
+          <motion.div variants={item} className="mt-7 flex flex-wrap items-center gap-4">
             <MagneticButton>
               <Link to={heroContent.ctaPrimary.to} className="btn-primary">
                 {heroContent.ctaPrimary.label}
@@ -62,7 +62,7 @@ export default function Hero() {
             </Link>
           </motion.div>
 
-          <motion.div variants={item} className="mt-16 hidden items-center gap-3 text-charcoal-muted dark:text-ivory-muted sm:flex">
+          <motion.div variants={item} className="mt-8 hidden items-center gap-3 text-charcoal-muted dark:text-ivory-muted sm:flex">
             <ArrowDown size={14} className="animate-bounce text-gold-500" />
             <span className="font-mono text-[11px] uppercase tracking-widest2">Scroll to explore</span>
           </motion.div>

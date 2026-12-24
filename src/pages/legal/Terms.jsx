@@ -47,7 +47,7 @@ export default function Terms() {
       />
 
       {/* ── Page Header ── */}
-      <section className="relative overflow-hidden pt-36 pb-14 sm:pt-44 sm:pb-20 border-b border-charcoal/10 dark:border-ivory/10">
+      <section className="relative overflow-hidden pt-28 pb-10 sm:pt-32 border-b border-charcoal/10 dark:border-ivory/10">
         <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-gold-500/10 blur-[140px]" />
         <div className="section-pad max-w-6xl mx-auto">
           {/* Back Navigation */}
@@ -93,8 +93,8 @@ export default function Terms() {
       </section>
 
       {/* ── Main Layout (Sidebar + Content) ── */}
-      <section className="section-pad py-12 sm:py-20 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[260px_1fr]">
+      <section className="section-pad py-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
           {/* Sticky Sidebar Navigation */}
           <aside className="lg:sticky lg:top-28 lg:h-fit">
             <div className="card p-5 sm:p-6 border border-charcoal/10 dark:border-ivory/10">
@@ -133,16 +133,16 @@ export default function Terms() {
           </aside>
 
           {/* ── Detailed Terms Sections ── */}
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-8 sm:space-y-10">
             {/* Section 01 */}
             <article id="scope" className="scroll-mt-32 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   01
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Scope &amp; Deliverables
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 Every client engagement begins with a defined Scope of Work (SOW) or written proposal that specifies deliverables, milestone dates, and investment tiers. Work outside the written scope will be estimated and billed as an addendum.
@@ -175,9 +175,9 @@ export default function Terms() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   02
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Intellectual Property &amp; Asset Ownership
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 Ownership of deliverables is cleanly structured upon payment completion:
@@ -200,9 +200,9 @@ export default function Terms() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   03
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Client Collaboration &amp; Approvals
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 High-performance growth relies on two-way partnership. To keep projects on schedule:
@@ -220,9 +220,9 @@ export default function Terms() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   04
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Invoicing &amp; Payment Terms
-                </h2>
+                </h3>
               </div>
               <div className="space-y-3 pt-1">
                 <div className="card p-4 border border-charcoal/10 dark:border-ivory/10 flex items-start gap-3">
@@ -252,9 +252,9 @@ export default function Terms() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   05
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Warranties &amp; Limitation of Liability
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 We execute all strategy, design, and code with meticulous craft. However, digital marketing metrics (such as search ranking algorithms, ad auction costs, and platform policy shifts) are governed by external platforms (Google, Meta, Apple).
@@ -270,9 +270,9 @@ export default function Terms() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   06
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Termination &amp; Offboarding
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 Either party may terminate a monthly retainer by providing written notice prior to the start of the subsequent billing cycle. Upon termination, all completed assets, credentials, and documentation are handed over in an orderly offboarding transition.
@@ -285,9 +285,9 @@ export default function Terms() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   07
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Governing Law &amp; Dispute Resolution
-                </h2>
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 These terms are governed by and construed in accordance with the laws of India. Any disputes arising in connection with these terms shall first be addressed through good-faith mutual consultation, failing which the courts of India shall have jurisdiction.
@@ -300,9 +300,9 @@ export default function Terms() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-500/10 font-mono text-xs font-semibold text-gold-500 border border-gold-500/20">
                   08
                 </span>
-                <h2 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
+                <h3 className="font-display text-xl sm:text-2xl font-medium text-charcoal dark:text-ivory">
                   Contract Inquiries &amp; Legal Notices
-                </h2>
+                </h3>
               </div>
               <div className="card p-6 sm:p-8 bg-paper-soft dark:bg-ink-soft border border-gold-500/30 rounded-2xl space-y-4">
                 <p className="text-sm text-charcoal-muted dark:text-ivory-muted leading-relaxed">

@@ -24,20 +24,20 @@ const ICON_COLORS = [
 
 export default function ServicesCardGrid({ showHeading = true }) {
   return (
-    <section className="section-pad py-16 sm:py-24">
+    <section className="section-pad py-10">
       {showHeading && (
-        <div className="mb-16 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col items-start justify-between gap-6 sm:mb-10 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Our Services"
-            title="Everything your business needs to grow online."
-            description="From a stunning website to aggressive digital marketing — four core services, one expert team."
+            title="All Services"
+            description="Websites and digital marketing handled by one team."
           />
         </div>
       )}
 
       {/* Stats bar */}
       <RevealOnScroll>
-        <div className="mb-16 grid grid-cols-3 gap-4 rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-paper-raised dark:bg-ink-soft px-6 py-8 sm:px-12 sm:grid-cols-3">
+        <div className="mb-10 grid grid-cols-3 gap-4 rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-paper-raised dark:bg-ink-soft px-5 py-5 sm:px-10 sm:py-6 sm:grid-cols-3">
           {[
             { value: '40+', label: 'Categories' },
             { value: '1200+', label: 'Website Themes' },
@@ -56,7 +56,7 @@ export default function ServicesCardGrid({ showHeading = true }) {
       </RevealOnScroll>
 
       {/* Service cards — large hero-style layout */}
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6">
         {webServices.map((service, i) => {
           const Icon = serviceIcons[service.icon] || serviceIcons.Sparkles;
           const accent = ACCENT_COLORS[i % ACCENT_COLORS.length];
@@ -73,7 +73,7 @@ export default function ServicesCardGrid({ showHeading = true }) {
                 {/* Background glow */}
                 <div className={`pointer-events-none absolute ${isEven ? '-top-20 -right-20' : '-top-20 -left-20'} h-64 w-64 rounded-full bg-gold-500/5 blur-3xl transition-all duration-700 group-hover:bg-gold-500/10`} />
 
-                <div className={`relative flex flex-col gap-6 p-7 sm:p-10 lg:flex-row lg:items-center lg:gap-12 ${isEven ? '' : 'lg:flex-row-reverse'}`}>
+                <div className={`relative flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-center lg:gap-8 ${isEven ? '' : 'lg:flex-row-reverse'}`}>
                   
                   {/* Image */}
                   <div className="relative lg:w-2/5 shrink-0">
@@ -93,7 +93,7 @@ export default function ServicesCardGrid({ showHeading = true }) {
                   </div>
 
                   {/* Content */}
-                  <div className="flex flex-1 flex-col gap-5 pt-4 lg:pt-0">
+                  <div className="flex flex-1 flex-col gap-3.5 pt-2 lg:pt-0">
                     {/* Icon + eyebrow */}
                     <div className="flex items-center gap-3">
                       <div className={`flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/15 dark:border-ivory/15 bg-paper-raised dark:bg-ink-soft ${iconColor}`}>
@@ -104,7 +104,7 @@ export default function ServicesCardGrid({ showHeading = true }) {
                       </span>
                     </div>
 
-                    <h3 className="font-display text-3xl font-semibold text-charcoal dark:text-ivory sm:text-4xl">
+                    <h3 className="font-display text-xl font-semibold text-charcoal dark:text-ivory sm:text-2xl">
                       {service.title}
                     </h3>
 
@@ -158,12 +158,12 @@ export default function ServicesCardGrid({ showHeading = true }) {
 
       {/* Bottom CTA banner */}
       <RevealOnScroll>
-        <div className="mt-16 rounded-2xl border border-gold-500/20 bg-gradient-to-r from-gold-500/10 via-amber-500/5 to-gold-500/10 px-8 py-10 text-center">
+        <div className="mt-10 rounded-2xl border border-gold-500/20 bg-gradient-to-r from-gold-500/10 via-amber-500/5 to-gold-500/10 px-6 py-7 text-center sm:px-8 sm:py-8">
           <p className="font-display text-2xl font-medium text-charcoal dark:text-ivory mb-2">
-            Want to discuss your project?
+            Have a project in mind?
           </p>
-          <p className="text-charcoal-muted dark:text-ivory-muted mb-6">
-            Feel free to call us. We are always ready to help you.
+          <p className="text-charcoal-muted dark:text-ivory-muted mb-5">
+            Call or message us anytime. We are happy to help.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a

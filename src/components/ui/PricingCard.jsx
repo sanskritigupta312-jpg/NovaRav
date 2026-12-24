@@ -8,7 +8,7 @@ export default function PricingCard({ plan, delay = 0 }) {
   return (
     <RevealOnScroll delay={delay} className="h-full">
       <div
-        className={`card relative flex h-full flex-col gap-6 p-7 sm:p-8 ${
+        className={`card relative flex h-full flex-col gap-4 p-5 sm:p-6 ${
           popular ? 'border-gold-500/50 shadow-gold' : ''
         }`}
       >
@@ -18,21 +18,21 @@ export default function PricingCard({ plan, delay = 0 }) {
           </span>
         )}
 
-        <div className="flex flex-col gap-1 items-center text-center pb-5 border-b border-charcoal/10 dark:border-ivory/10">
-          <h3 className="font-display text-2xl text-charcoal dark:text-ivory mb-3">{name}</h3>
+        <div className="flex flex-col gap-1 items-center text-center pb-4 border-b border-charcoal/10 dark:border-ivory/10">
+          <h3 className="font-display text-xl text-charcoal dark:text-ivory mb-1.5">{name}</h3>
           <div className="flex items-baseline justify-center gap-2">
-            <span className="font-display text-4xl text-charcoal dark:text-ivory">{price}</span>
+            <span className="font-display text-3xl text-charcoal dark:text-ivory sm:text-4xl">{price}</span>
           </div>
         </div>
 
-        <ul className="flex flex-1 flex-col gap-3">
+        <ul className="flex flex-1 flex-col gap-2">
           {features.map((f, idx) => {
             const isExcluded = f.trim().startsWith('✘');
             const label = isExcluded ? f.replace('✘', '').trim() : f;
             return (
               <li
                 key={idx}
-                className={`flex items-start gap-2.5 text-sm leading-snug border-b border-charcoal/5 dark:border-ivory/5 pb-3 last:border-0 ${
+                className={`flex items-start gap-2.5 text-sm leading-snug border-b border-charcoal/5 dark:border-ivory/5 pb-2 last:border-0 ${
                   !isExcluded
                     ? 'text-charcoal dark:text-ivory'
                     : 'text-charcoal-muted/75 dark:text-ivory-muted/50'
@@ -49,7 +49,7 @@ export default function PricingCard({ plan, delay = 0 }) {
           })}
         </ul>
 
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-2">
           <a
             href={`tel:${brand.phoneHref}`}
             className={popular ? 'btn-primary w-full justify-center' : 'btn-outline w-full justify-center'}

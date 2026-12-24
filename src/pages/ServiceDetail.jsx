@@ -60,13 +60,13 @@ export default function ServiceDetail() {
         path={`/services/${service.id}`}
       />
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden pt-36 pb-16 sm:pt-44 sm:pb-20">
+      <section className="relative overflow-hidden pt-28 pb-10 sm:pt-32">
         <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-gold-500/10 blur-[140px]" />
         <div className="section-pad relative">
           {/* Back link */}
           <Link
             to="/services"
-            className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-charcoal-muted dark:text-ivory-muted hover:text-gold-500 transition-colors"
+            className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-charcoal-muted dark:text-ivory-muted hover:text-gold-500 transition-colors"
           >
             <ArrowLeft size={14} />
             All Services
@@ -129,7 +129,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* ── Hero Image ── */}
-      <div className="section-pad mb-16">
+      <div className="section-pad mb-10">
         <RevealOnScroll>
           <div className="overflow-hidden rounded-2xl border border-charcoal/10 dark:border-ivory/10 h-72 sm:h-96">
             <img
@@ -144,17 +144,17 @@ export default function ServiceDetail() {
       </div>
 
       {/* ── Service Types Grid ── */}
-      <section className="section-pad py-12 sm:py-20">
+      <section className="section-pad py-10">
         <RevealOnScroll>
-          <div className="mb-12 flex items-center gap-4">
+          <div className="mb-8 flex items-center gap-4">
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/15 dark:border-ivory/15 text-gold-500">
               <Icon size={20} strokeWidth={1.75} />
             </span>
             <div>
               <p className="eyebrow">What We Offer</p>
-              <h2 className="font-display text-2xl font-medium text-charcoal dark:text-ivory sm:text-3xl">
+              <h3 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-charcoal dark:text-ivory">
                 Types of {service.title}
-              </h2>
+              </h3>
             </div>
           </div>
         </RevealOnScroll>
@@ -176,16 +176,16 @@ export default function ServiceDetail() {
       </section>
 
       {/* ── Deliverables ── */}
-      <section className="section-pad py-12 sm:py-16">
+      <section className="section-pad py-10">
         <RevealOnScroll>
-          <div className="rounded-2xl border border-gold-500/20 bg-ink px-8 py-12 sm:px-16">
+          <div className="rounded-2xl border border-gold-500/20 bg-ink px-6 py-8 sm:px-10 sm:py-10">
             <p className="eyebrow mb-4 !text-gold-400 flex items-center gap-3">
               <span className="h-px w-8 bg-gold-500" />
               What's Included
             </p>
-            <h2 className="font-display text-2xl font-medium text-ivory mb-8 sm:text-3xl">
-              Every {service.title} engagement includes:
-            </h2>
+            <h3 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-ivory mb-6">
+              Every {service.title} plan includes:
+            </h3>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {service.deliverables.map((d, i) => (
                 <motion.div
@@ -206,15 +206,15 @@ export default function ServiceDetail() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="section-pad py-12 sm:py-20">
+      <section className="section-pad py-10">
         <RevealOnScroll>
           <p className="eyebrow mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-gold-500" />
             Common Questions
           </p>
-          <h2 className="font-display text-2xl font-medium text-charcoal dark:text-ivory mb-8 sm:text-3xl">
+          <h3 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-charcoal dark:text-ivory mb-6">
             {service.title} FAQs
-          </h2>
+          </h3>
         </RevealOnScroll>
         <div className="max-w-3xl">
           {service.faqs.map(faq => (
