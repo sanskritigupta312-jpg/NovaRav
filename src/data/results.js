@@ -133,6 +133,37 @@ export const SEO_ANALYTICS_RESULTS = [
   },
 ];
 
+export const EOJ_LEGAL_RESULTS = [
+  {
+    id: 'eoj-profile',
+    tab: 'GMB Profile',
+    src: '/results/eoj-profile.jpg',
+    alt: 'EOJ Legal Google Business Profile in Hamilton, Canada managed by Novarav',
+    caption: 'EOJ Legal · 5.0 ★ (11 reviews), 522 customer interactions in Canada',
+  },
+  {
+    id: 'eoj-interactions',
+    tab: 'Interactions',
+    src: '/results/eoj-interactions.jpg',
+    alt: 'EOJ Legal Google Business Profile interactions showing 522 total interactions',
+    caption: '522 total interactions (Jun–Nov 2026) · 91 interactions in Oct 2026',
+  },
+  {
+    id: 'eoj-calls',
+    tab: 'Calls',
+    src: '/results/eoj-calls.jpg',
+    alt: 'EOJ Legal Google Business Profile calls report showing 98 calls',
+    caption: '98 direct client calls from Google Business Profile (Jun–Nov 2026)',
+  },
+  {
+    id: 'eoj-views',
+    tab: 'Views & Searches',
+    src: '/results/eoj-views.jpg',
+    alt: 'EOJ Legal views and search keywords showing 5,741 profile views',
+    caption: '5,741 profile views · 416 searches ("family lawyer hamilton", "divorce lawyer hamilton")',
+  },
+];
+
 export const RESULT_CATEGORIES = [
   {
     id: 'gmb',
@@ -161,5 +192,13 @@ export const RESULT_CATEGORIES = [
     client: 'The Luxury Castles · Website, GSC & GA4',
     items: SEO_ANALYTICS_RESULTS,
     slideBg: 'bg-white',
+  },
+  {
+    id: 'eoj-legal',
+    title: 'EOJ Legal (Canada)',
+    client: 'EOJ Legal · Lawyer, Hamilton, Canada',
+    items: EOJ_LEGAL_RESULTS,
+    slideBg: 'bg-white',
+    showOnHome: false,
   },
 ];

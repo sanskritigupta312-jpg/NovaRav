@@ -128,7 +128,7 @@ export default function ResultsShowcase() {
       />
 
       <div className="flex flex-col gap-10">
-        {RESULT_CATEGORIES.map((category) => (
+        {RESULT_CATEGORIES.filter((c) => c.showOnHome !== false).map((category) => (
           <ResultCarousel
             key={category.id}
             title={category.title}
