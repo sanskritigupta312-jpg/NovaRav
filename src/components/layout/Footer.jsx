@@ -82,12 +82,28 @@ export default function Footer() {
                 to="/contact"
                 className="mv-tag-btn flex h-[50px] shrink-0 items-center justify-center px-6 text-[13.5px] font-bold tracking-[0.02em] text-black sm:pl-10 sm:pr-6"
               >
-                <span
+                <svg
+                  viewBox="0 0 44 36"
+                  fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-2.5 top-1/2 hidden -translate-y-1/2 font-display text-xl leading-none text-black/20 sm:block"
+                  className="pointer-events-none absolute left-2.5 top-1/2 hidden h-[20px] w-[24px] -translate-y-1/2 text-black/28 sm:block"
                 >
-                  N
-                </span>
+                  <path
+                    d="M4 32 C4 16, 4.5 9, 8.5 5.5 C11.5 3, 14.5 5.5, 19.5 13 L30.5 29 C33 32.5, 36.5 32.5, 38 29 C39.5 25.5, 40 16, 40 4"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M9 32 C9 20, 9.5 13.5, 12.2 11 C14.2 9.2, 16 11, 20.5 17.5 L29.5 30.5 C31.5 33.2, 34 33, 35.2 30.5 C36.2 28, 36.5 18, 36.5 8"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity="0.7"
+                  />
+                </svg>
                 <span className="relative z-10">Start a project</span>
               </Link>
             </div>

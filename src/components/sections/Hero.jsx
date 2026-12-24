@@ -32,15 +32,29 @@ export default function Hero() {
       {/* Subtle film-grain backdrop texture */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.025] dark:opacity-[0.045]" />
 
-      {/* Warm studio atmospheric gold glow bridging left copy and right Blueprint sheet */}
+      {/* Desktop bespoke luxury sculptural background (light & dark) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        style={{
-          background:
-            'radial-gradient(ellipse 55% 68% at 72% 48%, rgba(221, 181, 108, 0.14), transparent 72%), radial-gradient(ellipse 40% 45% at 15% 18%, rgba(157, 113, 48, 0.09), transparent 70%)',
-        }}
-      />
+        className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[769px]:block"
+      >
+        <img
+          src="/hero-desktop-light.jpg"
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          className="h-full w-full object-cover object-center opacity-95 dark:hidden"
+        />
+        <img
+          src="/hero-desktop-dark.jpg"
+          alt=""
+          decoding="async"
+          fetchPriority="high"
+          className="hidden h-full w-full object-cover object-center opacity-95 dark:block"
+        />
+        {/* Subtle left readability wash keeping headline razor sharp while letting ribbons shine center-right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-paper/50 via-transparent to-transparent dark:from-black/55 dark:via-transparent dark:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-paper/60 dark:to-[#050504]/60" />
+      </div>
 
       {/* Mobile / tablet luxury sculptural background covering the full first screen */}
       <div
@@ -71,7 +85,7 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-center pt-16 pb-10 sm:pt-20 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+          className="flex min-h-[100svh] flex-col justify-end pt-28 pb-6 sm:pt-32 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
           {/* Eyebrow + precision horizontal ruler ticks */}
           <motion.div variants={item} className="mb-4 flex flex-col gap-2.5 sm:mb-5">
@@ -127,13 +141,29 @@ export default function Hero() {
                 to={heroContent.ctaPrimary.to}
                 className="mv-tag-btn group flex h-[54px] w-full items-center justify-center gap-3 px-8 text-[14.5px] font-bold tracking-[0.02em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:pl-[62px] sm:pr-8"
               >
-                {/* Clean embossed N mark comfortably clear of the left rivet */}
-                <span
+                {/* Embossed Novarav twin-ribbon N monogram (matches Drawer & Footer logo) */}
+                <svg
+                  viewBox="0 0 44 36"
+                  fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-5 top-1/2 hidden -translate-y-1/2 font-display text-[26px] leading-none text-black/20 sm:block"
+                  className="pointer-events-none absolute left-4 top-1/2 hidden h-[26px] w-[32px] -translate-y-1/2 text-black/28 sm:block"
                 >
-                  N
-                </span>
+                  <path
+                    d="M4 32 C4 16, 4.5 9, 8.5 5.5 C11.5 3, 14.5 5.5, 19.5 13 L30.5 29 C33 32.5, 36.5 32.5, 38 29 C39.5 25.5, 40 16, 40 4"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M9 32 C9 20, 9.5 13.5, 12.2 11 C14.2 9.2, 16 11, 20.5 17.5 L29.5 30.5 C31.5 33.2, 34 33, 35.2 30.5 C36.2 28, 36.5 18, 36.5 8"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity="0.7"
+                  />
+                </svg>
                 {/* Subtle metallic rivet dots at left/right ends */}
                 <span
                   aria-hidden="true"
@@ -165,20 +195,20 @@ export default function Hero() {
             </Link>
           </motion.div>
 
-          {/* 3-pillar trust strip with sewn olive square icon badges */}
+          {/* 3-pillar trust strip pinned to bottom on mobile with centered text labels */}
           <motion.div
             variants={item}
-            className="mt-7 grid grid-cols-3 gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
+            className="mt-7 grid grid-cols-3 items-center gap-2 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
           >
             {TRUST_PILLARS.map(({ icon: Icon, label, sub }) => (
-              <div key={label} className="flex items-start gap-2 sm:items-center sm:gap-3">
+              <div key={label} className="flex items-center gap-2 sm:gap-3">
                 <span
                   className="flex h-8 w-8 shrink-0 items-center justify-center bg-olive text-gold-400 sm:h-9 sm:w-9"
                   style={{ outline: '1px dashed rgba(246, 240, 230, 0.45)', outlineOffset: '-3px' }}
                 >
                   <Icon size={15} strokeWidth={1.7} />
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex flex-col justify-center">
                   <span className="block text-[11px] font-semibold leading-tight text-black dark:text-white sm:text-[13px]">
                     {label}
                   </span>

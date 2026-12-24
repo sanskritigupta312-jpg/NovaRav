@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ChevronRight,
   Mail,
-  Menu,
   MessageCircle,
   Moon,
   Phone,
@@ -336,7 +335,7 @@ export default function Navbar() {
       >
         {/* Signature 3-column luxury bar: Menu left · Big Bold Centered Brand · Crisp Pure-White Icons right */}
         <div className="section-pad grid h-[64px] grid-cols-[1fr_auto_1fr] items-center gap-2">
-          {/* Left: bold crisp pure-white hamburger trigger */}
+          {/* Left: bespoke staggered 3-line reference hamburger trigger */}
           <div className="flex items-center justify-start">
             <button
               type="button"
@@ -344,9 +343,19 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="site-drawer"
               onClick={() => setOpen((v) => !v)}
-              className="-ml-1.5 flex h-10 w-10 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
+              className="-ml-1.5 flex h-10 w-11 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
             >
-              <Menu size={26} strokeWidth={2} />
+              <svg
+                viewBox="0 0 28 20"
+                width="26"
+                height="19"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line x1="1" y1="3" x2="27" y2="3" stroke="currentColor" strokeWidth="2.1" strokeLinecap="square" />
+                <line x1="1" y1="10" x2="18" y2="10" stroke="currentColor" strokeWidth="2.1" strokeLinecap="square" />
+                <line x1="1" y1="17" x2="27" y2="17" stroke="currentColor" strokeWidth="2.1" strokeLinecap="square" />
+              </svg>
             </button>
           </div>
 

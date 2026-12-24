@@ -45,12 +45,28 @@ export default function CTASection() {
                 to="/contact"
                 className="mv-tag-btn group inline-flex h-[54px] items-center gap-3 px-8 text-[14px] font-bold tracking-[0.02em] text-black sm:pl-[56px] sm:pr-8"
               >
-                <span
+                <svg
+                  viewBox="0 0 44 36"
+                  fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-1/2 hidden -translate-y-1/2 font-display text-[28px] leading-none text-black/20 sm:block"
+                  className="pointer-events-none absolute left-3.5 top-1/2 hidden h-[24px] w-[30px] -translate-y-1/2 text-black/28 sm:block"
                 >
-                  N
-                </span>
+                  <path
+                    d="M4 32 C4 16, 4.5 9, 8.5 5.5 C11.5 3, 14.5 5.5, 19.5 13 L30.5 29 C33 32.5, 36.5 32.5, 38 29 C39.5 25.5, 40 16, 40 4"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M9 32 C9 20, 9.5 13.5, 12.2 11 C14.2 9.2, 16 11, 20.5 17.5 L29.5 30.5 C31.5 33.2, 34 33, 35.2 30.5 C36.2 28, 36.5 18, 36.5 8"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    opacity="0.7"
+                  />
+                </svg>
                 <span className="relative z-10">Book a strategy call</span>
                 <ArrowRight
                   size={16}
