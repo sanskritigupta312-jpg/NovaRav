@@ -195,6 +195,37 @@ export const URBAN_BIRD_NETTING_RESULTS = [
   },
 ];
 
+export const KODESTREE_RESULTS = [
+  {
+    id: 'kodestree-profile',
+    tab: 'GMB Profile',
+    src: '/results/kodestree-profile.jpg',
+    alt: 'Kodestree Technologies Google Business Profile in Bengaluru managed by Novarav',
+    caption: 'Kodestree Technologies · 5.0 ★ (45 reviews), 530 customer interactions in Bengaluru',
+  },
+  {
+    id: 'kodestree-interactions',
+    tab: 'Interactions',
+    src: '/results/kodestree-interactions.jpg',
+    alt: 'Kodestree Technologies Google Business Profile interactions showing 530 total interactions',
+    caption: '530 total interactions (Jun–Nov 2026) · Peak 117 interactions in Oct 2026',
+  },
+  {
+    id: 'kodestree-calls',
+    tab: 'Calls',
+    src: '/results/kodestree-calls.jpg',
+    alt: 'Kodestree Technologies Google Business Profile calls report showing 15 calls',
+    caption: '15 calls (Jul–Aug 2026) · 11 calls in Aug 2026',
+  },
+  {
+    id: 'kodestree-views',
+    tab: 'Views & Searches',
+    src: '/results/kodestree-views.jpg',
+    alt: 'Kodestree Technologies views and search terms showing 2,098 profile views',
+    caption: '2,098 profile views · 134 searches including "kodestree" and "ai best institute in bengaluru"',
+  },
+];
+
 export const RESULT_CATEGORIES = [
   {
     id: 'gmb',
@@ -238,6 +269,14 @@ export const RESULT_CATEGORIES = [
     client: 'Urban Bird Netting Service · Bird Net',
     items: URBAN_BIRD_NETTING_RESULTS,
     slideBg: 'bg-[#131313]',
+    showOnHome: false,
+  },
+  {
+    id: 'kodestree',
+    title: 'Kodestree Technologies',
+    client: 'Kodestree Technologies · Education Institution & Hiring',
+    items: KODESTREE_RESULTS,
+    slideBg: 'bg-white',
     showOnHome: false,
   },
 ];
