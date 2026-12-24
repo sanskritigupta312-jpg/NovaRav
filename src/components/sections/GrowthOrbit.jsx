@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BarChart3,
@@ -58,10 +58,10 @@ const PILLARS = [
   },
 ];
 
-// Clean inline vector brand marks so every orbiting planet loads instantly at infinite resolution
+// Clean inline vector brand marks (zero network requests, infinite Retina sharpness)
 function GoogleMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" aria-hidden="true">
       <path fill="#4285F4" d="M23.5 12.27c0-.8-.07-1.6-.21-2.36H12v4.47h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.57-5.15 3.57-8.73z" />
       <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z" />
       <path fill="#FBBC05" d="M5.28 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4-3.1z" />
@@ -72,7 +72,7 @@ function GoogleMark() {
 
 function MetaMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" aria-hidden="true">
       <path
         d="M3.2 15.5c0-3.2 1.6-6.8 3.7-6.8 1.6 0 2.9 1.7 5.1 5.1 2.2 3.4 3.5 5 5.1 5 2.1 0 3.7-2.5 3.7-5.5 0-3-1.6-6.6-3.7-6.6-1.6 0-2.9 1.6-5.1 5-2.2 3.5-3.5 5.2-5.1 5.2-2.1 0-3.7-2.4-3.7-5.4Z"
         stroke="#0866FF"
@@ -87,7 +87,7 @@ function MetaMark() {
 function InstagramMark() {
   const id = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={`ig-${id}`} x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#FD5949" />
@@ -104,7 +104,7 @@ function InstagramMark() {
 
 function YouTubeMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" aria-hidden="true">
       <rect x="1.5" y="4.5" width="21" height="15" rx="4.2" fill="#FF0000" />
       <polygon points="10,8.7 16,12 10,15.3" fill="#FFFFFF" />
     </svg>
@@ -113,7 +113,7 @@ function YouTubeMark() {
 
 function ChatGPTMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
       <circle cx="12" cy="12" r="3.4" />
       <ellipse cx="12" cy="12" rx="9.5" ry="4.1" transform="rotate(0 12 12)" />
       <ellipse cx="12" cy="12" rx="9.5" ry="4.1" transform="rotate(60 12 12)" />
@@ -125,7 +125,7 @@ function ChatGPTMark() {
 function GeminiMark() {
   const id = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" aria-hidden="true">
       <defs>
         <linearGradient id={`gm-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#4285F4" />
@@ -143,7 +143,7 @@ function GeminiMark() {
 
 function ClaudeMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" aria-hidden="true">
       <path
         fill="#D97757"
         d="M12 2.2l1.45 6.4 5.95-2.75-3.6 5.45L22 12l-6.2.7 3.6 5.45-5.95-2.75L12 21.8l-1.45-6.4-5.95 2.75 3.6-5.45L2 12l6.2-.7-3.6-5.45 5.95 2.75L12 2.2Z"
@@ -154,7 +154,7 @@ function ClaudeMark() {
 
 function GoogleCloudMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" aria-hidden="true">
       <path fill="#4285F4" d="M18.6 17.5H7.2a4.7 4.7 0 0 1-.8-9.33A5.8 5.8 0 0 1 17.7 9.6a3.96 3.96 0 0 1 .9 7.9Z" />
       <path fill="#34A853" d="M7.2 17.5h4.8v-3.1H7.2a1.55 1.55 0 0 1 0-3.1h.6V8.2a4.7 4.7 0 0 0-.6 9.3Z" />
       <path fill="#FBBC05" d="M18.6 17.5h-6.6v-3.1h6.6a1.55 1.55 0 0 0 0-3.1h-.9V9.6a3.96 3.96 0 0 1 .9 7.9Z" />
@@ -165,7 +165,7 @@ function GoogleCloudMark() {
 
 function AnalyticsMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" aria-hidden="true">
       <rect x="15.5" y="3.5" width="4.5" height="17" rx="2.2" fill="#E37400" />
       <rect x="9.8" y="9.5" width="4.5" height="11" rx="2.2" fill="#F9AB00" />
       <circle cx="6.2" cy="18.2" r="2.3" fill="#F9AB00" />
@@ -175,7 +175,7 @@ function AnalyticsMark() {
 
 function LinkedInMark() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" aria-hidden="true">
       <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#0A66C2" />
       <path
         fill="#FFFFFF"
@@ -185,44 +185,146 @@ function LinkedInMark() {
   );
 }
 
-const INNER_PLANETS = [
-  { name: 'Google', angle: 0, Component: GoogleMark },
-  { name: 'Meta', angle: 90, Component: MetaMark },
-  { name: 'Instagram', angle: 180, Component: InstagramMark },
-  { name: 'YouTube', angle: 270, Component: YouTubeMark },
+const INNER_RING = {
+  tiltZ: -16,
+  tiltX: 60,
+  radiusPct: 35,
+  duration: 18,
+  reverse: false,
+  planets: [
+    { name: 'Google', role: 'Search & SEO', angle: 0, glow: '#4285F4', Component: GoogleMark },
+    { name: 'Meta', role: 'Paid Ads & Reach', angle: 90, glow: '#0866FF', Component: MetaMark },
+    { name: 'Instagram', role: 'Reels & Branding', angle: 180, glow: '#D6249F', Component: InstagramMark },
+    { name: 'YouTube', role: 'Video Marketing', angle: 270, glow: '#FF0000', Component: YouTubeMark },
+  ],
+};
+
+const OUTER_RING = {
+  tiltZ: 14,
+  tiltX: 62,
+  radiusPct: 48,
+  duration: 28,
+  reverse: true,
+  planets: [
+    { name: 'ChatGPT', role: 'AI Workflows', angle: 0, glow: '#DDB56C', Component: ChatGPTMark },
+    { name: 'Gemini', role: 'AI Research', angle: 60, glow: '#9B72CB', Component: GeminiMark },
+    { name: 'Claude AI', role: 'AI Strategy', angle: 120, glow: '#D97757', Component: ClaudeMark },
+    { name: 'Google Cloud', role: 'Web Scale', angle: 180, glow: '#4285F4', Component: GoogleCloudMark },
+    { name: 'Analytics', role: 'Data & Tracking', angle: 240, glow: '#F9AB00', Component: AnalyticsMark },
+    { name: 'LinkedIn', role: 'B2B Leads', angle: 300, glow: '#0A66C2', Component: LinkedInMark },
+  ],
+};
+
+const STARS = [
+  { x: 12, y: 18, s: 2.5, d: 0 },
+  { x: 86, y: 14, s: 3, d: 0.9 },
+  { x: 78, y: 82, s: 2, d: 1.5 },
+  { x: 16, y: 78, s: 2.5, d: 0.4 },
+  { x: 48, y: 7, s: 2, d: 1.2 },
+  { x: 92, y: 52, s: 2.5, d: 0.6 },
+  { x: 8, y: 50, s: 2, d: 1.8 },
 ];
 
-const OUTER_PLANETS = [
-  { name: 'ChatGPT', angle: 0, Component: ChatGPTMark },
-  { name: 'Gemini', angle: 60, Component: GeminiMark },
-  { name: 'Claude AI', angle: 120, Component: ClaudeMark },
-  { name: 'Google Cloud', angle: 180, Component: GoogleCloudMark },
-  { name: 'Google Analytics', angle: 240, Component: AnalyticsMark },
-  { name: 'LinkedIn', angle: 300, Component: LinkedInMark },
-];
-
-function PlanetBadge({ name, Component, angle, radiusPct, duration, reverse }) {
-  const rad = (angle * Math.PI) / 180;
-  const left = 50 + radiusPct * Math.cos(rad);
-  const top = 50 + radiusPct * Math.sin(rad);
+function OrbitRing3D({ ring, isDark, activeName, onHover }) {
+  const { tiltZ, tiltX, radiusPct, duration, reverse, planets } = ring;
+  const stroke = isDark ? 'rgba(221,181,108,0.42)' : 'rgba(157,113,48,0.48)';
+  const cometColor = isDark ? '#F0D9A3' : '#7D5822';
 
   return (
     <div
-      style={{ left: `${left}%`, top: `${top}%` }}
-      className="absolute -translate-x-1/2 -translate-y-1/2"
+      className="pointer-events-none absolute inset-0"
+      style={{
+        transform: `rotateZ(${tiltZ}deg) rotateX(${tiltX}deg)`,
+        transformStyle: 'preserve-3d',
+      }}
     >
-      {/* Counter-rotate so every brand logo stays upright while orbiting like a planet */}
+      {/* Glowing elliptical orbital track + subtle comet trail */}
+      <svg
+        viewBox="0 0 400 400"
+        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        aria-hidden="true"
+      >
+        <circle
+          cx="200"
+          cy="200"
+          r={radiusPct * 4}
+          fill="none"
+          stroke={stroke}
+          strokeWidth={reverse ? '1.25' : '1.6'}
+          strokeDasharray={reverse ? '6 7' : undefined}
+        />
+      </svg>
+
+      {/* Smooth spinning orbital plane with counter-rotated upright planets */}
       <motion.div
-        animate={{ rotate: reverse ? 360 : -360 }}
+        className="pointer-events-none absolute inset-0 origin-center"
+        style={{ transformStyle: 'preserve-3d' }}
+        animate={{ rotateZ: reverse ? -360 : 360 }}
         transition={{ duration, ease: 'linear', repeat: Infinity }}
       >
-        <div
-          title={name}
-          aria-label={name}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/45 bg-white text-black shadow-[0_6px_18px_-4px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:scale-125 dark:border-gold-400/50 dark:bg-[#141311] dark:text-white sm:h-11 sm:w-11"
-        >
-          <Component />
-        </div>
+        {/* Bright comet head traveling along the ring */}
+        <span
+          aria-hidden="true"
+          className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{
+            left: `${50 + radiusPct}%`,
+            top: '50%',
+            backgroundColor: cometColor,
+            boxShadow: `0 0 12px 3px ${cometColor}`,
+          }}
+        />
+
+        {planets.map((planet) => {
+          const rad = (planet.angle * Math.PI) / 180;
+          const left = 50 + radiusPct * Math.cos(rad);
+          const top = 50 + radiusPct * Math.sin(rad);
+          const isActive = activeName === planet.name;
+          const IconComp = planet.Component;
+
+          return (
+            <div
+              key={planet.name}
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                transformStyle: 'preserve-3d',
+              }}
+              className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2"
+            >
+              {/* Step 1: cancel orbital Z spin */}
+              <motion.div
+                style={{ transformStyle: 'preserve-3d' }}
+                animate={{ rotateZ: reverse ? 360 : -360 }}
+                transition={{ duration, ease: 'linear', repeat: Infinity }}
+              >
+                {/* Step 2: cancel plane X/Z tilt -> every logo stays 100% upright & flat! */}
+                <div style={{ transform: `rotateX(${-tiltX}deg) rotateZ(${-tiltZ}deg)` }}>
+                  <button
+                    type="button"
+                    aria-label={`${planet.name} — ${planet.role}`}
+                    onMouseEnter={() => onHover(planet)}
+                    onFocus={() => onHover(planet)}
+                    onMouseLeave={() => onHover(null)}
+                    onBlur={() => onHover(null)}
+                    onClick={() => onHover(isActive ? null : planet)}
+                    style={{
+                      boxShadow: isActive
+                        ? `0 0 0 2px ${planet.glow}, 0 0 22px 2px ${planet.glow}80, 0 8px 20px rgba(0,0,0,0.4)`
+                        : isDark
+                          ? '0 0 0 1px rgba(221,181,108,0.45), 0 8px 18px rgba(0,0,0,0.55)'
+                          : '0 0 0 1px rgba(157,113,48,0.4), 0 8px 18px rgba(0,0,0,0.18)',
+                    }}
+                    className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-black transition-transform duration-200 dark:bg-[#141311] dark:text-white sm:h-11 sm:w-11 ${
+                      isActive ? 'scale-125' : 'hover:scale-[1.15]'
+                    }`}
+                  >
+                    <IconComp />
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          );
+        })}
       </motion.div>
     </div>
   );
@@ -231,7 +333,7 @@ function PlanetBadge({ name, Component, angle, radiusPct, duration, reverse }) {
 export default function GrowthOrbit() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ringStroke = isDark ? '#DDB56C' : '#9D7130';
+  const [hovered, setHovered] = useState(null);
 
   return (
     <section
@@ -243,11 +345,11 @@ export default function GrowthOrbit() {
         <SectionHeading
           eyebrow="What We Offer"
           title="Growth Services"
-          description="SEO, ads, AI tools, analytics and social platforms working together like one connected system."
+          description="Hover or tap any orbiting platform to see how SEO, ads, AI tools and analytics connect inside Novarav."
           className="mb-8 sm:mb-10"
         />
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_450px]">
           {/* Left side: 6 crisp chamfered pillar cards */}
           <div className="order-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:order-1">
             {PILLARS.map((pillar, i) => {
@@ -278,87 +380,101 @@ export default function GrowthOrbit() {
             })}
           </div>
 
-          {/* Right side: Solar-system orbit of real Digital Marketing & AI tool logos */}
-          <div className="order-1 flex items-center justify-center py-4 lg:order-2 lg:py-0">
-            <div className="relative aspect-square w-full max-w-[310px] select-none sm:max-w-[360px] lg:max-w-[380px] xl:max-w-[410px]">
-              {/* Soft atmospheric glow behind the solar system */}
+          {/* Right side: 3D Tilted Crossing-Ellipse Solar System */}
+          <div className="order-1 flex items-center justify-center py-6 lg:order-2 lg:py-0">
+            <div
+              className="relative aspect-square w-full max-w-[330px] select-none sm:max-w-[390px] lg:max-w-[400px] xl:max-w-[440px]"
+              style={{ perspective: '1000px', transformStyle: 'preserve-3d' }}
+            >
+              {/* Soft layered golden nebula aura behind the solar system */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(221,181,108,0.22)_0%,rgba(157,113,48,0.08)_46%,transparent_72%)]"
+                className="pointer-events-none absolute inset-0 rounded-full"
+                style={{
+                  background: isDark
+                    ? 'radial-gradient(circle at center, rgba(221,181,108,0.28) 0%, rgba(157,113,48,0.12) 34%, rgba(62,74,47,0.08) 54%, transparent 72%)'
+                    : 'radial-gradient(circle at center, rgba(157,113,48,0.2) 0%, rgba(221,181,108,0.1) 36%, transparent 70%)',
+                }}
               />
 
-              {/* Crisp orbital guide rings */}
-              <svg viewBox="0 0 400 400" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-                {/* Outer orbit track (r=184 => 46%) */}
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="184"
-                  fill="none"
-                  stroke={ringStroke}
-                  strokeOpacity="0.34"
-                  strokeWidth="1.2"
-                  strokeDasharray="5 7"
+              {/* Subtle twinkling golden stars around the orbits */}
+              {STARS.map((st, idx) => (
+                <motion.span
+                  key={idx}
+                  aria-hidden="true"
+                  animate={{ opacity: [0.25, 0.95, 0.25], scale: [0.8, 1.3, 0.8] }}
+                  transition={{ duration: 3 + (idx % 3), repeat: Infinity, delay: st.d }}
+                  style={{ left: `${st.x}%`, top: `${st.y}%`, width: st.s, height: st.s }}
+                  className="pointer-events-none absolute rounded-full bg-gold-600 dark:bg-gold-400"
                 />
-                {/* Inner orbit track (r=118 => 29.5%) */}
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="118"
-                  fill="none"
-                  stroke={ringStroke}
-                  strokeOpacity="0.45"
-                  strokeWidth="1.35"
+              ))}
+
+              {/* Central glowing Sun Hub (dynamically shows hovered/tapped platform!) */}
+              <div
+                className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-[32%] w-[32%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-gold-500/65 bg-paper px-2 text-center shadow-[0_0_32px_rgba(221,181,108,0.32),0_0_0_7px_rgba(221,181,108,0.1)] dark:bg-[#0B0A08]"
+                style={{ transform: 'translate(-50%, -50%) translateZ(0px)' }}
+              >
+                {/* Slow rotating inner shimmer ring */}
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 14, ease: 'linear', repeat: Infinity }}
+                  className="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-gold-600/45 dark:border-gold-400/45"
                 />
-              </svg>
 
-              {/* Outer orbit layer: counter-clockwise 34s loop (ChatGPT, Gemini, Claude, Cloud, GA4, LinkedIn) */}
-              <motion.div
-                className="absolute inset-0 origin-center will-change-transform"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 34, ease: 'linear', repeat: Infinity }}
-              >
-                {OUTER_PLANETS.map((planet) => (
-                  <PlanetBadge
-                    key={planet.name}
-                    name={planet.name}
-                    Component={planet.Component}
-                    angle={planet.angle}
-                    radiusPct={46}
-                    duration={34}
-                    reverse
-                  />
-                ))}
-              </motion.div>
-
-              {/* Inner orbit layer: clockwise 22s loop (Google, Meta, Instagram, YouTube) */}
-              <motion.div
-                className="absolute inset-0 origin-center will-change-transform"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 22, ease: 'linear', repeat: Infinity }}
-              >
-                {INNER_PLANETS.map((planet) => (
-                  <PlanetBadge
-                    key={planet.name}
-                    name={planet.name}
-                    Component={planet.Component}
-                    angle={planet.angle}
-                    radiusPct={29.5}
-                    duration={22}
-                    reverse={false}
-                  />
-                ))}
-              </motion.div>
-
-              {/* Central Sun: Novarav core hub */}
-              <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-gold-500/60 bg-paper text-center shadow-[0_0_0_6px_rgba(221,181,108,0.12),0_12px_30px_-10px_rgba(0,0,0,0.45)] dark:bg-black">
-                <span className="font-display text-lg font-medium leading-none tracking-tight text-black dark:text-white sm:text-xl">
-                  {brand.name}
-                </span>
-                <span className="mt-1 font-sans text-[8px] font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400 sm:text-[8.5px]">
-                  Growth Hub
-                </span>
+                {hovered ? (
+                  <>
+                    <span
+                      className="font-display text-[15px] font-medium leading-tight text-black dark:text-white sm:text-[17px]"
+                    >
+                      {hovered.name}
+                    </span>
+                    <span className="mt-1 font-sans text-[8.5px] font-bold uppercase tracking-[0.14em] text-gold-600 dark:text-gold-400 sm:text-[9.5px]">
+                      {hovered.role}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {/* Mini twin-ribbon Novarav emblem */}
+                    <svg
+                      viewBox="0 0 44 36"
+                      fill="none"
+                      aria-hidden="true"
+                      className="mb-1 h-[18px] w-[22px] text-gold-600 dark:text-gold-400 sm:h-[20px] sm:w-[25px]"
+                    >
+                      <path
+                        d="M4 32 C4 16, 4.5 9, 8.5 5.5 C11.5 3, 14.5 5.5, 19.5 13 L30.5 29 C33 32.5, 36.5 32.5, 38 29 C39.5 25.5, 40 16, 40 4"
+                        stroke="currentColor"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="font-display text-[16px] font-medium leading-none tracking-tight text-black dark:text-white sm:text-[18px]">
+                      {brand.name}
+                    </span>
+                    <span className="mt-1 font-sans text-[7.5px] font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400 sm:text-[8.5px]">
+                      Growth Hub
+                    </span>
+                  </>
+                )}
               </div>
+
+              {/* 3D Tilted Inner Orbit Ring (Google, Meta, Instagram, YouTube) */}
+              <OrbitRing3D
+                ring={INNER_RING}
+                isDark={isDark}
+                activeName={hovered?.name}
+                onHover={setHovered}
+              />
+
+              {/* 3D Counter-Tilted Outer Orbit Ring (ChatGPT, Gemini, Claude, Cloud, GA4, LinkedIn) */}
+              <OrbitRing3D
+                ring={OUTER_RING}
+                isDark={isDark}
+                activeName={hovered?.name}
+                onHover={setHovered}
+              />
             </div>
           </div>
         </div>
