@@ -6,7 +6,7 @@ import SectionHeading from '../ui/SectionHeading';
 const RESULTS = [
   {
     id: 'profile',
-    tab: 'GBP Profile',
+    tab: 'GMB Profile',
     src: '/results/gbp-profile.jpg',
     alt: 'Google Business Profile result for Bluepeak managed by Novarav',
   },
