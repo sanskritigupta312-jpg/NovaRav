@@ -113,9 +113,15 @@
 
   /* Signature sewn garment-style olive badge */
   .sewn-badge {
-    @apply inline-flex items-center justify-center bg-olive text-ivory font-sans text-[9.5px] font-bold uppercase tracking-[0.16em] px-2.5 py-1;
+    @apply inline-flex items-center justify-center text-ivory font-sans text-[9.5px] font-bold uppercase tracking-[0.16em] px-2.5 py-1;
+    background-color: #3E4A2F;
     outline: 1px dashed rgba(246, 240, 230, 0.55);
     outline-offset: -3px;
+  }
+
+  /* Explicit fallback so olive badge color renders even before a dev-server restart */
+  .bg-olive {
+    background-color: #3E4A2F;
   }
 
   /* Crisp CSS-gradient hand-stitched divider */
