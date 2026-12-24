@@ -164,6 +164,37 @@ export const EOJ_LEGAL_RESULTS = [
   },
 ];
 
+export const URBAN_BIRD_NETTING_RESULTS = [
+  {
+    id: 'urban-bird-profile',
+    tab: 'GMB Profile',
+    src: '/results/urban-bird-profile.jpg',
+    alt: 'Urban Bird Netting Service Google Business Profile managed by Novarav',
+    caption: 'Urban Bird Netting Service · 503 customer interactions, new 5-star review',
+  },
+  {
+    id: 'urban-bird-interactions',
+    tab: 'Interactions',
+    src: '/results/urban-bird-interactions.jpg',
+    alt: 'Urban Bird Netting Service Google Business Profile interactions showing 503 total interactions',
+    caption: '503 total Business Profile interactions (Jun–Nov 2026)',
+  },
+  {
+    id: 'urban-bird-calls',
+    tab: 'Calls',
+    src: '/results/urban-bird-calls.jpg',
+    alt: 'Urban Bird Netting Service Google Business Profile calls report showing 167 calls',
+    caption: '167 direct client calls from Google Business Profile (Jun–Nov 2026)',
+  },
+  {
+    id: 'urban-bird-views',
+    tab: 'Views & Searches',
+    src: '/results/urban-bird-views.jpg',
+    alt: 'Urban Bird Netting Service views and search terms showing 5,254 profile views',
+    caption: '5,254 profile views · 325 searches ("pigeon net installation", "pigeon net for balcony gurgaon")',
+  },
+];
+
 export const RESULT_CATEGORIES = [
   {
     id: 'gmb',
@@ -199,6 +230,14 @@ export const RESULT_CATEGORIES = [
     client: 'EOJ Legal · Lawyer, Hamilton, Canada',
     items: EOJ_LEGAL_RESULTS,
     slideBg: 'bg-white',
+    showOnHome: false,
+  },
+  {
+    id: 'urban-bird-netting',
+    title: 'Urban Bird Netting Service',
+    client: 'Urban Bird Netting Service · Bird Net',
+    items: URBAN_BIRD_NETTING_RESULTS,
+    slideBg: 'bg-[#131313]',
     showOnHome: false,
   },
 ];
