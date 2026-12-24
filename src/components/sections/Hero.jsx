@@ -32,9 +32,6 @@ const QUICK_SERVICES = [
   { label: 'Brand Strategy', to: '/services' },
 ];
 
-// Precision ruler tick-mark scale directly below the eyebrow
-const TICKS = Array.from({ length: 27 }, (_, i) => i);
-
 export default function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-black/15 bg-paper dark:border-ivory/10 dark:bg-[#050504] lg:pt-[64px]">
@@ -124,25 +121,11 @@ export default function Hero() {
               </motion.span>
             </motion.div>
 
-            {/* Eyebrow + precision horizontal ruler ticks */}
-            <motion.div variants={item} className="flex flex-col gap-2 sm:mb-5 sm:gap-2.5">
-            <span className="eyebrow">{heroContent.eyebrow}</span>
-            <div aria-hidden="true" className="flex h-3 items-end gap-[5px] sm:gap-[6px]">
-              {TICKS.map((t) => {
-                const isMajor = t % 5 === 0;
-                return (
-                  <span
-                    key={t}
-                    className={`block w-px ${
-                      isMajor
-                        ? 'h-3 bg-gold-600/90 dark:bg-gold-400/85'
-                        : 'h-1.5 bg-gold-600/45 dark:bg-gold-400/40'
-                    }`}
-                  />
-                );
-              })}
-            </div>
-          </motion.div>
+            {/* Eyebrow matching every section heading (——— LABEL) */}
+            <motion.span variants={item} className="eyebrow flex items-center gap-3 sm:mb-5">
+              <span className="h-px w-8 bg-gold-500" />
+              {heroContent.eyebrow}
+            </motion.span>
 
           {/* True semantic H1 in Marcellus — 3 balanced lines with inline italic gold punch word */}
           <h1 className="font-display font-normal text-[clamp(2.9rem,11.2vw,5.1rem)] leading-[1.03] tracking-[0.002em] text-black dark:text-white sm:text-[clamp(3.25rem,5.4vw,5.1rem)]">
