@@ -5,7 +5,6 @@ import { ArrowUpRight, CheckCircle2, AlertCircle, ShieldCheck } from 'lucide-rea
 import { brand } from '../../data/content';
 
 const SERVICES = ['SEO', 'Google / Meta Ads', 'Website Design', 'Social Media', 'Branding', 'Not sure yet'];
-const BUDGETS = ['Under ₹25k / mo', '₹25k – ₹50k / mo', '₹50k – ₹1.5L / mo', '₹1.5L+ / mo'];
 
 export default function ContactForm() {
   const [searchParams] = useSearchParams();
@@ -19,7 +18,6 @@ export default function ContactForm() {
     phone: '',
     company: '',
     service: matchedService,
-    budget: BUDGETS[1],
     message: '',
     website: '',
   });
@@ -65,7 +63,6 @@ export default function ContactForm() {
       phone: form.phone,
       company: form.company,
       service: form.service,
-      budget: form.budget,
       message: form.message,
     };
 
@@ -91,7 +88,7 @@ export default function ContactForm() {
     } catch {
       const subject = encodeURIComponent(payload.subject);
       const body = encodeURIComponent(
-        `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nCompany: ${form.company}\nService: ${form.service}\nBudget: ${form.budget}\n\nMessage:\n${form.message}`
+        `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nCompany: ${form.company}\nService: ${form.service}\n\nMessage:\n${form.message}`
       );
       const mailtoHref = `mailto:${brand.email}?subject=${subject}&body=${body}`;
       setFallbackHref(mailtoHref);
@@ -171,31 +168,6 @@ export default function ContactForm() {
                 }`}
               >
                 {svc}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Budget pills */}
-      <div className="flex flex-col gap-2">
-        <span className={labelClass}>Monthly budget (approx.)</span>
-        <div className="flex flex-wrap gap-2">
-          {BUDGETS.map((b) => {
-            const active = form.budget === b;
-            return (
-              <button
-                key={b}
-                type="button"
-                onClick={() => setForm((f) => ({ ...f, budget: b }))}
-                aria-pressed={active}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
-                  active
-                    ? 'border-gold-500/60 bg-gold-500/15 text-gold-700 dark:text-gold-300'
-                    : 'border-charcoal/15 text-charcoal-muted hover:border-gold-500/40 hover:text-charcoal dark:border-ivory/15 dark:text-ivory-muted dark:hover:text-ivory'
-                }`}
-              >
-                {b}
               </button>
             );
           })}
