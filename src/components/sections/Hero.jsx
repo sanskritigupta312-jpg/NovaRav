@@ -96,8 +96,8 @@ export default function Hero() {
           animate="show"
           className="flex min-h-[100svh] flex-col justify-between pt-[84px] pb-6 sm:pt-28 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
-          {/* Main hero content — single clean uniform gap on mobile, zero stacked margins */}
-          <div className="flex flex-1 flex-col justify-center gap-4 lg:block">
+          {/* Main hero content — lower-balanced so bottom gap is halved and moved above */}
+          <div className="flex flex-1 flex-col justify-end gap-4 pb-2 pt-8 lg:block lg:pb-0 lg:pt-0">
             {/* Eye-catching animated live status pill with orbiting dot */}
             <motion.div variants={item} className="inline-flex w-fit items-center gap-2.5 sm:mb-4">
               <Link
