@@ -268,6 +268,14 @@ html:not(.dark) .bg-gold-500\/20:not(:is(.bg-ink, .bg-ink\/95) *) {
   background-color: rgba(74, 50, 0, 0.19);
 }
 
+html:not(.dark) .bg-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-color: rgba(74, 50, 0, 0.42);
+}
+
+html:not(.dark) .bg-gold-500\/80:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-color: rgba(74, 50, 0, 0.85);
+}
+
 html:not(.dark) .bg-gold-line:not(:is(.bg-ink, .bg-ink\/95) *) {
   background-image: linear-gradient(90deg, transparent, #4A3200, transparent);
 }
@@ -291,8 +299,9 @@ html:not(.dark) .border-gold-500\/35:not(:is(.bg-ink, .bg-ink\/95) *) {
 }
 html:not(.dark) .border-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95) *),
 html:not(.dark) .border-gold-500\/50:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .border-gold-500\/60:not(:is(.bg-ink, .bg-ink\/95) *) {
-  border-color: rgba(74, 50, 0, 0.5);
+html:not(.dark) .border-gold-500\/60:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .border-gold-500\/65:not(:is(.bg-ink, .bg-ink\/95) *) {
+  border-color: rgba(74, 50, 0, 0.58);
 }
 
 html:not(.dark) .hover\:border-gold-400:hover:not(:is(.bg-ink, .bg-ink\/95) *),
