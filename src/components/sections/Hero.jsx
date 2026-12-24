@@ -34,11 +34,11 @@ const QUICK_SERVICES = [
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-black/15 bg-paper dark:border-ivory/10 dark:bg-[#050504] lg:pt-[64px]">
+    <section className="relative overflow-hidden border-b border-black/15 bg-paper/40 dark:border-ivory/10 dark:bg-[#050504]/40 lg:pt-[64px]">
       {/* Subtle film-grain backdrop texture */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.025] dark:opacity-[0.045]" />
 
-      {/* Desktop bespoke luxury sculptural background (light & dark) */}
+      {/* Desktop: blend sculptural silk ribbons seamlessly WITH the live 3D WebGL waves behind */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[769px]:block"
@@ -48,18 +48,17 @@ export default function Hero() {
           alt=""
           decoding="async"
           fetchPriority="high"
-          className="h-full w-full object-cover object-center opacity-95 dark:hidden"
+          className="h-full w-full object-cover object-center opacity-75 mix-blend-multiply dark:hidden"
         />
         <img
           src="/hero-desktop-dark.jpg"
           alt=""
           decoding="async"
           fetchPriority="high"
-          className="hidden h-full w-full object-cover object-center opacity-95 dark:block"
+          className="hidden h-full w-full object-cover object-center opacity-80 mix-blend-screen dark:block"
         />
-        {/* Subtle left readability wash keeping headline razor sharp while letting ribbons shine center-right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-paper/50 via-transparent to-transparent dark:from-black/55 dark:via-transparent dark:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-paper/60 dark:to-[#050504]/60" />
+        {/* Subtle left readability wash keeping headline razor sharp */}
+        <div className="absolute inset-0 bg-gradient-to-r from-paper/50 via-transparent to-transparent dark:from-black/50 dark:via-transparent dark:to-transparent" />
       </div>
 
       {/* Mobile / tablet luxury sculptural background covering the full 100svh hero screen */}
