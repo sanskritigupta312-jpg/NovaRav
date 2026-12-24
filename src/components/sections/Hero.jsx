@@ -23,6 +23,15 @@ const TRUST_PILLARS = [
   { icon: ShieldCheck, label: 'Proven results', sub: 'Tracked & verified' },
 ];
 
+const QUICK_SERVICES = [
+  { label: 'SEO Services', to: '/services/seo-services' },
+  { label: 'Google Ads', to: '/services/digital-marketing' },
+  { label: 'Meta Ads', to: '/services/digital-marketing' },
+  { label: 'Website Design', to: '/services/website-design' },
+  { label: 'GMB Local SEO', to: '/services/seo-services' },
+  { label: 'Brand Strategy', to: '/services' },
+];
+
 // Precision ruler tick-mark scale directly below the eyebrow
 const TICKS = Array.from({ length: 27 }, (_, i) => i);
 
@@ -85,10 +94,38 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-end pt-24 pb-4 sm:pt-32 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+          className="flex min-h-[100svh] flex-col justify-between pt-[82px] pb-4 sm:pt-28 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
-          {/* Eyebrow + precision horizontal ruler ticks */}
-          <motion.div variants={item} className="mb-2.5 flex flex-col gap-1.5 sm:mb-5 sm:gap-2.5">
+          {/* Mobile top group: compact animated availability badge + main hero content */}
+          <div className="flex flex-1 flex-col justify-center lg:block">
+            {/* Eye-catching animated live status pill with orbiting dot */}
+            <motion.div variants={item} className="mb-3 inline-flex w-fit items-center gap-2.5 sm:mb-4">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2.5 border border-gold-500/40 bg-paper-raised/80 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-black backdrop-blur-sm transition-colors hover:border-gold-500 hover:bg-gold-500/10 dark:border-gold-400/35 dark:bg-black/60 dark:text-ivory"
+              >
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-600 dark:bg-gold-400" />
+                </span>
+                <span>Booking New Clients</span>
+                <ArrowRight
+                  size={12}
+                  className="text-gold-600 transition-transform duration-300 group-hover:translate-x-0.5 dark:text-gold-400"
+                />
+              </Link>
+              <motion.span
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                className="hidden h-5 w-5 items-center justify-center rounded-full border border-dashed border-gold-600/60 dark:border-gold-400/60 sm:inline-flex"
+              >
+                <span className="h-1 w-1 rounded-full bg-gold-600 dark:bg-gold-400" />
+              </motion.span>
+            </motion.div>
+
+            {/* Eyebrow + precision horizontal ruler ticks */}
+            <motion.div variants={item} className="mb-2.5 flex flex-col gap-1.5 sm:mb-5 sm:gap-2.5">
             <span className="eyebrow">{heroContent.eyebrow}</span>
             <div aria-hidden="true" className="flex h-3 items-end gap-[5px] sm:gap-[6px]">
               {TICKS.map((t) => {
@@ -131,28 +168,30 @@ export default function Hero() {
             {heroContent.sub}
           </motion.p>
 
-          {/* Compact live social-proof micro-row */}
+          {/* Interactive continuously moving clickable service ticker (pauses on hover) */}
           <motion.div
             variants={item}
-            className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-medium text-charcoal-muted dark:text-[#f6f0e6cc] sm:mt-4 sm:text-[12.5px]"
+            className="mask-fade-x group/marquee relative mt-4 w-full max-w-xl overflow-hidden sm:mt-5"
           >
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold-600 dark:bg-gold-400" />
-              7+ Active Accounts
-            </span>
-            <span className="opacity-40" aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1 text-black dark:text-white">
-              <span className="text-gold-600 dark:text-gold-400">★</span>
-              5.0 Rated
-            </span>
-            <span className="opacity-40" aria-hidden="true">·</span>
-            <span>Reply in 24h</span>
+            <div className="flex w-max animate-marquee items-center gap-2 group-hover/marquee:[animation-play-state:paused]">
+              {[...QUICK_SERVICES, ...QUICK_SERVICES].map((svc, idx) => (
+                <Link
+                  key={`${svc.label}-${idx}`}
+                  to={svc.to}
+                  className="inline-flex shrink-0 items-center gap-1.5 border border-gold-600/35 bg-paper-raised/70 px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-black transition-all duration-200 hover:border-gold-600 hover:bg-black hover:text-gold-400 dark:border-gold-400/30 dark:bg-black/65 dark:text-ivory dark:hover:border-gold-400 dark:hover:bg-gold-400 dark:hover:text-black"
+                >
+                  <span className="h-1 w-1 rounded-full bg-gold-600 dark:bg-gold-400" />
+                  <span>{svc.label}</span>
+                  <ArrowRight size={11} className="opacity-70" />
+                </Link>
+              ))}
+            </div>
           </motion.div>
 
           {/* Signature CTAs: side-by-side on ONE line on both mobile and desktop */}
           <motion.div
             variants={item}
-            className="mt-4 grid w-full grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            className="mt-4 grid w-full grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
           >
             <MagneticButton className="w-full sm:w-auto" strength={10}>
               <Link
@@ -212,11 +251,12 @@ export default function Hero() {
               />
             </Link>
           </motion.div>
+          </div>
 
           {/* 3-pillar trust strip pinned to bottom on mobile with tight spacing & centered labels */}
           <motion.div
             variants={item}
-            className="mt-4 grid grid-cols-3 items-center gap-1.5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
+            className="mt-4 grid grid-cols-3 items-center gap-1.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
           >
             {TRUST_PILLARS.map(({ icon: Icon, label, sub }) => (
               <div key={label} className="flex items-center gap-1.5 sm:gap-3">
