@@ -80,7 +80,7 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
                     <span className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#7D5822]">
                       Explore service
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center border border-black/25 bg-transparent text-black transition-colors duration-300 group-hover:border-black group-hover:bg-black group-hover:text-gold-400">
+                    <span className="flex h-8 w-8 items-center justify-center border border-black/25 bg-transparent text-black transition-colors duration-300 group-hover:border-black group-hover:bg-black group-hover:text-white">
                       <ArrowRight
                         size={14}
                         className="transition-transform duration-300 group-hover:translate-x-0.5"

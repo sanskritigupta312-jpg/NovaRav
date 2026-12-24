@@ -81,7 +81,7 @@ export default function WhyUs() {
                   <th className="w-[38%] border-l border-black/10 px-5 py-4 text-black/55">
                     Typical Agency
                   </th>
-                  <th className="w-[38%] bg-black px-5 py-4 text-gold-400">
+                  <th className="w-[38%] bg-black px-5 py-4 text-white">
                     With Novarav
                   </th>
                 </tr>

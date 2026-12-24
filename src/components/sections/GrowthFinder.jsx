@@ -85,7 +85,7 @@ export default function GrowthFinder() {
                 onClick={() => setSelectedId(goal.id)}
                 className={`relative -ml-px -mt-px inline-flex items-center gap-2 border px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 ${
                   isActive
-                    ? 'z-10 border-black bg-black text-gold-400 dark:border-gold-400 dark:bg-gold-400 dark:text-black'
+                    ? 'z-10 border-black bg-black text-white dark:border-gold-400 dark:bg-gold-400 dark:text-black'
                     : 'border-black/20 bg-paper text-black/75 hover:bg-paper-soft hover:text-black dark:border-ivory/20 dark:bg-ink-soft dark:text-ivory/80 dark:hover:text-gold-400'
                 }`}
               >

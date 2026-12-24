@@ -61,7 +61,7 @@ export default function Results() {
                 onClick={() => setActiveFilter(tab.id)}
                 className={`-ml-px -mt-px border px-4 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-[13px] ${
                   active
-                    ? 'z-10 border-black bg-black text-gold-400 dark:border-gold-400 dark:bg-gold-400 dark:text-black'
+                    ? 'z-10 border-black bg-black text-white dark:border-gold-400 dark:bg-gold-400 dark:text-black'
                     : 'border-black/20 bg-white text-black/75 hover:bg-paper-soft hover:text-black dark:border-ivory/20 dark:bg-black dark:text-ivory/80 dark:hover:text-gold-400'
                 }`}
               >

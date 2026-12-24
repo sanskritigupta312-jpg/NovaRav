@@ -45,7 +45,7 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-white'
               onClick={() => setIndex(i)}
               className={`-ml-px -mt-px border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-[13px] ${
                 active
-                  ? 'z-10 border-black bg-black text-gold-400 dark:border-gold-400 dark:bg-gold-400 dark:text-black'
+                  ? 'z-10 border-black bg-black text-white dark:border-gold-400 dark:bg-gold-400 dark:text-black'
                   : 'border-black/20 bg-white text-black/75 hover:bg-paper-soft hover:text-black dark:border-ivory/20 dark:bg-ink-soft dark:text-ivory/80 dark:hover:text-gold-400'
               }`}
             >

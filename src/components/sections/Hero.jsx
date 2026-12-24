@@ -178,7 +178,7 @@ export default function Hero() {
                 <Link
                   key={`${svc.label}-${idx}`}
                   to={svc.to}
-                  className="inline-flex shrink-0 items-center gap-1.5 border border-gold-600/35 bg-paper-raised/70 px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-black transition-all duration-200 hover:border-gold-600 hover:bg-black hover:text-gold-400 dark:border-gold-400/30 dark:bg-black/65 dark:text-ivory dark:hover:border-gold-400 dark:hover:bg-gold-400 dark:hover:text-black"
+                  className="inline-flex shrink-0 items-center gap-1.5 border border-gold-600/35 bg-paper-raised/70 px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-black transition-all duration-200 hover:border-black hover:bg-black hover:text-white dark:border-gold-400/30 dark:bg-black/65 dark:text-ivory dark:hover:border-gold-400 dark:hover:bg-gold-400 dark:hover:text-black"
                 >
                   <span className="h-1 w-1 rounded-full bg-gold-600 dark:bg-gold-400" />
                   <span>{svc.label}</span>
