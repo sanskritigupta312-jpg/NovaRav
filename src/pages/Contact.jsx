@@ -17,6 +17,7 @@ export default function Contact() {
         eyebrow="Contact"
         title="Let's talk about the work."
         description="Tell us a little about the project and where you're stuck — we'll come back with next steps, not a sales script."
+        showDivider={false}
       />
       <section className="section-pad pb-10">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
