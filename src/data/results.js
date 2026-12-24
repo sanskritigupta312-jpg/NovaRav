@@ -1,0 +1,127 @@
+// Single source of truth for all watermarked client results.
+// Add new screenshots to any category array below and both the Home page
+// carousels and the dedicated /results gallery page update automatically.
+
+export const GMB_RESULTS = [
+  {
+    id: 'profile',
+    tab: 'GMB Profile',
+    src: '/results/gmb-profile.jpg',
+    alt: 'Google My Business SEO profile for Hariom Home Nursing Services managed by Novarav',
+    caption: 'Hariom Home Nursing Services · 794 customer interactions, 11 new reviews',
+  },
+  {
+    id: 'interactions',
+    tab: 'Interactions',
+    src: '/results/gmb-interactions.jpg',
+    alt: 'Google My Business interactions showing 196 interactions and +29.8% growth',
+    caption: '196 profile interactions in Oct 2026 (+29.8% vs Oct 2025)',
+  },
+  {
+    id: 'views',
+    tab: 'Views & Searches',
+    src: '/results/gmb-views.jpg',
+    alt: 'Google My Business views and search terms showing 7,533 views and 815 searches',
+    caption: '7,533 profile views · 815 search appearances across top keywords',
+  },
+  {
+    id: 'calls-total',
+    tab: 'Total Calls',
+    src: '/results/gmb-calls-total.jpg',
+    alt: 'Google My Business calls report showing 360 total calls from Jun to Nov 2026',
+    caption: '360 direct calls (Jun–Nov 2026) · Peak 105 calls in Oct 2026',
+  },
+  {
+    id: 'calls-oct',
+    tab: 'Monthly Calls',
+    src: '/results/gmb-calls-oct.jpg',
+    alt: 'Google My Business monthly calls showing 105 calls and +18.0% growth',
+    caption: '105 calls in Oct 2026 (+18.0% vs Oct 2025)',
+  },
+];
+
+export const META_ADS_RESULTS = [
+  {
+    id: 'meta-results',
+    tab: 'Campaign Results',
+    src: '/results/meta-results.jpg',
+    alt: 'Meta Ads campaign results dashboard for Drakkar Active managed by Novarav',
+    caption: 'Drakkar Active · 8 campaigns, 112,603 reach, ₹62,502.48 spent',
+  },
+  {
+    id: 'meta-placements',
+    tab: 'Ad Placements',
+    src: '/results/meta-placements.jpg',
+    alt: 'Meta Ads multi-placement previews across Facebook and Instagram',
+    caption: 'Multi-placement Facebook & Instagram feed, stories, and reels',
+  },
+  {
+    id: 'meta-stories',
+    tab: 'Stories & Reels',
+    src: '/results/meta-stories.jpg',
+    alt: 'Meta Ads Stories, Reels, and Feed previews for Drakkar Active',
+    caption: 'High-converting Stories, Reels & Feed creative variations',
+  },
+  {
+    id: 'meta-creatives',
+    tab: 'Video & Creatives',
+    src: '/results/meta-creatives.jpg',
+    alt: 'Meta Ads video and collage creative previews managed by Novarav',
+    caption: 'Video, collage, and carousel ad formats tested for performance',
+  },
+];
+
+export const GOOGLE_ADS_RESULTS = [
+  {
+    id: 'gads-overview',
+    tab: 'Overview',
+    src: '/results/gads-overview.jpg',
+    alt: 'Google Ads overview showing 1.71K clicks, 59 phone calls, and 45 lead forms',
+    caption: '1.71K clicks · 59 phone calls · 45 lead form submissions (₹41.7K spend)',
+  },
+  {
+    id: 'gads-search-ad',
+    tab: 'Search Ad',
+    src: '/results/gads-search-ad.jpg',
+    alt: 'Google Search Ad preview for VEE Energy with 5,624 impressions and 6.99% CTR',
+    caption: 'VEE Energy Search Ad · 5,624 impressions, 393 clicks, 6.99% CTR',
+  },
+  {
+    id: 'gads-keywords',
+    tab: 'Keywords',
+    src: '/results/gads-keywords.jpg',
+    alt: 'Google Ads top performing keywords showing up to 9.09% CTR',
+    caption: 'Top keywords delivering 7.02% to 9.09% CTR',
+  },
+  {
+    id: 'gads-display-ad',
+    tab: 'Display Ad',
+    src: '/results/gads-display-ad.jpg',
+    alt: 'Google Display Ad preview with 12,237 impressions and 9.79% CTR',
+    caption: 'Display Ad campaign · 12,237 impressions, 1,198 clicks, 9.79% CTR',
+  },
+];
+
+export const RESULT_CATEGORIES = [
+  {
+    id: 'gmb',
+    title: 'Google My Business SEO',
+    client: 'Hariom Home Nursing Services · Lucknow',
+    items: GMB_RESULTS,
+    slideBg: 'bg-white',
+  },
+  {
+    id: 'meta-ads',
+    title: 'Meta Ads Results',
+    client: 'Drakkar Active',
+    items: META_ADS_RESULTS,
+    slideBg: 'bg-white',
+  },
+  {
+    id: 'google-ads',
+    title: 'Google Ads Results',
+    client: 'VEE Energy · Lucknow',
+    items: GOOGLE_ADS_RESULTS,
+    slideBg: 'bg-white',
+  },
+];

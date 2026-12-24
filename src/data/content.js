@@ -30,7 +30,7 @@ export const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Pricing', to: '/pricing' },
-  { label: 'Approach', to: '/work' },
+  { label: 'Results', to: '/results' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -42,7 +42,7 @@ export const heroContent = {
   headlineBottom: 'not bought.',
   sub: "We build brands, websites and performance campaigns for companies who'd rather be remembered than just seen. Strategy‑first, craft‑obsessed, results‑accountable.",
   ctaPrimary: { label: 'Start a project', to: '/contact' },
-  ctaSecondary: { label: 'See our approach', to: '/work' },
+  ctaSecondary: { label: 'See our results', to: '/results' },
   marquee: [
     'Brand Strategy',
     'Performance Marketing',

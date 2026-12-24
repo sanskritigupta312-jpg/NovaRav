@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import ErrorBoundary from './components/ui/ErrorBoundary';
@@ -8,7 +8,7 @@ const About        = lazy(() => import('./pages/About'));
 const Services     = lazy(() => import('./pages/Services'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Pricing      = lazy(() => import('./pages/Pricing'));
-const Work         = lazy(() => import('./pages/Work'));
+const Results      = lazy(() => import('./pages/Results'));
 const Contact      = lazy(() => import('./pages/Contact'));
 const NotFound     = lazy(() => import('./pages/NotFound'));
 const PrivacyPolicy = lazy(() => import('./pages/legal/PrivacyPolicy'));
@@ -26,7 +26,8 @@ export default function App() {
           <Route path="/services"                      element={<Services />} />
           <Route path="/services/:slug"                element={<ServiceDetail />} />
           <Route path="/pricing"                       element={<Pricing />} />
-          <Route path="/work"                          element={<Work />} />
+          <Route path="/results"                       element={<Results />} />
+          <Route path="/work"                          element={<Navigate to="/results" replace />} />
           <Route path="/contact"                       element={<Contact />} />
           <Route path="/privacy-policy"                element={<PrivacyPolicy />} />
           <Route path="/terms"                         element={<Terms />} />

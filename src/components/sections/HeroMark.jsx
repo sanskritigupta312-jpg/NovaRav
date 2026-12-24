@@ -62,11 +62,11 @@ export default function HeroMark() {
         </div>
 
         <Link
-          to="/work"
+          to="/results"
           className="group flex items-center justify-between border-t border-charcoal/10 pt-5 dark:border-ivory/10"
         >
           <span className="font-mono text-[11px] uppercase tracking-widest2 text-charcoal dark:text-ivory transition-colors duration-300 group-hover:text-gold-600 dark:group-hover:text-gold-400">
-            See the full breakdown
+            See client results
           </span>
           <ArrowUpRight
             size={15}

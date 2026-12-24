@@ -49,7 +49,7 @@ A production-grade, hardened website for **Novarav**, a digital growth agency le
 | `/services` | **Services** | Full catalog of digital growth capabilities with expandable FAQs. |
 | `/services/:slug` | **Service Detail** | Deep-dive pages for SEO, Web Design, and Digital Marketing packages. |
 | `/pricing` | **Pricing** | Tiered packages, feature comparison tables, and on-demand services. |
-| `/work` | **Approach** | 5-stage discovery-to-growth framework and discipline showcases. |
+| `/results` | **Results** | Full gallery of verified Google My Business SEO, Meta Ads, and Google Ads results. |
 | `/contact` | **Contact** | Interactive project inquiry form and location map integration. |
 | `/privacy-policy` | **Privacy Policy** | DPDP & GDPR compliant data protection and rights policy. |
 | `/terms` | **Terms & Conditions** | Master service agreements, deliverables, and IP terms. |
