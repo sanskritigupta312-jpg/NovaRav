@@ -117,9 +117,9 @@ export default function ResultsShowcase() {
           })}
         </div>
 
-        {/* Slow auto-sliding carousel — wide crisp container */}
+        {/* Slow auto-sliding carousel — image fits cleanly edge-to-edge with zero sidebars */}
         <div
-          className="mx-auto w-full max-w-6xl"
+          className="mx-auto w-full max-w-[920px]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -142,9 +142,9 @@ export default function ResultsShowcase() {
               </span>
             </div>
 
-            {/* Watermarked screenshot slide */}
+            {/* Watermarked screenshot slide — full-width edge-to-edge fit */}
             <div className="relative overflow-hidden rounded-xl border border-charcoal/10 bg-[#141519] dark:border-ivory/10">
-              <div className="relative aspect-[16/9] max-h-[300px] w-full sm:max-h-[400px] lg:max-h-[450px]">
+              <div className="relative aspect-[1.8/1] w-full">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={current.id}
@@ -152,11 +152,11 @@ export default function ResultsShowcase() {
                     alt={current.alt}
                     draggable={false}
                     onContextMenu={(e) => e.preventDefault()}
-                    initial={{ opacity: 0, scale: 1.02 }}
+                    initial={{ opacity: 0, scale: 1.015 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.99 }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full w-full select-none object-contain"
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full w-full select-none object-cover object-bottom"
                   />
                 </AnimatePresence>
               </div>
