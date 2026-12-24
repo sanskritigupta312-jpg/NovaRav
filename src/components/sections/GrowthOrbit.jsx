@@ -351,7 +351,7 @@ export default function GrowthOrbit() {
     <section
       id="growth-ecosystem"
       aria-label="Digital growth ecosystem"
-      className="relative overflow-hidden border-b border-black/15 bg-paper py-12 dark:border-ivory/10 dark:bg-ink-soft lg:py-16"
+      className="relative overflow-hidden border-b border-black/15 bg-paper/68 py-12 dark:border-ivory/10 dark:bg-ink-soft/62 lg:py-16"
     >
       <div className="section-pad relative">
         <SectionHeading

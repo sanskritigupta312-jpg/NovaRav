@@ -6,7 +6,7 @@ import { brand } from '../../data/content';
 
 export default function CTASection() {
   return (
-    <section className="section-pad bg-paper py-12 dark:bg-black">
+    <section className="section-pad bg-paper/60 py-12 dark:bg-black/55">
       <RevealOnScroll>
         <div className="chamfer-card relative overflow-hidden border border-gold-400/35 bg-[#0F0E0D] px-6 py-12 text-center text-ivory sm:px-12 sm:py-16">
           {/* Services-themed background image */}

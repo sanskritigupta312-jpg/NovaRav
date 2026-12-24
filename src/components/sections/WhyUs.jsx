@@ -40,7 +40,7 @@ const COMPARISON_ROWS = [
 
 export default function WhyUs() {
   return (
-    <section className="border-b border-black/15 bg-paper text-charcoal dark:border-ivory/10 dark:bg-[#F6F0E6] dark:text-black">
+    <section className="border-b border-black/15 bg-paper/82 text-charcoal dark:border-ivory/10 dark:bg-[#F6F0E6]/92 dark:text-black">
       <div className="section-pad py-12 lg:py-16">
         <SectionHeading
           eyebrow="The Novarav Advantage"

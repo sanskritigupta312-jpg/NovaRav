@@ -44,7 +44,7 @@ export default function Results() {
       />
 
       {/* Filter tabs + full responsive gallery of every result */}
-      <section className="section-pad border-b border-black/15 bg-paper py-12 dark:border-ivory/10 dark:bg-ink-soft">
+      <section className="section-pad border-b border-black/15 bg-paper/68 py-12 dark:border-ivory/10 dark:bg-ink-soft/62">
         <div
           role="tablist"
           aria-label="Filter results by category"

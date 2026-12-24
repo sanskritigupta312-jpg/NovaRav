@@ -61,7 +61,7 @@ const fragmentShader = `
     // terrain reads as emerging from the void rather than being clipped.
     float fogFactor = clamp((vViewZ - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
     vec3 finalColor = mix(color, uFogColor, fogFactor);
-    float alpha = (1.0 - fogFactor * 0.92) * 0.8;
+    float alpha = (1.0 - fogFactor * 0.88) * 0.95;
 
     gl_FragColor = vec4(finalColor, alpha);
   }
