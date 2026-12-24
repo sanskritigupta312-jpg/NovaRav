@@ -64,6 +64,33 @@ const META_ADS_RESULTS = [
   },
 ];
 
+const GOOGLE_ADS_RESULTS = [
+  {
+    id: 'gads-overview',
+    tab: 'Overview',
+    src: '/results/gads-overview.jpg',
+    alt: 'Google Ads overview showing 1.71K clicks, 59 phone calls, and 45 lead forms',
+  },
+  {
+    id: 'gads-search-ad',
+    tab: 'Search Ad',
+    src: '/results/gads-search-ad.jpg',
+    alt: 'Google Search Ad preview for VEE Energy with 5,624 impressions and 6.99% CTR',
+  },
+  {
+    id: 'gads-keywords',
+    tab: 'Keywords',
+    src: '/results/gads-keywords.jpg',
+    alt: 'Google Ads top performing keywords showing up to 9.09% CTR',
+  },
+  {
+    id: 'gads-display-ad',
+    tab: 'Display Ad',
+    src: '/results/gads-display-ad.jpg',
+    alt: 'Google Display Ad preview with 12,237 impressions and 9.79% CTR',
+  },
+];
+
 function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-[#121316]' }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -226,6 +253,14 @@ export default function ResultsShowcase() {
         <ResultCarousel
           title="Meta Ads Results"
           items={META_ADS_RESULTS}
+          onZoom={setZoomedItem}
+          isZoomOpen={Boolean(zoomedItem)}
+          slideBg="bg-white"
+        />
+
+        <ResultCarousel
+          title="Google Ads Results"
+          items={GOOGLE_ADS_RESULTS}
           onZoom={setZoomedItem}
           isZoomOpen={Boolean(zoomedItem)}
           slideBg="bg-white"
