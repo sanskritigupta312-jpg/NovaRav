@@ -51,8 +51,8 @@ export default function Navbar() {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="section-pad flex h-20 items-center justify-between">
-        <Logo />
+      <div className="section-pad flex h-16 items-center justify-between">
+        <Logo size="sm" />
 
         <nav className="hidden lg:flex items-center gap-10">
           {navLinks.map((link) => {
@@ -85,7 +85,7 @@ export default function Navbar() {
 
         <div className="hidden lg:flex items-center gap-5">
           <ThemeToggle />
-          <Link to="/contact" className="btn-primary text-xs px-6 py-3">
+          <Link to="/contact" className="btn-primary !px-5 !py-2.5 text-xs">
             Start a project
             <ArrowUpRight size={15} />
           </Link>
@@ -115,7 +115,7 @@ export default function Navbar() {
               transition={{ duration: 0.25 }}
               onClick={() => setOpen(false)}
               aria-hidden="true"
-              className="fixed inset-x-0 top-20 bottom-0 bg-ink/50 backdrop-blur-xs lg:hidden"
+              className="fixed inset-x-0 top-16 bottom-0 bg-ink/50 backdrop-blur-xs lg:hidden"
             />
             <motion.div
               id="mobile-nav"

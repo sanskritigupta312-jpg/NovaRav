@@ -32,11 +32,11 @@ const RESULTS = [
 export default function ResultsShowcase() {
   const [index, setIndex] = useState(0);
 
-  // Auto-advance carousel smoothly every 3 seconds
+  // Auto-advance carousel smoothly every 5 seconds
   useEffect(() => {
     const id = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % RESULTS.length);
-    }, 3000);
+    }, 5000);
     return () => window.clearInterval(id);
   }, []);
 
