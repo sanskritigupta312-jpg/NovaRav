@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import Logo from '../ui/Logo';
 import ThemeToggle from './ThemeToggle';
@@ -10,6 +10,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { scrollYProgress } = useScroll();
+  const progressX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
     function onScroll() {
@@ -43,21 +45,32 @@ export default function Navbar() {
         <Logo />
 
         <nav className="hidden lg:flex items-center gap-10">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={({ isActive }) =>
-                `relative font-mono text-[12px] uppercase tracking-widest2 transition-colors duration-300 ${
-                  isActive
+          {navLinks.map((link) => {
+            const isCurrent =
+              link.to === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(link.to);
+            return (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={`relative py-1 font-mono text-[12px] uppercase tracking-widest2 transition-colors duration-300 ${
+                  isCurrent
                     ? 'text-gold-500'
                     : 'text-charcoal/80 dark:text-ivory/80 hover:text-gold-500'
-                }`
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
+                }`}
+              >
+                {link.label}
+                {isCurrent && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full bg-gold-gradient"
+                  />
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:flex items-center gap-5">
@@ -121,6 +134,12 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+      {/* Thin metallic gold scroll progress indicator along bottom of sticky navbar */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progressX, transformOrigin: '0% 50%' }}
+        className="pointer-events-none h-[2px] w-full bg-gold-gradient opacity-80"
+      />
     </header>
   );
 }

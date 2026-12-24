@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import RevealOnScroll from '../ui/RevealOnScroll';
 import { brand, founderBio } from '../../data/content';
@@ -17,11 +19,33 @@ const cardDetails = [
 ];
 
 export default function FounderSpotlight() {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+
+  function handleMove(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 9,
+      ry: (px - 0.5) * 9,
+      gx: px * 100,
+      gy: py * 100,
+      active: true,
+    });
+  }
+
+  function handleLeave() {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  }
+
   return (
     <section className="section-pad py-10">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <RevealOnScroll direction="right">
-          <div className="relative mx-auto w-full max-w-sm">
+          <div
+            className="relative mx-auto w-full max-w-sm"
+            style={{ perspective: '900px' }}
+          >
             {/* Subtle outer offset frame echoing the studio's editorial aesthetic */}
             <div
               aria-hidden="true"
@@ -33,11 +57,22 @@ export default function FounderSpotlight() {
               style={{ transform: 'rotate(-2.5deg) translateY(6px)' }}
             />
 
-            <div className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/95 p-6 shadow-card backdrop-blur-sm dark:border-ivory/10 dark:bg-ink-soft/90 sm:p-7">
-              {/* Soft ambient gold sheen */}
+            <motion.div
+              onMouseMove={handleMove}
+              onMouseLeave={handleLeave}
+              animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+              style={{ transformStyle: 'preserve-3d' }}
+              className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/95 p-6 shadow-card backdrop-blur-sm dark:border-ivory/10 dark:bg-ink-soft/90 sm:p-7"
+            >
+              {/* Soft moving gold sheen following cursor */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,162,39,0.14),transparent_58%)]"
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                style={{
+                  opacity: tilt.active ? 1 : 0.7,
+                  background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(201,162,39,0.2), transparent 58%)`,
+                }}
               />
 
               <div className="relative flex items-center justify-between gap-4">
@@ -49,36 +84,36 @@ export default function FounderSpotlight() {
                 </span>
               </div>
 
-              <div className="relative flex flex-col gap-5 py-2">
+              <div className="relative flex flex-col gap-4 py-1">
                 <span className="h-px w-10 bg-gold-500" />
                 <blockquote className="font-display text-xl font-medium leading-snug text-balance text-charcoal dark:text-ivory sm:text-2xl">
                   “Attention is <span className="italic text-gold-500">earned,</span> not bought.”
                 </blockquote>
-                <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
+                <p className="text-[13px] leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                   We check every project personally and focus on real results that help your business grow.
                 </p>
               </div>
 
-              <dl className="relative flex flex-col divide-y divide-charcoal/10 border-t border-charcoal/10 pt-2 dark:divide-ivory/10 dark:border-ivory/10">
+              <dl className="relative flex flex-col divide-y divide-charcoal/10 border-t border-charcoal/10 pt-1 dark:divide-ivory/10 dark:border-ivory/10">
                 {cardDetails.map((item) => (
-                  <div key={item.label} className="flex items-center justify-between gap-4 py-3">
+                  <div key={item.label} className="flex items-center justify-between gap-4 py-2.5">
                     <dt className="font-mono text-[10px] uppercase tracking-widest2 text-charcoal-muted dark:text-ivory-muted">
                       {item.label}
                     </dt>
-                    <dd className="text-right text-sm font-medium text-charcoal dark:text-ivory">
+                    <dd className="text-right text-[13px] font-medium text-charcoal dark:text-ivory">
                       {item.value}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="relative border-t border-charcoal/10 pt-5 dark:border-ivory/10">
-                <p className="font-display text-xl text-charcoal dark:text-ivory">{founderBio.name}</p>
-                <p className="mt-0.5 font-mono text-[11px] uppercase tracking-widest2 text-gold-600 dark:text-gold-400">
+              <div className="relative border-t border-charcoal/10 pt-4 dark:border-ivory/10">
+                <p className="font-display text-lg text-charcoal dark:text-ivory">{founderBio.name}</p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-widest2 text-gold-600 dark:text-gold-400">
                   {founderBio.role}
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
         </RevealOnScroll>
 
@@ -95,7 +130,7 @@ export default function FounderSpotlight() {
 
           {founderBio.paragraphs.map((p, i) => (
             <RevealOnScroll key={i} delay={0.1 + i * 0.05}>
-              <p className="max-w-xl text-base leading-relaxed text-charcoal-muted dark:text-ivory-muted">
+              <p className="max-w-xl text-[13px] leading-relaxed text-charcoal-muted dark:text-ivory-muted">
                 {p}
               </p>
             </RevealOnScroll>

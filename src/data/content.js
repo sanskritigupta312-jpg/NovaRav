@@ -23,8 +23,6 @@ export const brand = {
   address: 'Lucknow, UP, India',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/market.minds001?igsh=aG5jM2tsY25rYnpy' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'Twitter / X', href: 'https://twitter.com' },
   ],
 };
 

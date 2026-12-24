@@ -174,7 +174,9 @@ export default function ServicesCardGrid({ showHeading = true }) {
               Call Now — {brand.phoneDisplay}
             </a>
             <a
-              href="https://wa.me/918707858634?text=Hello%2C%20I%20am%20interested%20in%20your%20services."
+              href={`https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
+                'Hello, I am interested in your services.'
+              )}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-charcoal/15 dark:border-ivory/15 px-6 py-3 font-mono text-[12px] uppercase tracking-widest text-charcoal dark:text-ivory hover:border-gold-500/50 transition-all"

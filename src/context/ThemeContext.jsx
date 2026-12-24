@@ -1,10 +1,5 @@
-import { createContext, useEffect, useState, useCallback } from 'react';
-
-export const ThemeContext = createContext({
-  theme: 'dark',
-  toggleTheme: () => {},
-  setTheme: () => {},
-});
+import { useEffect, useState, useCallback } from 'react';
+import { ThemeContext } from './themeContextObject';
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'dark';

@@ -5,6 +5,7 @@ import ServicesGrid from "../components/sections/ServicesGrid";
 import FounderSpotlight from "../components/sections/FounderSpotlight";
 import WhyUs from "../components/sections/WhyUs";
 import Testimonials from "../components/sections/Testimonials";
+import GrowthFinder from "../components/sections/GrowthFinder";
 import CTASection from "../components/sections/CTASection";
 import PageTransition from "../components/layout/PageTransition";
 import Seo from "../components/Seo";
@@ -24,6 +25,7 @@ export default function Home() {
       <FounderSpotlight />
       <WhyUs />
       <Testimonials />
+      <GrowthFinder />
       <CTASection />
     </PageTransition>
   );

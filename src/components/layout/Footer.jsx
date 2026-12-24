@@ -111,16 +111,23 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <span className="eyebrow !text-gold-400">Services</span>
             <ul className="flex flex-col gap-3">
-              {services.slice(0, 5).map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to={`/services/${s.id === 'web-design' ? 'website-design' : s.id === 'seo' ? 'seo-services' : s.id === 'performance-marketing' ? 'digital-marketing' : '/services'}`}
-                    className="text-sm text-ivory-muted transition-colors duration-300 hover:text-gold-300"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
+              {services.slice(0, 5).map((s) => {
+                const slugMap = {
+                  'web-design': '/services/website-design',
+                  seo: '/services/seo-services',
+                  'performance-marketing': '/services/digital-marketing',
+                };
+                return (
+                  <li key={s.id}>
+                    <Link
+                      to={slugMap[s.id] || '/services'}
+                      className="text-sm text-ivory-muted transition-colors duration-300 hover:text-gold-300"
+                    >
+                      {s.title}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
