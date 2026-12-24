@@ -1,15 +1,37 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronRight,
+  Mail,
+  Menu,
+  MessageCircle,
+  Moon,
+  Phone,
+  Sparkles,
+  Sun,
+  X,
+} from 'lucide-react';
 import Logo from '../ui/Logo';
-import ThemeToggle from './ThemeToggle';
-import { navLinks } from '../../data/content';
+import { brand, navLinks } from '../../data/content';
+import { useTheme } from '../../hooks/useTheme';
+
+const SERVICE_LINKS = [
+  { label: 'SEO Services', to: '/services/seo-services' },
+  { label: 'Digital Marketing', to: '/services/digital-marketing' },
+  { label: 'Website Design', to: '/services/website-design' },
+  { label: 'View all services', to: '/services' },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
   const { scrollYProgress } = useScroll();
   const progressX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
@@ -22,10 +44,12 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Close drawer on route navigation
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
 
+  // Lock body scroll while drawer is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => {
@@ -33,7 +57,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  // Close mobile menu on Escape key for keyboard accessibility
+  // Close drawer on Escape key
   useEffect(() => {
     if (!open) return undefined;
     function onKeyDown(e) {
@@ -43,71 +67,84 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
+  const whatsappHref = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
+    brand.whatsappDefaultMessage
+  )}`;
+
+  const isActivePath = (to) =>
+    to === '/' ? location.pathname === '/' : location.pathname.startsWith(to);
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open
-          ? 'bg-paper/85 dark:bg-ink/85 backdrop-blur-lg border-b border-charcoal/10 dark:border-ivory/10'
-          : 'bg-transparent border-b border-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-charcoal/15 bg-paper/95 backdrop-blur-lg dark:border-ivory/10 dark:bg-ink/95'
+          : 'border-b border-charcoal/10 bg-paper/85 backdrop-blur-md dark:border-ivory/10 dark:bg-ink/85'
       }`}
     >
-      <div className="section-pad flex h-16 items-center justify-between">
-        <Logo size="sm" />
-
-        <nav className="hidden lg:flex items-center gap-10">
-          {navLinks.map((link) => {
-            const isCurrent =
-              link.to === '/'
-                ? location.pathname === '/'
-                : location.pathname.startsWith(link.to);
-            return (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={`relative py-1 font-mono text-[12px] font-medium uppercase tracking-widest2 transition-colors duration-300 ${
-                  isCurrent
-                    ? 'text-gold-700 dark:text-gold-400'
-                    : 'text-charcoal dark:text-ivory/85 hover:text-gold-700 dark:hover:text-gold-400'
-                }`}
-              >
-                {link.label}
-                {isCurrent && (
-                  <motion.span
-                    layoutId="nav-active-underline"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full bg-gold-gradient"
-                  />
-                )}
-              </NavLink>
-            );
-          })}
-        </nav>
-
-        <div className="hidden lg:flex items-center gap-5">
-          <ThemeToggle />
-          <Link to="/contact" className="btn-primary !px-5 !py-2.5 text-xs">
-            Start a project
-            <ArrowUpRight size={15} />
-          </Link>
-        </div>
-
-        <div className="flex items-center gap-3 lg:hidden">
-          <ThemeToggle />
+      {/* Signature 3-column luxury bar: Menu left · Centered Brand · Utility Icons right */}
+      <div className="section-pad grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3">
+        {/* Left: hamburger trigger (desktop & mobile) */}
+        <div className="flex items-center justify-start">
           <button
+            type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls="site-drawer"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-charcoal/15 dark:border-ivory/15 text-charcoal dark:text-ivory"
+            className="flex h-10 w-10 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory dark:hover:text-gold-400"
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            <Menu size={22} strokeWidth={1.65} />
+          </button>
+        </div>
+
+        {/* Center: Logo */}
+        <div className="flex items-center justify-center">
+          <Logo size="sm" />
+        </div>
+
+        {/* Right: compact utility icon group */}
+        <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <a
+            href={`tel:${brand.phoneHref}`}
+            aria-label="Call Novarav"
+            className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory/85 dark:hover:text-gold-400 sm:flex"
+          >
+            <Phone size={18} strokeWidth={1.6} />
+          </a>
+
+          <Link
+            to="/contact"
+            aria-label="Start a project"
+            className="hidden h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory/85 dark:hover:text-gold-400 sm:flex"
+          >
+            <Mail size={18} strokeWidth={1.6} />
+          </Link>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            aria-pressed={isDark}
+            className="flex h-9 w-9 items-center justify-center rounded-[3px] text-charcoal transition-colors duration-200 hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory/85 dark:hover:text-gold-400"
+          >
+            {isDark ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
           </button>
         </div>
       </div>
 
+      {/* Thin metallic gold / bronze scroll progress bar along bottom edge */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progressX, transformOrigin: '0% 50%' }}
+        className="pointer-events-none h-[2px] w-full bg-gold-gradient opacity-80"
+      />
+
+      {/* Full-height left slide-in navigation drawer (desktop & mobile) */}
       <AnimatePresence>
         {open && (
           <>
+            {/* Blurred dark scrim */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -115,52 +152,198 @@ export default function Navbar() {
               transition={{ duration: 0.25 }}
               onClick={() => setOpen(false)}
               aria-hidden="true"
-              className="fixed inset-x-0 top-16 bottom-0 bg-ink/50 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm"
             />
-            <motion.div
-              id="mobile-nav"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden border-t border-charcoal/10 bg-paper dark:border-ivory/10 dark:bg-ink lg:hidden"
+
+            <motion.aside
+              id="site-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation"
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-y-0 left-0 z-[60] flex h-[100dvh] w-[88vw] max-w-[360px] flex-col border-r border-charcoal/15 bg-paper text-charcoal shadow-2xl dark:border-ivory/10 dark:bg-[#0B0B0E] dark:text-ivory"
             >
-              <nav className="section-pad flex flex-col gap-1 py-6">
-                {navLinks.map((link, i) => (
-                  <motion.div
-                    key={link.to}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <NavLink
-                      to={link.to}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between border-b border-charcoal/10 dark:border-ivory/10 py-4 font-display text-2xl ${
-                          isActive ? 'text-gold-700 dark:text-gold-400' : 'text-charcoal dark:text-ivory'
-                        }`
-                      }
-                    >
-                      {link.label}
-                      <ArrowUpRight size={20} className="opacity-40" />
-                    </NavLink>
-                  </motion.div>
-                ))}
-                <Link to="/contact" className="btn-primary mt-6 w-full">
-                  Start a project
-                  <ArrowUpRight size={15} />
+              {/* Drawer Header */}
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-charcoal/10 px-5 dark:border-ivory/10">
+                <Logo size="sm" />
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-charcoal/15 text-charcoal transition-colors hover:border-gold-500 hover:text-gold-600 dark:border-ivory/15 dark:text-ivory dark:hover:border-gold-400 dark:hover:text-gold-400"
+                >
+                  <X size={18} strokeWidth={1.7} />
+                </button>
+              </div>
+
+              {/* Drawer Scrollable Content */}
+              <div className="flex-1 overflow-y-auto px-5 py-5">
+                {/* Featured dashed highlight card (echoing reference studio card) */}
+                <Link
+                  to="/results"
+                  className="group relative mb-6 block overflow-hidden rounded-[3px] bg-paper-soft p-1.5 transition-colors dark:bg-[#191A1F]"
+                >
+                  <div className="flex items-center justify-between rounded-[2px] border border-dashed border-gold-500/45 bg-gold-500/10 px-4 py-3.5 transition-colors group-hover:border-gold-500 dark:border-gold-400/35 dark:bg-gold-500/10">
+                    <div>
+                      <span className="block font-mono text-[10px] font-semibold uppercase tracking-widest2 text-gold-700 dark:text-gold-400">
+                        Client Results
+                      </span>
+                      <span className="mt-1 block font-display text-lg font-medium text-charcoal dark:text-ivory">
+                        See real growth proof
+                      </span>
+                    </div>
+                    <ArrowRight
+                      size={17}
+                      className="shrink-0 text-gold-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-gold-400"
+                    />
+                  </div>
                 </Link>
-              </nav>
-            </motion.div>
+
+                {/* Primary Navigation List */}
+                <span className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-widest2 text-gold-700 dark:text-gold-400">
+                  Explore
+                </span>
+
+                <nav className="flex flex-col" aria-label="Drawer navigation">
+                  {navLinks.map((link) => {
+                    const active = isActivePath(link.to);
+
+                    // Expandable Services accordion
+                    if (link.to === '/services') {
+                      return (
+                        <div
+                          key={link.to}
+                          className="border-b border-charcoal/10 dark:border-ivory/10"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setServicesOpen((v) => !v)}
+                            aria-expanded={servicesOpen}
+                            className={`flex w-full items-center justify-between py-3.5 text-left font-display text-[19px] transition-colors ${
+                              active
+                                ? 'text-gold-700 dark:text-gold-400'
+                                : 'text-charcoal hover:text-gold-700 dark:text-ivory dark:hover:text-gold-400'
+                            }`}
+                          >
+                            <span>{link.label}</span>
+                            <ChevronDown
+                              size={16}
+                              className={`opacity-65 transition-transform duration-300 ${
+                                servicesOpen ? 'rotate-180 text-gold-600 dark:text-gold-400' : ''
+                              }`}
+                            />
+                          </button>
+
+                          <AnimatePresence initial={false}>
+                            {servicesOpen && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                exit={{ opacity: 0, height: 0 }}
+                                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                                className="overflow-hidden"
+                              >
+                                <div className="flex flex-col gap-1 pb-3.5 pl-3">
+                                  {SERVICE_LINKS.map((sub) => (
+                                    <Link
+                                      key={sub.to}
+                                      to={sub.to}
+                                      className="flex items-center justify-between py-1.5 text-[13px] text-charcoal-muted transition-colors hover:text-gold-700 dark:text-ivory-muted dark:hover:text-gold-300"
+                                    >
+                                      <span>{sub.label}</span>
+                                      <ArrowRight size={13} className="opacity-50" />
+                                    </Link>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      );
+                    }
+
+                    return (
+                      <NavLink
+                        key={link.to}
+                        to={link.to}
+                        className={`flex items-center justify-between border-b border-charcoal/10 py-3.5 font-display text-[19px] transition-colors dark:border-ivory/10 ${
+                          active
+                            ? 'text-gold-700 dark:text-gold-400'
+                            : 'text-charcoal hover:text-gold-700 dark:text-ivory dark:hover:text-gold-400'
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <ChevronRight size={16} className="opacity-50" />
+                      </NavLink>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              {/* Drawer Pinned Footer */}
+              <div className="shrink-0 border-t border-charcoal/10 px-5 pt-4 pb-5 dark:border-ivory/10">
+                <div className="flex items-stretch gap-2.5">
+                  <Link
+                    to="/contact"
+                    className="group flex flex-1 items-center gap-3 rounded-[3px] border border-gold-500/50 bg-paper-soft/60 px-3.5 py-2.5 transition-colors hover:border-gold-500 dark:border-gold-400/45 dark:bg-ink-soft/60"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-gold-500/35 bg-gold-500/15 text-gold-600 dark:text-gold-400">
+                      <Sparkles size={16} strokeWidth={1.75} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-semibold leading-tight text-charcoal dark:text-ivory">
+                        Start a project
+                      </span>
+                      <span className="mt-0.5 block truncate text-[11px] text-charcoal-muted dark:text-ivory-muted">
+                        Reply in 1 business day
+                      </span>
+                    </span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                    className="flex w-12 shrink-0 items-center justify-center rounded-[3px] border border-charcoal/15 text-charcoal transition-colors hover:border-gold-500 hover:text-gold-600 dark:border-ivory/15 dark:text-ivory dark:hover:border-gold-400 dark:hover:text-gold-400"
+                  >
+                    {isDark ? <Sun size={18} strokeWidth={1.65} /> : <Moon size={18} strokeWidth={1.65} />}
+                  </button>
+                </div>
+
+                {/* Quick contact strip */}
+                <div className="mt-4 flex items-center justify-between gap-2 text-[11px] font-medium text-charcoal dark:text-ivory/85">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-700 dark:hover:text-gold-400"
+                  >
+                    <MessageCircle size={14} className="text-gold-600 dark:text-gold-400" />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={`tel:${brand.phoneHref}`}
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-700 dark:hover:text-gold-400"
+                  >
+                    <Phone size={14} className="text-gold-600 dark:text-gold-400" />
+                    Call us
+                  </a>
+                  <a
+                    href={`mailto:${brand.email}`}
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-700 dark:hover:text-gold-400"
+                  >
+                    <Mail size={14} className="text-gold-600 dark:text-gold-400" />
+                    Email
+                  </a>
+                </div>
+              </div>
+            </motion.aside>
           </>
         )}
       </AnimatePresence>
-      {/* Thin metallic gold scroll progress indicator along bottom of sticky navbar */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: progressX, transformOrigin: '0% 50%' }}
-        className="pointer-events-none h-[2px] w-full bg-gold-gradient opacity-80"
-      />
     </header>
   );
 }
