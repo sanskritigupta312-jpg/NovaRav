@@ -11,6 +11,7 @@ import {
 import SectionHeading from '../ui/SectionHeading';
 import RevealOnScroll from '../ui/RevealOnScroll';
 import { brand } from '../../data/content';
+import { useTheme } from '../../hooks/useTheme';
 
 const PILLARS = [
   {
@@ -58,6 +59,10 @@ const PILLARS = [
 ];
 
 export default function GrowthOrbit() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  const ringStroke = isDark ? '#C9A227' : '#4A3200';
+  const ringAccent = isDark ? '#D4AF37' : '#3E2800';
   const uid = useId().replace(/:/g, '');
   const textRingId = `orbit-text-path-${uid}`;
   const arcGradId = `orbit-arc-grad-${uid}`;
@@ -124,9 +129,9 @@ export default function GrowthOrbit() {
                 <svg viewBox="0 0 360 360" className="h-full w-full">
                   <defs>
                     <linearGradient id={arcGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#F3DFA0" stopOpacity="1" />
-                      <stop offset="55%" stopColor="#C9A227" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#8B6F1F" stopOpacity="0.15" />
+                      <stop offset="0%" stopColor={isDark ? '#F3DFA0' : '#5A3D02'} stopOpacity="1" />
+                      <stop offset="55%" stopColor={isDark ? '#C9A227' : '#3E2800'} stopOpacity="0.9" />
+                      <stop offset="100%" stopColor={isDark ? '#8B6F1F' : '#1E1300'} stopOpacity="0.2" />
                     </linearGradient>
                   </defs>
 
@@ -136,7 +141,7 @@ export default function GrowthOrbit() {
                     cy="180"
                     r="146"
                     fill="none"
-                    stroke="#C9A227"
+                    stroke={ringStroke}
                     strokeOpacity="0.22"
                     strokeWidth="12"
                   />
@@ -159,8 +164,8 @@ export default function GrowthOrbit() {
                     cy="180"
                     r="146"
                     fill="none"
-                    stroke="#D4AF37"
-                    strokeOpacity="0.45"
+                    stroke={ringAccent}
+                    strokeOpacity="0.5"
                     strokeWidth="4"
                     strokeLinecap="round"
                     strokeDasharray="120 800"
@@ -173,8 +178,8 @@ export default function GrowthOrbit() {
                     cy="180"
                     r="100"
                     fill="none"
-                    stroke="#C9A227"
-                    strokeOpacity="0.32"
+                    stroke={ringStroke}
+                    strokeOpacity="0.34"
                     strokeWidth="1.2"
                     strokeDasharray="4 8"
                   />

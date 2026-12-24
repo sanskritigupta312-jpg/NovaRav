@@ -214,3 +214,128 @@ html:not(.dark) main .grid.gap-px.rounded-2xl {
 html:not(.dark) main a.group.bg-paper-raised:hover {
   background-color: #DDD0B0;
 }
+
+/* ==========================================================================
+   Light mode unified BRONZE GOLD system — matches Hero "earned," gradient
+   (#5A3D02 -> #3E2800 -> #1E1300) across buttons, accents, borders, badges,
+   shadows and active states while preserving luminous gold in Dark mode and
+   inside dark obsidian (.bg-ink) bands.
+   ========================================================================== */
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .btn-primary:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-image: linear-gradient(135deg, #5A3D02 0%, #3E2800 55%, #1E1300 100%);
+  color: #FAF6EC;
+  box-shadow: 0 0 0 1px rgba(74, 50, 0, 0.3), 0 8px 24px -8px rgba(46, 30, 0, 0.45);
+}
+
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95) *) svg,
+html:not(.dark) .btn-primary:not(:is(.bg-ink, .bg-ink\/95) *) svg {
+  color: #FAF6EC;
+}
+
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95) *) svg.fill-ink {
+  fill: #FAF6EC;
+  stroke: #FAF6EC;
+}
+
+/* Active pill with child overlay bg-gold-gradient (e.g. GrowthFinder tabs) */
+html:not(.dark) button:has(> .bg-gold-gradient):not(:is(.bg-ink, .bg-ink\/95) *) {
+  color: #FAF6EC;
+  border-color: #3E2800;
+}
+
+/* Keep focus skip-link readable too */
+html:not(.dark) a.focus\:bg-gold-gradient:focus {
+  background-image: linear-gradient(135deg, #5A3D02 0%, #3E2800 55%, #1E1300 100%);
+  color: #FAF6EC;
+}
+
+/* Solid bronze gold accent lines, dots, highlights & soft tints */
+html:not(.dark) .bg-gold-400:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .bg-gold-500:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-color: #4A3200;
+}
+
+html:not(.dark) .bg-gold-500\/10:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-color: rgba(74, 50, 0, 0.11);
+}
+
+html:not(.dark) .bg-gold-500\/15:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-color: rgba(74, 50, 0, 0.16);
+}
+
+html:not(.dark) .bg-gold-500\/20:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-color: rgba(74, 50, 0, 0.19);
+}
+
+html:not(.dark) .bg-gold-line:not(:is(.bg-ink, .bg-ink\/95) *) {
+  background-image: linear-gradient(90deg, transparent, #4A3200, transparent);
+}
+
+html:not(.dark) .from-gold-500\/70:not(:is(.bg-ink, .bg-ink\/95) *) {
+  --tw-gradient-from: rgba(74, 50, 0, 0.7) var(--tw-gradient-from-position);
+}
+
+/* Bronze gold borders */
+html:not(.dark) .border-gold-400:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .border-gold-500:not(:is(.bg-ink, .bg-ink\/95) *) {
+  border-color: #4A3200;
+}
+html:not(.dark) .border-gold-500\/20:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .border-gold-500\/25:not(:is(.bg-ink, .bg-ink\/95) *) {
+  border-color: rgba(74, 50, 0, 0.28);
+}
+html:not(.dark) .border-gold-500\/30:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .border-gold-500\/35:not(:is(.bg-ink, .bg-ink\/95) *) {
+  border-color: rgba(74, 50, 0, 0.35);
+}
+html:not(.dark) .border-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .border-gold-500\/50:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .border-gold-500\/60:not(:is(.bg-ink, .bg-ink\/95) *) {
+  border-color: rgba(74, 50, 0, 0.5);
+}
+
+html:not(.dark) .hover\:border-gold-400:hover:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .hover\:border-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .focus\:border-gold-500:focus:not(:is(.bg-ink, .bg-ink\/95) *) {
+  border-color: #4A3200;
+}
+html:not(.dark) .hover\:border-gold-500\/35:hover:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .hover\:border-gold-500\/40:hover:not(:is(.bg-ink, .bg-ink\/95) *) {
+  border-color: rgba(74, 50, 0, 0.5);
+}
+
+html:not(.dark) .shadow-gold:not(:is(.bg-ink, .bg-ink\/95) *) {
+  box-shadow: 0 0 0 1px rgba(74, 50, 0, 0.25), 0 8px 26px -8px rgba(46, 30, 0, 0.4);
+}
+
+/* Keep icons/links in footer & anywhere outside main bronze-gold on light */
+html:not(.dark) footer .text-gold-400,
+html:not(.dark) footer .text-gold-500,
+html:not(.dark) footer .text-gold-600,
+html:not(.dark) footer .text-gold-700,
+html:not(.dark) .hover\:text-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .hover\:text-gold-600:hover:not(:is(.bg-ink, .bg-ink\/95) *),
+html:not(.dark) .hover\:text-gold-700:hover:not(:is(.bg-ink, .bg-ink\/95) *) {
+  color: #4A3200;
+}
+
+/* Focus ring in light mode matches bronze gold */
+html:not(.dark) :focus-visible {
+  outline-color: #4A3200;
+}
+
+/* Preserve luminous gold inside dark .bg-ink / .bg-ink/95 cards on light mode */
+html:not(.dark) .bg-ink .btn-primary,
+html:not(.dark) .bg-ink\/95 .btn-primary {
+  background-image: linear-gradient(135deg, #F3DFA0 0%, #C9A227 45%, #8B6F1F 100%);
+  color: #141519;
+}
+html:not(.dark) .bg-ink .bg-gold-500,
+html:not(.dark) .bg-ink\/95 .bg-gold-500 {
+  background-color: #C9A227;
+}
+html:not(.dark) .bg-ink .border-gold-500\/30,
+html:not(.dark) .bg-ink\/95 .border-gold-500\/30 {
+  border-color: rgba(201, 162, 39, 0.3);
+}
