@@ -65,10 +65,10 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-paper/60 dark:to-[#050504]/60" />
       </div>
 
-      {/* Mobile / tablet luxury sculptural background covering the full first screen */}
+      {/* Mobile / tablet luxury sculptural background tightly matched to the fitted hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] overflow-hidden min-[769px]:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[660px] overflow-hidden min-[769px]:hidden"
       >
         <img
           src="/hero-mobile-light.jpg"
@@ -94,12 +94,12 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-end pt-[80px] pb-4 sm:pt-24 sm:pb-6 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+          className="flex flex-col pt-[84px] pb-7 sm:pt-28 sm:pb-8 lg:block lg:pt-0 lg:pb-0"
         >
-          {/* Main hero content tightly grouped above the bottom trust row */}
+          {/* Main hero content with even, balanced fitted spacing */}
           <div className="flex flex-col lg:block">
             {/* Eye-catching animated live status pill with orbiting dot */}
-            <motion.div variants={item} className="mb-3 inline-flex w-fit items-center gap-2.5 sm:mb-4">
+            <motion.div variants={item} className="mb-5 inline-flex w-fit items-center gap-2.5 sm:mb-4">
               <Link
                 to="/contact"
                 className="group inline-flex items-center gap-2.5 border border-gold-500/40 bg-paper-raised/80 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-black backdrop-blur-sm transition-colors hover:border-gold-500 hover:bg-gold-500/10 dark:border-gold-400/35 dark:bg-black/60 dark:text-ivory"
@@ -125,7 +125,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Eyebrow + precision horizontal ruler ticks */}
-            <motion.div variants={item} className="mb-2.5 flex flex-col gap-1.5 sm:mb-5 sm:gap-2.5">
+            <motion.div variants={item} className="mb-4 flex flex-col gap-2 sm:mb-5 sm:gap-2.5">
             <span className="eyebrow">{heroContent.eyebrow}</span>
             <div aria-hidden="true" className="flex h-3 items-end gap-[5px] sm:gap-[6px]">
               {TICKS.map((t) => {
@@ -163,7 +163,7 @@ export default function Hero() {
           {/* Clear, high-converting Instrument Sans lead copy */}
           <motion.p
             variants={item}
-            className="mt-3 max-w-[46ch] font-sans text-[14.5px] leading-[1.55] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-6 sm:text-[17.5px] sm:leading-[1.65]"
+            className="mt-4 max-w-[46ch] font-sans text-[14.5px] leading-[1.6] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-6 sm:text-[17.5px] sm:leading-[1.65]"
           >
             {heroContent.sub}
           </motion.p>
@@ -171,7 +171,7 @@ export default function Hero() {
           {/* Interactive continuously moving clickable service ticker (pauses on hover) */}
           <motion.div
             variants={item}
-            className="mask-fade-x group/marquee relative mt-4 w-full max-w-xl overflow-hidden sm:mt-5"
+            className="mask-fade-x group/marquee relative mt-5 w-full max-w-xl overflow-hidden sm:mt-5"
           >
             <div className="flex w-max animate-marquee items-center gap-2 group-hover/marquee:[animation-play-state:paused]">
               {[...QUICK_SERVICES, ...QUICK_SERVICES].map((svc, idx) => (
@@ -191,7 +191,7 @@ export default function Hero() {
           {/* Signature CTAs: side-by-side on ONE line on both mobile and desktop */}
           <motion.div
             variants={item}
-            className="mt-4 grid w-full grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            className="mt-5 grid w-full grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
           >
             <MagneticButton className="w-full sm:w-auto" strength={10}>
               <Link
@@ -253,10 +253,10 @@ export default function Hero() {
           </motion.div>
           </div>
 
-          {/* 3-pillar trust strip pinned to bottom on mobile with tight spacing & centered labels */}
+          {/* 3-pillar trust strip with balanced spacing & centered labels */}
           <motion.div
             variants={item}
-            className="mt-4 grid grid-cols-3 items-center gap-1.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
+            className="mt-6 grid grid-cols-3 items-center gap-1.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
           >
             {TRUST_PILLARS.map(({ icon: Icon, label, sub }) => (
               <div key={label} className="flex items-center gap-1.5 sm:gap-3">
