@@ -53,7 +53,7 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="flex h-10 w-10 items-center justify-center bg-olive text-gold-400 transition-transform duration-300 group-hover:scale-105"
+                      className="flex h-10 w-10 items-center justify-center bg-olive text-white transition-transform duration-300 group-hover:scale-105"
                       style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-3px' }}
                     >
                       <Icon size={18} strokeWidth={1.65} />

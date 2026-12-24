@@ -368,9 +368,9 @@ export default function GrowthOrbit() {
               const Icon = pillar.icon;
               return (
                 <RevealOnScroll key={pillar.id} delay={(i % 2) * 0.05} className="h-full">
-                  <div className="chamfer-sm flex h-full items-start gap-3.5 border border-black/15 bg-white p-4 text-black transition-colors duration-300 hover:border-gold-600 dark:border-ivory/15 dark:bg-ink-raised dark:text-ivory sm:p-5">
+                  <div className="chamfer-sm flex h-full items-center gap-3.5 border border-black/15 bg-white p-4 text-black transition-colors duration-300 hover:border-gold-600 dark:border-ivory/15 dark:bg-ink-raised dark:text-ivory sm:p-5">
                     <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center bg-olive text-gold-400"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center bg-olive text-white"
                       style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-3px' }}
                     >
                       <Icon size={17} strokeWidth={1.8} />

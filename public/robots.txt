@@ -5,4 +5,4 @@ Disallow: /terms
 Disallow: /refund-policy
 
 # Update this URL when you switch to your custom domain (matches VITE_SITE_URL in .env.production)
-Sitemap: https://market-minds-phi.vercel.app/sitemap.xml
+Sitemap: https://novarav.vercel.app/sitemap.xml

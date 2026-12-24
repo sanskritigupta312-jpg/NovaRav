@@ -3,6 +3,6 @@
 // Do NOT hardcode the URL anywhere else in the codebase.
 
 export const SITE_URL =
-  (import.meta.env.VITE_SITE_URL || 'https://market-minds-phi.vercel.app').replace(/\/$/, '');
+  (import.meta.env.VITE_SITE_URL || 'https://novarav.vercel.app').replace(/\/$/, '');
 
 export const OG_IMAGE = SITE_URL + '/og-image.png';

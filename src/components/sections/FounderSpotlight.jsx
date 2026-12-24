@@ -77,7 +77,7 @@ export default function FounderSpotlight() {
 
               <div className="relative flex items-center justify-between gap-4">
                 <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center bg-olive font-display text-lg tracking-wide text-gold-400"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center bg-olive font-display text-lg tracking-wide text-white"
                   style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-3px' }}
                 >
                   {founderInitials}

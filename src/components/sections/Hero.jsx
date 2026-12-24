@@ -243,7 +243,7 @@ export default function Hero() {
             {TRUST_PILLARS.map(({ icon: Icon, label, sub }) => (
               <div key={label} className="flex items-center gap-1.5 sm:gap-3">
                 <span
-                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-olive text-gold-400 sm:h-9 sm:w-9"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-olive text-white sm:h-9 sm:w-9"
                   style={{ outline: '1px dashed rgba(246, 240, 230, 0.45)', outlineOffset: '-3px' }}
                 >
                   <Icon size={13} strokeWidth={1.7} className="sm:h-[15px] sm:w-[15px]" />

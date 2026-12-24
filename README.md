@@ -1,6 +1,6 @@
 # Novarav — Digital Marketing & Growth Agency
 
-[![Live Site](https://img.shields.io/badge/Live-market--minds--phi.vercel.app-gold?style=flat-square)](https://market-minds-phi.vercel.app/)
+[![Live Site](https://img.shields.io/badge/Live-novarav.vercel.app-gold?style=flat-square)](https://novarav.vercel.app/)
 [![React 19](https://img.shields.io/badge/React-19.2-blue?style=flat-square&logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.1-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
