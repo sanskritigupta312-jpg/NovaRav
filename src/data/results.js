@@ -104,6 +104,20 @@ export const GOOGLE_ADS_RESULTS = [
 
 export const SEO_ANALYTICS_RESULTS = [
   {
+    id: 'luxury-castles-home',
+    tab: 'Website Home',
+    src: '/results/luxury-castles-home.jpg',
+    alt: 'The Luxury Castles Goa villa website homepage optimized for SEO by Novarav',
+    caption: 'The Luxury Castles · SEO-optimized homepage for private pool villas in Goa',
+  },
+  {
+    id: 'luxury-castles-villas',
+    tab: 'Villas Showcase',
+    src: '/results/luxury-castles-villas.jpg',
+    alt: 'The Luxury Castles villas collection grid showcasing verified properties',
+    caption: 'The Luxury Castles · Verified villas showcase built for direct enquiries',
+  },
+  {
     id: 'gsc-3-months',
     tab: 'GSC 3 Months',
     src: '/results/gsc-3-months.jpg',
@@ -144,7 +158,7 @@ export const RESULT_CATEGORIES = [
   {
     id: 'seo-analytics',
     title: 'SEO & Analytics',
-    client: 'Search Console & GA4 Reports',
+    client: 'The Luxury Castles · Website, GSC & GA4',
     items: SEO_ANALYTICS_RESULTS,
     slideBg: 'bg-white',
   },
