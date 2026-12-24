@@ -334,9 +334,9 @@ export default function Navbar() {
             : 'border-b border-black/10 bg-paper/95 backdrop-blur-md dark:border-ivory/10 dark:bg-black/95'
         }`}
       >
-        {/* Signature 3-column luxury bar: Menu left · Centered Brand · Utility Icons right */}
-        <div className="section-pad grid h-[60px] grid-cols-[1fr_auto_1fr] items-center gap-2">
-          {/* Left: bold crisp hamburger trigger (desktop & mobile) */}
+        {/* Signature 3-column luxury bar: Menu left · Big Bold Centered Brand · Crisp Pure-White Icons right */}
+        <div className="section-pad grid h-[64px] grid-cols-[1fr_auto_1fr] items-center gap-2">
+          {/* Left: bold crisp pure-white hamburger trigger */}
           <div className="flex items-center justify-start">
             <button
               type="button"
@@ -344,33 +344,33 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="site-drawer"
               onClick={() => setOpen((v) => !v)}
-              className="-ml-1.5 flex h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
+              className="-ml-1.5 flex h-10 w-10 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
             >
-              <Menu size={25} strokeWidth={1.9} />
+              <Menu size={26} strokeWidth={2} />
             </button>
           </div>
 
-          {/* Center: Clean bespoke NOVARAV wordmark */}
+          {/* Center: Bold large NOVARAV wordmark */}
           <div className="flex items-center justify-center">
             <Logo size="md" showMark={false} />
           </div>
 
-          {/* Right: crisp pure-white large utility icons */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3.5">
+          {/* Right: large crisp pure-white utility icons */}
+          <div className="flex items-center justify-end gap-2 sm:gap-4">
             <a
               href={`tel:${brand.phoneHref}`}
               aria-label="Call Novarav"
-              className="hidden h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400 sm:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400 sm:flex"
             >
-              <Phone size={22} strokeWidth={1.85} />
+              <Phone size={23} strokeWidth={1.85} />
             </a>
 
             <Link
               to="/contact"
               aria-label="Start a project"
-              className="hidden h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400 sm:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400 sm:flex"
             >
-              <Mail size={22} strokeWidth={1.85} />
+              <Mail size={23} strokeWidth={1.85} />
             </Link>
 
             <button
@@ -378,9 +378,9 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
               aria-pressed={isDark}
-              className="-mr-1.5 flex h-10 w-10 items-center justify-center rounded-[3px] text-black transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
+              className="-mr-1.5 flex h-10 w-10 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
             >
-              {isDark ? <Sun size={22} strokeWidth={1.85} /> : <Moon size={22} strokeWidth={1.85} />}
+              {isDark ? <Sun size={23} strokeWidth={1.85} /> : <Moon size={23} strokeWidth={1.85} />}
             </button>
           </div>
         </div>

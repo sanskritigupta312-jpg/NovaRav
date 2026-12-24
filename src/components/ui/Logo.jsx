@@ -20,8 +20,12 @@ export default function Logo({
   const markSize =
     size === 'sm' ? 'h-[24px] w-[30px]' : size === 'lg' ? 'h-[34px] w-[42px]' : 'h-[28px] w-[35px]';
   const wordSize =
-    size === 'sm' ? 'h-[16px] w-auto sm:h-[18px]' : size === 'lg' ? 'h-[24px] w-auto' : 'h-[20px] w-auto sm:h-[22px]';
-  const wordColor = invert ? 'text-ivory' : 'text-charcoal dark:text-ivory';
+    size === 'sm'
+      ? 'h-[17px] w-auto sm:h-[19px]'
+      : size === 'lg'
+        ? 'h-[26px] w-auto'
+        : 'h-[21px] w-auto sm:h-[26px] md:h-[28px]';
+  const wordColor = invert ? 'text-[#FFFFFF]' : 'text-[#000000] dark:text-[#FFFFFF]';
 
   const gStart = isDark ? '#F3DFA0' : '#5A3D02';
   const gMid = isDark ? '#C9A227' : '#3E2800';
@@ -83,7 +87,7 @@ export default function Logo({
         >
           <g
             stroke="currentColor"
-            strokeWidth="2.35"
+            strokeWidth="2.85"
             strokeLinecap="square"
             strokeLinejoin="miter"
           >

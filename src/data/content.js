@@ -36,12 +36,12 @@ export const navLinks = [
 ];
 
 export const heroContent = {
-  eyebrow: 'Performance Marketing & Web Studio',
-  headlineTop: 'Digital growth,',
-  headlineMid: 'crafted for real',
-  headlineBottomPrefix: 'business',
-  headlineGold: 'results.',
-  sub: 'SEO, Google & Meta Ads, and fast websites built to bring real calls, qualified leads, and steady revenue — tracked clearly every month.',
+  eyebrow: 'Digital Marketing Agency',
+  headlineTop: 'Smart marketing',
+  headlineMid: '& websites,',
+  headlineBottomPrefix: 'built for',
+  headlineGold: 'you.',
+  sub: 'We help your business get more calls, more leads, and more customers through SEO, Google & Meta Ads, and fast websites.',
   ctaPrimary: { label: 'Start a project', to: '/contact' },
   ctaSecondary: { label: 'See our results', to: '/results' },
   marquee: [

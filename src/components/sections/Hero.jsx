@@ -28,7 +28,7 @@ const TICKS = Array.from({ length: 27 }, (_, i) => i);
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-black/15 bg-paper dark:border-ivory/10 dark:bg-[#050504] lg:pt-[60px]">
+    <section className="relative overflow-hidden border-b border-black/15 bg-paper dark:border-ivory/10 dark:bg-[#050504] lg:pt-[64px]">
       {/* Subtle film-grain backdrop texture */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.025] dark:opacity-[0.045]" />
 
@@ -66,7 +66,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper dark:to-[#050504]" />
       </div>
 
-      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:min-h-[calc(100svh-60px)] lg:grid-cols-[1.18fr_0.82fr] lg:gap-8 lg:py-8">
+      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[1.18fr_0.82fr] lg:gap-8 lg:py-8">
         <motion.div
           variants={container}
           initial="hidden"
