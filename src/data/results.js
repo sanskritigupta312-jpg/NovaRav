@@ -102,6 +102,23 @@ export const GOOGLE_ADS_RESULTS = [
   },
 ];
 
+export const SEO_ANALYTICS_RESULTS = [
+  {
+    id: 'gsc-3-months',
+    tab: 'GSC 3 Months',
+    src: '/results/gsc-3-months.jpg',
+    alt: 'Google Search Console 3-month performance comparison managed by Novarav',
+    caption: '3-month comparison report · 1.3% → 1.4% Avg CTR, 167K impressions',
+  },
+  {
+    id: 'ga-28-days',
+    tab: 'GA4 28 Days',
+    src: '/results/ga-28-days.jpg',
+    alt: 'Google Analytics last 28 days report showing 1.4K active users and growth',
+    caption: 'The Luxury Castles · 1.4K active users (+12.5%), 2.9K views (+11.2%)',
+  },
+];
+
 export const RESULT_CATEGORIES = [
   {
     id: 'gmb',
@@ -122,6 +139,13 @@ export const RESULT_CATEGORIES = [
     title: 'Google Ads Results',
     client: 'VEE Energy · Lucknow',
     items: GOOGLE_ADS_RESULTS,
+    slideBg: 'bg-white',
+  },
+  {
+    id: 'seo-analytics',
+    title: 'SEO & Analytics',
+    client: 'Search Console & GA4 Reports',
+    items: SEO_ANALYTICS_RESULTS,
     slideBg: 'bg-white',
   },
 ];
