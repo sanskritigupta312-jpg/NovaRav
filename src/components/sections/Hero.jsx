@@ -85,10 +85,10 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-end pt-28 pb-6 sm:pt-32 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+          className="flex min-h-[100svh] flex-col justify-end pt-24 pb-4 sm:pt-32 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
           {/* Eyebrow + precision horizontal ruler ticks */}
-          <motion.div variants={item} className="mb-4 flex flex-col gap-2.5 sm:mb-5">
+          <motion.div variants={item} className="mb-2.5 flex flex-col gap-1.5 sm:mb-5 sm:gap-2.5">
             <span className="eyebrow">{heroContent.eyebrow}</span>
             <div aria-hidden="true" className="flex h-3 items-end gap-[5px] sm:gap-[6px]">
               {TICKS.map((t) => {
@@ -126,7 +126,7 @@ export default function Hero() {
           {/* Clear, high-converting Instrument Sans lead copy */}
           <motion.p
             variants={item}
-            className="mt-5 max-w-[46ch] font-sans text-[15.5px] leading-[1.65] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-6 sm:text-[17.5px]"
+            className="mt-3 max-w-[46ch] font-sans text-[14.5px] leading-[1.55] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-6 sm:text-[17.5px] sm:leading-[1.65]"
           >
             {heroContent.sub}
           </motion.p>
@@ -134,12 +134,12 @@ export default function Hero() {
           {/* Signature CTAs: riveted metallic glint tag + stitched dashed outline */}
           <motion.div
             variants={item}
-            className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            className="mt-4 flex w-full flex-col gap-2 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
           >
             <MagneticButton className="w-full sm:w-auto" strength={10}>
               <Link
                 to={heroContent.ctaPrimary.to}
-                className="mv-tag-btn group flex h-[54px] w-full items-center justify-center gap-3 px-8 text-[14.5px] font-bold tracking-[0.02em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:pl-[62px] sm:pr-8"
+                className="mv-tag-btn group flex h-[48px] w-full items-center justify-center gap-2.5 px-7 text-[14px] font-bold tracking-[0.02em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:gap-3 sm:pl-[62px] sm:pr-8 sm:text-[14.5px]"
               >
                 {/* Embossed Novarav twin-ribbon N monogram (matches Drawer & Footer logo) */}
                 <svg
@@ -184,7 +184,7 @@ export default function Hero() {
 
             <Link
               to={heroContent.ctaSecondary.to}
-              className="btn-outline group h-[54px] w-full px-7 text-[14.5px] sm:h-[56px] sm:w-auto"
+              className="btn-outline group h-[48px] w-full px-7 text-[14px] sm:h-[56px] sm:w-auto sm:text-[14.5px]"
             >
               <span>{heroContent.ctaSecondary.label}</span>
               <ArrowRight
@@ -195,21 +195,21 @@ export default function Hero() {
             </Link>
           </motion.div>
 
-          {/* 3-pillar trust strip pinned to bottom on mobile with centered text labels */}
+          {/* 3-pillar trust strip pinned to bottom on mobile with tight spacing & centered labels */}
           <motion.div
             variants={item}
-            className="mt-7 grid grid-cols-3 items-center gap-2 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
+            className="mt-4 grid grid-cols-3 items-center gap-1.5 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
           >
             {TRUST_PILLARS.map(({ icon: Icon, label, sub }) => (
-              <div key={label} className="flex items-center gap-2 sm:gap-3">
+              <div key={label} className="flex items-center gap-1.5 sm:gap-3">
                 <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center bg-olive text-gold-400 sm:h-9 sm:w-9"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center bg-olive text-gold-400 sm:h-9 sm:w-9"
                   style={{ outline: '1px dashed rgba(246, 240, 230, 0.45)', outlineOffset: '-3px' }}
                 >
-                  <Icon size={15} strokeWidth={1.7} />
+                  <Icon size={13} strokeWidth={1.7} className="sm:h-[15px] sm:w-[15px]" />
                 </span>
                 <div className="min-w-0 flex flex-col justify-center">
-                  <span className="block text-[11px] font-semibold leading-tight text-black dark:text-white sm:text-[13px]">
+                  <span className="block text-[10.5px] font-semibold leading-tight text-black dark:text-white sm:text-[13px]">
                     {label}
                   </span>
                   <span className="mt-0.5 hidden text-[11px] leading-tight text-charcoal-muted dark:text-ivory-muted sm:block">
