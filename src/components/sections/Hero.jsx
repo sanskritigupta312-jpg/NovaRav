@@ -19,15 +19,15 @@ const item = {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-28">
+    <section className="relative overflow-hidden lg:pt-28">
       {/* backdrop texture */}
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03] dark:opacity-[0.06]" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-gold-500/10 blur-[140px]" />
 
-      {/* Mobile / tablet luxury sculptural background (matches desktop WebGL skip <= 768px) */}
+      {/* Mobile / tablet luxury sculptural background covering the full first screen (matches desktop WebGL skip <= 768px) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[72%] overflow-hidden min-[769px]:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] overflow-hidden min-[769px]:hidden"
       >
         <img
           src="/hero-mobile-light.jpg"
@@ -43,14 +43,20 @@ export default function Hero() {
           fetchPriority="high"
           className="hidden h-full w-full object-cover object-bottom opacity-95 dark:block"
         />
-        {/* Soft top scrim for headline contrast */}
+        {/* Soft left/top scrim for crisp text contrast while keeping the gold silk wave vivid */}
         <div className="absolute inset-0 bg-gradient-to-b from-paper/30 via-transparent to-transparent dark:from-ink/25 dark:via-transparent dark:to-transparent" />
-        {/* Smooth bottom fade so the raised wave melts seamlessly into the page */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-paper dark:to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-r from-paper/35 via-transparent to-transparent dark:from-ink/45 dark:via-ink/10 dark:to-transparent" />
+        {/* Smooth bottom fade into page background below the hero screen */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper dark:to-ink" />
       </div>
 
-      <div className="section-pad relative grid grid-cols-1 items-center gap-10 pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
-        <motion.div variants={container} initial="hidden" animate="show">
+      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="flex min-h-[100svh] flex-col justify-center pt-20 pb-16 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+        >
           <motion.span variants={item} className="eyebrow mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-gold-500" />
             {heroContent.eyebrow}
@@ -97,6 +103,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          className="pt-10 lg:pt-0"
         >
           <HeroMark />
         </motion.div>
