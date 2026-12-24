@@ -58,7 +58,7 @@ export default function GrowthFinder() {
   const CurrentIcon = current.icon;
 
   return (
-    <section className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10">
+    <section className="section-pad border-b border-black/15 bg-paper py-12 dark:border-ivory/10 dark:bg-ink-soft lg:py-16">
       <SectionHeading
         eyebrow="Interactive Guide"
         title="Find Your Plan"
@@ -66,12 +66,12 @@ export default function GrowthFinder() {
         className="mb-8"
       />
 
-      <div className="card minimal-band-bg overflow-hidden p-5 sm:p-6">
-        {/* Goal selector pills with sliding active highlight */}
+      <div className="chamfer-card border border-black/15 bg-white p-5 dark:border-ivory/15 dark:bg-black sm:p-7">
+        {/* Joined square selector tabs matching Maviinci filter chip grid */}
         <div
           role="tablist"
           aria-label="Choose your business goal"
-          className="mb-6 flex flex-wrap gap-2"
+          className="mb-6 flex flex-wrap"
         >
           {GOALS.map((goal) => {
             const Icon = goal.icon;
@@ -83,19 +83,12 @@ export default function GrowthFinder() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedId(goal.id)}
-                className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                className={`relative -ml-px -mt-px inline-flex items-center gap-2 border px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 ${
                   isActive
-                    ? 'border-gold-400 text-ink'
-                    : 'border-charcoal/15 text-charcoal-muted hover:border-gold-500/40 hover:text-charcoal dark:border-ivory/15 dark:text-ivory-muted dark:hover:text-ivory'
+                    ? 'z-10 border-black bg-black text-gold-400 dark:border-gold-400 dark:bg-gold-400 dark:text-black'
+                    : 'border-black/20 bg-paper text-black/75 hover:bg-paper-soft hover:text-black dark:border-ivory/20 dark:bg-ink-soft dark:text-ivory/80 dark:hover:text-gold-400'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="goal-pill-bg"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gold-gradient shadow-gold"
-                  />
-                )}
                 <Icon size={14} className="relative z-10" />
                 <span className="relative z-10">{goal.label}</span>
               </button>

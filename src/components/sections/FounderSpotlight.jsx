@@ -39,7 +39,7 @@ export default function FounderSpotlight() {
   }
 
   return (
-    <section className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10">
+    <section className="section-pad border-b border-black/15 bg-paper py-12 dark:border-ivory/10 dark:bg-black lg:py-16">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <RevealOnScroll direction="right">
           <div className="mx-auto w-full max-w-sm p-3">
@@ -47,15 +47,14 @@ export default function FounderSpotlight() {
               className="relative w-full"
               style={{ perspective: '900px' }}
             >
-              {/* Subtle outer offset frame contained cleanly inside section bounds */}
+              {/* Subtle outer stitched offset frame */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-3 rounded-[2rem] border border-gold-500/25"
+                className="pointer-events-none absolute -inset-2.5 border border-dashed border-gold-600/35 dark:border-gold-400/30"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/60 dark:border-ivory/10 dark:bg-ink-raised/60"
-                style={{ transform: 'rotate(-2.5deg) translateY(6px)' }}
+                className="hidden"
               />
 
             <motion.div
@@ -64,7 +63,7 @@ export default function FounderSpotlight() {
               animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
               transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               style={{ transformStyle: 'preserve-3d' }}
-              className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/95 p-6 shadow-card backdrop-blur-sm dark:border-ivory/10 dark:bg-ink-soft/90 sm:p-7"
+              className="chamfer-card relative flex flex-col justify-between gap-5 overflow-hidden border border-gold-400/35 bg-black p-6 text-ivory shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] dark:bg-ink-soft sm:p-7"
             >
               {/* Soft moving gold sheen following cursor */}
               <div
@@ -77,40 +76,43 @@ export default function FounderSpotlight() {
               />
 
               <div className="relative flex items-center justify-between gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold-500/40 bg-gold-500/10 font-display text-lg tracking-wide text-gold-600 dark:text-gold-300">
+                <span
+                  className="flex h-12 w-12 shrink-0 items-center justify-center bg-olive font-display text-lg tracking-wide text-gold-400"
+                  style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-3px' }}
+                >
                   {founderInitials}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-widest2 text-charcoal-muted dark:text-ivory-muted">
+                <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-ivory-muted">
                   {brand.address}
                 </span>
               </div>
 
               <div className="relative flex flex-col gap-4 py-1">
-                <span className="h-px w-10 bg-gold-500" />
-                <blockquote className="font-display text-xl font-medium leading-snug text-balance text-charcoal dark:text-ivory sm:text-2xl">
-                  “Attention is <span className="italic text-gold-500">earned,</span> not bought.”
+                <span className="h-px w-10 bg-gold-400" />
+                <blockquote className="font-display text-xl font-normal leading-snug text-balance text-white sm:text-2xl">
+                  “Attention is <span className="italic text-gold-400">earned,</span> not bought.”
                 </blockquote>
-                <p className="text-[13px] leading-relaxed text-charcoal-muted dark:text-ivory-muted">
+                <p className="text-[13px] leading-relaxed text-ivory-muted">
                   We check every project personally and focus on real results that help your business grow.
                 </p>
               </div>
 
-              <dl className="relative flex flex-col divide-y divide-charcoal/10 border-t border-charcoal/10 pt-1 dark:divide-ivory/10 dark:border-ivory/10">
+              <dl className="relative flex flex-col divide-y divide-ivory/12 border-t border-ivory/12 pt-1">
                 {cardDetails.map((item) => (
                   <div key={item.label} className="flex items-center justify-between gap-4 py-2.5">
-                    <dt className="font-mono text-[10px] uppercase tracking-widest2 text-charcoal-muted dark:text-ivory-muted">
+                    <dt className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-ivory-muted">
                       {item.label}
                     </dt>
-                    <dd className="text-right text-[13px] font-medium text-charcoal dark:text-ivory">
+                    <dd className="text-right text-[13px] font-medium text-white">
                       {item.value}
                     </dd>
                   </div>
                 ))}
               </dl>
 
-              <div className="relative border-t border-charcoal/10 pt-4 dark:border-ivory/10">
-                <p className="font-display text-lg text-charcoal dark:text-ivory">{founderBio.name}</p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-widest2 text-gold-600 dark:text-gold-400">
+              <div className="relative border-t border-ivory/12 pt-4">
+                <p className="font-display text-lg text-white">{founderBio.name}</p>
+                <p className="mt-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">
                   {founderBio.role}
                 </p>
               </div>

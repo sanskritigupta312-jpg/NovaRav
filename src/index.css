@@ -9,11 +9,13 @@
 
   html {
     scroll-behavior: smooth;
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   }
 
   body {
     @apply bg-paper text-charcoal dark:bg-ink dark:text-ivory font-sans antialiased;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    letter-spacing: 0.005em;
   }
 
   ::selection {
@@ -22,83 +24,172 @@
 
   /* Visible keyboard focus, respected everywhere */
   :focus-visible {
-    outline: 2px solid #C9A227;
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 2px solid #9D7130;
+    outline-offset: 2px;
+    border-radius: 0px;
+  }
+  .dark :focus-visible {
+    outline-color: #DDB56C;
   }
 
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 9px;
   }
   ::-webkit-scrollbar-track {
     @apply bg-paper dark:bg-ink;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gold-700/40 dark:bg-gold-500/30;
-    border-radius: 8px;
+    @apply bg-gold-600/45 dark:bg-gold-400/35;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gold-500/50;
+    @apply bg-gold-600/70 dark:bg-gold-400/55;
   }
 
   h1, h2, h3, h4 {
-    @apply font-display;
+    @apply font-display font-normal;
   }
 }
 
 @layer components {
   .eyebrow {
-    @apply font-mono text-[11px] font-semibold uppercase tracking-widest2 text-gold-700 dark:font-normal dark:text-gold-400;
+    @apply font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-gold-600 dark:text-gold-400;
   }
 
   .section-pad {
-    @apply px-4 sm:px-6 lg:px-8 xl:px-10;
+    @apply px-4 sm:px-6 lg:px-10 xl:px-12;
   }
 
   .hairline {
-    @apply border-t border-charcoal/15 dark:border-ivory/10;
+    @apply border-t border-black/15 dark:border-ivory/15;
   }
 
   .gold-text {
-    background-image: linear-gradient(135deg, #5A3D02 0%, #3E2800 55%, #1E1300 100%);
-    @apply bg-clip-text text-transparent;
+    color: #9D7130;
   }
   .dark .gold-text {
-    background-image: linear-gradient(135deg, #F3DFA0 0%, #C9A227 45%, #8B6F1F 100%);
+    color: #DDB56C;
   }
 
+  /* Sharp architectural buttons matching Maviinci hardware-tag polish */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 ease-signature;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-none px-6 py-3 text-[13px] font-semibold tracking-[0.04em] transition-all duration-300 ease-signature;
   }
   .btn-primary {
-    @apply btn bg-gold-gradient text-ink shadow-gold hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0;
+    @apply btn relative overflow-hidden rounded-[3px] text-black hover:brightness-105 active:translate-y-0;
+    background-image: linear-gradient(135deg, #FFFFFF -30%, #DDB56C 28%, #9D7130 72%, #DDB56C 112%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 8px -2px rgba(0, 0, 0, 0.45);
   }
   .btn-outline {
-    @apply btn border border-charcoal/30 dark:border-ivory/20 text-charcoal dark:text-ivory hover:border-gold-700 hover:text-gold-700 dark:hover:border-gold-500 dark:hover:text-gold-300 hover:-translate-y-0.5;
+    @apply btn text-charcoal dark:text-ivory hover:bg-gold-500/10 hover:text-gold-600 dark:hover:text-gold-400;
+    background:
+      linear-gradient(to right, rgba(157, 113, 48, 0.8) 55%, transparent 0) top / 9px 1.5px repeat-x,
+      linear-gradient(to right, rgba(157, 113, 48, 0.8) 55%, transparent 0) bottom / 9px 1.5px repeat-x,
+      linear-gradient(to bottom, rgba(157, 113, 48, 0.8) 55%, transparent 0) left / 1.5px 9px repeat-y,
+      linear-gradient(to bottom, rgba(157, 113, 48, 0.8) 55%, transparent 0) right / 1.5px 9px repeat-y;
+  }
+  .dark .btn-outline {
+    background:
+      linear-gradient(to right, rgba(221, 181, 108, 0.75) 55%, transparent 0) top / 9px 1.5px repeat-x,
+      linear-gradient(to right, rgba(221, 181, 108, 0.75) 55%, transparent 0) bottom / 9px 1.5px repeat-x,
+      linear-gradient(to bottom, rgba(221, 181, 108, 0.75) 55%, transparent 0) left / 1.5px 9px repeat-y,
+      linear-gradient(to bottom, rgba(221, 181, 108, 0.75) 55%, transparent 0) right / 1.5px 9px repeat-y;
   }
   .btn-ghost {
-    @apply btn text-charcoal dark:text-ivory hover:text-gold-700 dark:hover:text-gold-300;
+    @apply btn text-charcoal dark:text-ivory hover:text-gold-600 dark:hover:text-gold-400;
   }
 
+  /* Razor-sharp luxury cards — zero rounded corners, clean hairline borders */
   .card {
-    @apply relative rounded-2xl border border-charcoal/15 dark:border-ivory/10 bg-paper-raised dark:bg-ink-soft shadow-card;
+    @apply relative rounded-none border border-black/15 dark:border-ivory/15 bg-paper-raised dark:bg-ink-soft;
+  }
+
+  /* Maviinci signature top-right chamfered architectural cut-corner */
+  .chamfer-card {
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  }
+  .chamfer-sm {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+
+  /* Signature sewn garment-style olive badge */
+  .sewn-badge {
+    @apply inline-flex items-center justify-center bg-olive text-ivory font-sans text-[9.5px] font-bold uppercase tracking-[0.16em] px-2.5 py-1;
+    outline: 1px dashed rgba(246, 240, 230, 0.55);
+    outline-offset: -3px;
+  }
+
+  /* Crisp CSS-gradient hand-stitched divider */
+  .stitch-divider-x {
+    height: 1.5px;
+    background: linear-gradient(to right, rgba(157, 113, 48, 0.55) 55%, transparent 0) left / 9px 1.5px repeat-x;
+  }
+  .dark .stitch-divider-x {
+    background: linear-gradient(to right, rgba(221, 181, 108, 0.45) 55%, transparent 0) left / 9px 1.5px repeat-x;
+  }
+
+  /* Hardware-tag stitched frame */
+  .stitch-box-dark {
+    background:
+      linear-gradient(to right, rgba(221, 181, 108, 0.72) 55%, transparent 0) top / 9px 1.5px repeat-x,
+      linear-gradient(to right, rgba(221, 181, 108, 0.72) 55%, transparent 0) bottom / 9px 1.5px repeat-x,
+      linear-gradient(to bottom, rgba(221, 181, 108, 0.72) 55%, transparent 0) left / 1.5px 9px repeat-y,
+      linear-gradient(to bottom, rgba(221, 181, 108, 0.72) 55%, transparent 0) right / 1.5px 9px repeat-y;
   }
 }
 
-/* Dark mode refined surface depth: slightly lifted charcoal cards with faint rim light */
-.dark .card {
-  background-color: #1E2027;
-  border-color: rgba(243, 239, 228, 0.12);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 38px -20px rgba(0, 0, 0, 0.55);
+/* Signature animated metallic glint sweep across hardware-tag primary buttons */
+@keyframes mv-tag-glint {
+  0%, 70% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+.mv-tag-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background-image: linear-gradient(135deg, #FFFFFF -30%, #DDB56C 28%, #9D7130 72%, #DDB56C 112%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+}
+.mv-tag-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: mv-tag-glint 5.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
-/* Subtle architectural dot/grid micro-surface utility for select dark & light bands */
+/* Light mode card surface & contrast tuning */
+html:not(.dark) main .text-charcoal:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main h1:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main h2:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main h3:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main h4:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) header .text-charcoal {
+  color: #000000;
+}
+
+html:not(.dark) main .text-charcoal-muted:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) header .text-charcoal-muted {
+  color: rgba(20, 17, 13, 0.78);
+}
+
+/* Subtle dot micro-texture for dark & light alternating bands */
 .minimal-band-bg {
-  background-image: radial-gradient(rgba(201, 162, 39, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(221, 181, 108, 0.08) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 html:not(.dark) .minimal-band-bg {
-  background-image: radial-gradient(rgba(110, 78, 10, 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(157, 113, 48, 0.09) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -111,240 +202,54 @@ html:not(.dark) .minimal-band-bg {
   }
 }
 
-/* Light mode ultra-high-contrast text: deep near-black body & dark bronze gold
-   on cream/white surfaces while leaving dark ink bands & footer luminous. */
-html:not(.dark) main .text-gold-400:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-gold-500:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-gold-600:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-gold-700:not(:is(.bg-ink, .bg-ink\/95) *),
+/* Light mode unified antique bronze gold system (#9D7130 / #7D5822 / #4A3200)
+   while keeping dark mode & .bg-ink / .bg-black bands luminous #DDB56C */
+html:not(.dark) main .text-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main .text-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main .text-gold-600:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main .text-gold-700:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) header .text-gold-400,
 html:not(.dark) header .text-gold-500,
 html:not(.dark) header .text-gold-600,
 html:not(.dark) header .text-gold-700 {
-  color: #4A3200;
+  color: #7D5822;
 }
 
-html:not(.dark) main .text-charcoal:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main h1:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main h2:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main h3:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main h4:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) header .text-charcoal {
-  color: #050507;
-}
-
-html:not(.dark) main .text-charcoal-muted:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-charcoal\/50:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-charcoal\/55:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-charcoal\/60:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-charcoal\/70:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-charcoal\/80:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) header .text-charcoal-muted {
-  color: #1A1916;
-}
-
-html:not(.dark) main .text-charcoal-muted\/70:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) main .text-charcoal-muted\/75:not(:is(.bg-ink, .bg-ink\/95) *) {
-  color: #2D2B26;
-}
-
-html:not(.dark) main input::placeholder,
-html:not(.dark) main textarea::placeholder {
-  color: #4A463E;
-}
-
-/* Keep light-mode card backgrounds bright & crisp over terrain */
-html:not(.dark) .text-ivory-muted {
-  color: #D4CFC3;
-}
-
-/* Override light-mode dark ink band labels & gold-text so they stay luminous on dark */
-html:not(.dark) .bg-ink .eyebrow,
-html:not(.dark) .bg-ink\/95 .eyebrow {
-  color: #D4AF37;
-}
-html:not(.dark) .bg-ink .gold-text,
-html:not(.dark) .bg-ink\/95 .gold-text {
-  background-image: linear-gradient(135deg, #F3DFA0 0%, #C9A227 45%, #8B6F1F 100%);
-}
-
-/* Light mode card surface boost: warm rich parchment/sand tone with crisp borders
-   so every card separates clearly from the #FAF6EC page background everywhere. */
-html:not(.dark) .card {
-  background-color: #E7DCC2;
-  border-color: rgba(26, 25, 22, 0.24);
-  box-shadow: 0 12px 28px -14px rgba(15, 13, 10, 0.26), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
-}
-
-/* Service grid tiles, founder card, orbit disc, contact info rows & stats bar */
-html:not(.dark) main .bg-paper-raised,
-html:not(.dark) main .bg-paper-raised\/95,
-html:not(.dark) main .bg-paper-raised\/90,
-html:not(.dark) main .bg-paper-raised\/70,
-html:not(.dark) main .bg-paper-raised\/60 {
-  background-color: #E7DCC2;
-}
-
-html:not(.dark) main .bg-paper-soft,
-html:not(.dark) main .bg-paper-soft\/50,
-html:not(.dark) main .bg-paper-soft\/60,
-html:not(.dark) main .bg-paper-soft\/70 {
-  background-color: #DDD0B0;
-}
-
-/* Crisp card borders across non-.card bordered containers in light mode */
-html:not(.dark) main a.group.rounded-xl,
-html:not(.dark) main div.group.rounded-xl,
-html:not(.dark) main div.rounded-3xl.border,
-html:not(.dark) main div.rounded-2xl.border:not(.bg-ink),
-html:not(.dark) main div.rounded-full.border.bg-paper-raised\/95 {
-  border-color: rgba(26, 25, 22, 0.24);
-  box-shadow: 0 10px 24px -14px rgba(15, 13, 10, 0.22);
-}
-
-/* ServicesCardGrid gradient cards: swap faint white gradient to cohesive warm sand */
-html:not(.dark) main div.rounded-3xl.bg-gradient-to-br {
-  background-image: linear-gradient(135deg, #DFD0AB 0%, #E7DCC2 55%, #EDE3CC 100%);
-}
-
-/* ServicesGrid divider grid background & hover surface */
-html:not(.dark) main .grid.gap-px.rounded-2xl {
-  background-color: rgba(26, 25, 22, 0.22);
-  border-color: rgba(26, 25, 22, 0.24);
-}
-html:not(.dark) main a.group.bg-paper-raised:hover {
-  background-color: #DDD0B0;
-}
-
-/* ==========================================================================
-   Light mode unified BRONZE GOLD system — matches Hero "earned," gradient
-   (#5A3D02 -> #3E2800 -> #1E1300) across buttons, accents, borders, badges,
-   shadows and active states while preserving luminous gold in Dark mode and
-   inside dark obsidian (.bg-ink) bands.
-   ========================================================================== */
-html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .btn-primary:not(:is(.bg-ink, .bg-ink\/95) *) {
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
   background-image: linear-gradient(135deg, #5A3D02 0%, #3E2800 55%, #1E1300 100%);
-  color: #FAF6EC;
-  box-shadow: 0 0 0 1px rgba(74, 50, 0, 0.3), 0 8px 24px -8px rgba(46, 30, 0, 0.45);
+  color: #F6F0E6;
 }
-
-html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95) *) svg,
-html:not(.dark) .btn-primary:not(:is(.bg-ink, .bg-ink\/95) *) svg {
-  color: #FAF6EC;
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) svg {
+  color: #F6F0E6;
 }
-
-html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95) *) svg.fill-ink {
-  fill: #FAF6EC;
-  stroke: #FAF6EC;
+html:not(.dark) .bg-gold-gradient:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) svg.fill-ink {
+  fill: #F6F0E6;
+  stroke: #F6F0E6;
 }
-
-/* Active pill with child overlay bg-gold-gradient (e.g. GrowthFinder tabs) */
-html:not(.dark) button:has(> .bg-gold-gradient):not(:is(.bg-ink, .bg-ink\/95) *) {
-  color: #FAF6EC;
+html:not(.dark) button:has(> .bg-gold-gradient):not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+  color: #F6F0E6;
   border-color: #3E2800;
 }
-
-/* Keep focus skip-link readable too */
-html:not(.dark) a.focus\:bg-gold-gradient:focus {
-  background-image: linear-gradient(135deg, #5A3D02 0%, #3E2800 55%, #1E1300 100%);
-  color: #FAF6EC;
+html:not(.dark) .bg-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) .bg-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+  background-color: #9D7130;
 }
-
-/* Solid bronze gold accent lines, dots, highlights & soft tints */
-html:not(.dark) .bg-gold-400:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .bg-gold-500:not(:is(.bg-ink, .bg-ink\/95) *) {
-  background-color: #4A3200;
+html:not(.dark) .bg-gold-500\/10:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+  background-color: rgba(157, 113, 48, 0.11);
 }
-
-html:not(.dark) .bg-gold-500\/10:not(:is(.bg-ink, .bg-ink\/95) *) {
-  background-color: rgba(74, 50, 0, 0.11);
+html:not(.dark) .bg-gold-500\/15:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+  background-color: rgba(157, 113, 48, 0.16);
 }
-
-html:not(.dark) .bg-gold-500\/15:not(:is(.bg-ink, .bg-ink\/95) *) {
-  background-color: rgba(74, 50, 0, 0.16);
+html:not(.dark) .border-gold-400:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) .border-gold-500:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+  border-color: #9D7130;
 }
-
-html:not(.dark) .bg-gold-500\/20:not(:is(.bg-ink, .bg-ink\/95) *) {
-  background-color: rgba(74, 50, 0, 0.19);
+html:not(.dark) .border-gold-500\/30:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) .border-gold-500\/35:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+  border-color: rgba(157, 113, 48, 0.38);
 }
-
-html:not(.dark) .bg-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95) *) {
-  background-color: rgba(74, 50, 0, 0.42);
-}
-
-html:not(.dark) .bg-gold-500\/80:not(:is(.bg-ink, .bg-ink\/95) *) {
-  background-color: rgba(74, 50, 0, 0.85);
-}
-
-html:not(.dark) .bg-gold-line:not(:is(.bg-ink, .bg-ink\/95) *) {
-  background-image: linear-gradient(90deg, transparent, #4A3200, transparent);
-}
-
-html:not(.dark) .from-gold-500\/70:not(:is(.bg-ink, .bg-ink\/95) *) {
-  --tw-gradient-from: rgba(74, 50, 0, 0.7) var(--tw-gradient-from-position);
-}
-
-/* Bronze gold borders */
-html:not(.dark) .border-gold-400:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .border-gold-500:not(:is(.bg-ink, .bg-ink\/95) *) {
-  border-color: #4A3200;
-}
-html:not(.dark) .border-gold-500\/20:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .border-gold-500\/25:not(:is(.bg-ink, .bg-ink\/95) *) {
-  border-color: rgba(74, 50, 0, 0.28);
-}
-html:not(.dark) .border-gold-500\/30:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .border-gold-500\/35:not(:is(.bg-ink, .bg-ink\/95) *) {
-  border-color: rgba(74, 50, 0, 0.35);
-}
-html:not(.dark) .border-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .border-gold-500\/50:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .border-gold-500\/60:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .border-gold-500\/65:not(:is(.bg-ink, .bg-ink\/95) *) {
-  border-color: rgba(74, 50, 0, 0.58);
-}
-
-html:not(.dark) .hover\:border-gold-400:hover:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .hover\:border-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .focus\:border-gold-500:focus:not(:is(.bg-ink, .bg-ink\/95) *) {
-  border-color: #4A3200;
-}
-html:not(.dark) .hover\:border-gold-500\/35:hover:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .hover\:border-gold-500\/40:hover:not(:is(.bg-ink, .bg-ink\/95) *) {
-  border-color: rgba(74, 50, 0, 0.5);
-}
-
-html:not(.dark) .shadow-gold:not(:is(.bg-ink, .bg-ink\/95) *) {
-  box-shadow: 0 0 0 1px rgba(74, 50, 0, 0.25), 0 8px 26px -8px rgba(46, 30, 0, 0.4);
-}
-
-/* Keep icons/links in footer & anywhere outside main bronze-gold on light */
-html:not(.dark) footer .text-gold-400,
-html:not(.dark) footer .text-gold-500,
-html:not(.dark) footer .text-gold-600,
-html:not(.dark) footer .text-gold-700,
-html:not(.dark) .hover\:text-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .hover\:text-gold-600:hover:not(:is(.bg-ink, .bg-ink\/95) *),
-html:not(.dark) .hover\:text-gold-700:hover:not(:is(.bg-ink, .bg-ink\/95) *) {
-  color: #4A3200;
-}
-
-/* Focus ring in light mode matches bronze gold */
-html:not(.dark) :focus-visible {
-  outline-color: #4A3200;
-}
-
-/* Preserve luminous gold inside dark .bg-ink / .bg-ink/95 cards on light mode */
-html:not(.dark) .bg-ink .btn-primary,
-html:not(.dark) .bg-ink\/95 .btn-primary {
-  background-image: linear-gradient(135deg, #F3DFA0 0%, #C9A227 45%, #8B6F1F 100%);
-  color: #141519;
-}
-html:not(.dark) .bg-ink .bg-gold-500,
-html:not(.dark) .bg-ink\/95 .bg-gold-500 {
-  background-color: #C9A227;
-}
-html:not(.dark) .bg-ink .border-gold-500\/30,
-html:not(.dark) .bg-ink\/95 .border-gold-500\/30 {
-  border-color: rgba(201, 162, 39, 0.3);
+html:not(.dark) .border-gold-500\/40:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) .border-gold-500\/50:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) .border-gold-500\/65:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *) {
+  border-color: rgba(157, 113, 48, 0.6);
 }

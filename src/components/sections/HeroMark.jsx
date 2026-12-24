@@ -1,79 +1,88 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { process } from '../../data/content';
 
-// The hero's signature visual — styled like a real page pulled from a
-// project brief, previewing the five-stage process (see /work for the
-// full breakdown). Numbering here is honest: it's a real sequence, not
-// decoration, and it's the one place the hero backs up "earned, not
-// bought" with something concrete instead of an abstract graphic.
+// Dark chamfered Blueprint / Measurement Sheet card echoing Maviinci's signature sheet card:
+// dotted horizontal leader lines + bottom KPI callouts.
+const SHEET_KPIS = [
+  { value: '5', label: 'Core Stages' },
+  { value: '24h', label: 'Response Time' },
+  { value: '100%', label: 'Tracked Work' },
+];
+
 export default function HeroMark() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="relative mx-auto w-full max-w-sm">
-      {/* second sheet peeking out behind — a physical-page cue, not a glow */}
+    <motion.div
+      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+      animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+      className="chamfer-card relative w-full max-w-sm border border-gold-400/35 bg-black p-6 text-ivory shadow-[0_24px_50px_-20px_rgba(0,0,0,0.65)] dark:bg-ink-soft sm:p-7"
+    >
+      {/* Subtle inner stitched frame */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 rounded-2xl border border-charcoal/10 bg-paper-raised/70 dark:border-ivory/10 dark:bg-ink-raised/70"
-        style={{ transform: 'rotate(-4deg) translateY(8px)' }}
+        className="pointer-events-none absolute inset-2 border border-dashed border-gold-400/20"
       />
 
-      <motion.div
-        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, rotate: -3, y: 18 }}
-        animate={prefersReduced ? { opacity: 1 } : { opacity: 1, rotate: -1.25, y: 0 }}
-        whileHover={prefersReduced ? {} : { rotate: 0, y: -2 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
-        className="card relative flex flex-col gap-6 p-6 sm:p-7"
+      <div className="relative flex items-center justify-between border-b border-ivory/12 pb-3.5">
+        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.22em] text-gold-400">
+          Growth Blueprint
+        </span>
+        <span className="sewn-badge">5 Stages</span>
+      </div>
+
+      {/* Dotted leader rows */}
+      <ul className="relative mt-4 flex flex-col gap-3">
+        {process.map((step, i) => (
+          <motion.li
+            key={step.number}
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -6 }}
+            animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.45 + i * 0.07 }}
+            className="flex items-baseline gap-2.5 text-[14px]"
+          >
+            <span className="font-sans text-[10.5px] font-bold text-gold-400">
+              {step.number}
+            </span>
+            <span className="font-display text-[17px] text-white">{step.title}</span>
+            <span
+              aria-hidden="true"
+              className="mx-1 flex-1 border-b border-dotted border-ivory/25"
+            />
+            <span className="font-sans text-[10px] uppercase tracking-[0.14em] text-ivory-muted">
+              {i === 0 ? 'Audit' : i === 4 ? 'Scale' : 'Active'}
+            </span>
+          </motion.li>
+        ))}
+      </ul>
+
+      {/* 3-KPI callout footer inside sheet */}
+      <div className="relative mt-5 grid grid-cols-3 gap-2 border-t border-ivory/12 pt-4">
+        {SHEET_KPIS.map((kpi) => (
+          <div key={kpi.label} className="text-center">
+            <span className="block font-display text-[22px] leading-none text-gold-400">
+              {kpi.value}
+            </span>
+            <span className="mt-1 block font-sans text-[9.5px] uppercase tracking-[0.14em] text-ivory-muted">
+              {kpi.label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <Link
+        to="/results"
+        className="group relative mt-5 flex items-center justify-between border-t border-gold-400/20 pt-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 transition-colors hover:text-white"
       >
-        <div className="flex items-center justify-between">
-          <span className="eyebrow flex items-center gap-2">
-            <span className="h-px w-5 bg-gold-500" />
-            Our approach
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-widest2 text-charcoal-muted dark:text-ivory-muted">
-            5 stages
-          </span>
-        </div>
-
-        <div className="relative flex flex-col">
-          <div className="absolute left-[13px] top-2 bottom-2 w-px bg-gradient-to-b from-gold-500/70 via-charcoal/15 to-transparent dark:via-ivory/15" />
-          {process.map((step, i) => (
-            <motion.div
-              key={step.number}
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -8 }}
-              animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex items-center gap-4 py-2.5"
-            >
-              <span
-                className={`relative z-10 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full font-mono text-[10px] ${
-                  i === 0
-                    ? 'bg-gold-gradient text-ink shadow-gold'
-                    : 'border border-charcoal/15 bg-paper text-charcoal/80 dark:border-ivory/15 dark:bg-ink dark:text-ivory-muted'
-                }`}
-              >
-                {step.number}
-              </span>
-              <span className="font-display text-base text-charcoal dark:text-ivory">{step.title}</span>
-            </motion.div>
-          ))}
-        </div>
-
-        <Link
-          to="/results"
-          className="group flex items-center justify-between border-t border-charcoal/10 pt-5 dark:border-ivory/10"
-        >
-          <span className="font-mono text-[11px] uppercase tracking-widest2 text-charcoal dark:text-ivory transition-colors duration-300 group-hover:text-gold-600 dark:group-hover:text-gold-400">
-            See client results
-          </span>
-          <ArrowUpRight
-            size={15}
-            className="text-gold-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
-      </motion.div>
-    </div>
+        <span>See client results</span>
+        <ArrowRight
+          size={14}
+          className="transition-transform duration-300 group-hover:translate-x-1"
+        />
+      </Link>
+    </motion.div>
   );
 }

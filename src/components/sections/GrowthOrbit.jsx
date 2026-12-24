@@ -61,8 +61,8 @@ const PILLARS = [
 export default function GrowthOrbit() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const ringStroke = isDark ? '#C9A227' : '#4A3200';
-  const ringAccent = isDark ? '#D4AF37' : '#3E2800';
+  const ringStroke = isDark ? '#DDB56C' : '#9D7130';
+  const ringAccent = isDark ? '#E8C98A' : '#7D5822';
   const uid = useId().replace(/:/g, '');
   const textRingId = `orbit-text-path-${uid}`;
   const arcGradId = `orbit-arc-grad-${uid}`;
@@ -71,7 +71,7 @@ export default function GrowthOrbit() {
     <section
       id="growth-ecosystem"
       aria-label="Digital growth ecosystem"
-      className="relative overflow-hidden border-b border-charcoal/15 bg-paper-soft/25 py-10 dark:border-ivory/10 dark:bg-ink-soft/35"
+      className="relative overflow-hidden border-b border-black/15 bg-paper py-12 dark:border-ivory/10 dark:bg-ink-soft lg:py-16"
     >
       <div className="section-pad relative">
         <SectionHeading
@@ -89,8 +89,11 @@ export default function GrowthOrbit() {
               const Icon = pillar.icon;
               return (
                 <RevealOnScroll key={pillar.id} delay={0.04 * idx}>
-                  <div className="card flex h-full items-start gap-3.5 p-4 transition-colors duration-300 hover:border-gold-500/35 sm:p-5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-500/35 bg-gold-500/10 text-gold-600 dark:text-gold-400">
+                  <div className="chamfer-sm flex h-full items-start gap-3.5 border border-black/15 bg-white p-4 text-black transition-colors duration-300 hover:border-gold-600 dark:border-ivory/15 dark:bg-ink-raised dark:text-ivory sm:p-5">
+                    <span
+                      className="flex h-10 w-10 shrink-0 items-center justify-center bg-olive text-gold-400"
+                      style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-3px' }}
+                    >
                       <Icon size={17} strokeWidth={1.8} />
                     </span>
                     <div className="flex min-w-0 flex-col gap-1">

@@ -44,11 +44,11 @@ export default function Results() {
       />
 
       {/* Filter tabs + full responsive gallery of every result */}
-      <section className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10">
+      <section className="section-pad border-b border-black/15 bg-paper py-12 dark:border-ivory/10 dark:bg-ink-soft">
         <div
           role="tablist"
           aria-label="Filter results by category"
-          className="mb-8 flex flex-wrap items-center gap-2"
+          className="mb-8 flex flex-wrap items-center"
         >
           {FILTER_TABS.map((tab) => {
             const active = tab.id === activeFilter;
@@ -59,10 +59,10 @@ export default function Results() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`rounded-lg px-4 py-2 text-xs font-medium transition-all duration-300 sm:text-sm ${
+                className={`-ml-px -mt-px border px-4 py-2.5 text-xs font-semibold transition-all duration-200 sm:text-[13px] ${
                   active
-                    ? 'bg-gold-gradient font-semibold text-ink shadow-sm'
-                    : 'bg-paper-soft text-charcoal-muted hover:text-charcoal dark:bg-ink-soft dark:text-ivory-muted dark:hover:text-ivory'
+                    ? 'z-10 border-black bg-black text-gold-400 dark:border-gold-400 dark:bg-gold-400 dark:text-black'
+                    : 'border-black/20 bg-white text-black/75 hover:bg-paper-soft hover:text-black dark:border-ivory/20 dark:bg-black dark:text-ivory/80 dark:hover:text-gold-400'
                 }`}
               >
                 {tab.label}
@@ -90,7 +90,7 @@ export default function Results() {
                     key={item.id}
                     type="button"
                     onClick={() => setZoomedItem(item)}
-                    className="card group flex flex-col overflow-hidden text-left transition-transform duration-300 hover:-translate-y-1 focus:outline-none"
+                    className="chamfer-sm group flex flex-col overflow-hidden border border-black/15 bg-white text-left transition-transform duration-300 hover:-translate-y-1 focus:outline-none dark:border-ivory/15 dark:bg-black"
                   >
                     <div
                       className={`relative aspect-[16/10] w-full overflow-hidden border-b border-charcoal/10 dark:border-ivory/10 ${category.slideBg}`}

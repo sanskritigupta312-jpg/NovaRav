@@ -1,46 +1,45 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowUp, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, MessageCircle, Phone, Plus } from 'lucide-react';
+import { useState } from 'react';
 import Logo from '../ui/Logo';
 import { brand, navLinks, services } from '../../data/content';
-
-// Minimal inline SVG icons for socials (tree-shakeable, no extra dep)
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
-    </svg>
-  );
-}
-function LinkedInIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect x="2" y="9" width="4" height="12" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-function XIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.74-8.855L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-const socialIconMap = {
-  'Instagram': InstagramIcon,
-  'LinkedIn': LinkedInIcon,
-  'Twitter / X': XIcon,
-};
 
 const legalLinks = [
   { label: 'Privacy Policy', to: '/privacy-policy' },
   { label: 'Terms & Conditions', to: '/terms' },
   { label: 'Refund Policy', to: '/refund-policy' },
 ];
+
+const SERVICE_SLUG_MAP = {
+  'web-design': '/services/website-design',
+  seo: '/services/seo-services',
+  'performance-marketing': '/services/digital-marketing',
+};
+
+function FooterAccordion({ title, children }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-ivory/10 md:border-b-0">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between py-3.5 text-left md:pointer-events-none md:cursor-default md:py-0 md:pb-4"
+      >
+        <span className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400">
+          {title}
+        </span>
+        <Plus
+          size={15}
+          className={`text-gold-400 transition-transform duration-300 md:hidden ${
+            open ? 'rotate-45' : ''
+          }`}
+        />
+      </button>
+      <div className={`${open ? 'block pb-4' : 'hidden'} md:block`}>{children}</div>
+    </div>
+  );
+}
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -49,199 +48,227 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  const whatsappHref = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
+    brand.whatsappDefaultMessage
+  )}`;
+
   return (
-    <footer className="relative overflow-hidden border-t border-charcoal/20 bg-paper-soft text-charcoal dark:border-ivory/10 dark:bg-ink-soft/85 dark:text-ivory">
-      {/* Mobile (< md): bespoke portrait gold-silk artwork matching the mobile hero */}
-      <img
-        src="/footer-mobile-light.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-bottom md:hidden dark:hidden"
-      />
-      <img
-        src="/footer-mobile-dark.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-bottom opacity-90 dark:block md:dark:hidden"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-paper-soft/20 via-transparent to-paper-soft/45 dark:from-ink-soft/30 dark:via-ink-soft/15 dark:to-ink-soft/55 md:hidden"
-      />
-
-      {/* Desktop (md+): existing wide growth-themed background artwork */}
-      <img
-        src="/footer-bg-light.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-bottom md:block md:dark:hidden"
-      />
-      <img
-        src="/footer-bg-dark.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-bottom opacity-35 md:dark:block"
-      />
-
-      <div className="section-pad relative z-10 py-10">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
-          {/* Brand column */}
-          <div className="col-span-2 flex flex-col gap-4 lg:col-span-1 lg:gap-5">
-            <Logo />
-            <p className="max-w-xs text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
-              A digital agency for brands who&rsquo;d rather be remembered than just seen —
-              strategy, design and performance marketing under one roof.
+    <footer className="relative overflow-hidden border-t border-gold-400/20 bg-[#0F0E0D] text-ivory">
+      <div className="section-pad relative z-10 pt-12 pb-8">
+        {/* Top Row: Motto left + quick WhatsApp/Project enquiry tag right */}
+        <div className="flex flex-col justify-between gap-8 border-b border-[rgba(212,169,95,0.16)] pb-10 lg:flex-row lg:items-end">
+          <div className="flex max-w-md flex-col gap-3">
+            <Logo size="sm" invert />
+            <p className="font-display text-[26px] leading-[1.15] text-white sm:text-[30px]">
+              Attention is <span className="italic text-gold-400">earned.</span>
             </p>
-            {/* Social links */}
-            <div className="flex items-center gap-3 pt-1">
-              {brand.socials.map((s) => {
-                const Icon = socialIconMap[s.label];
-                return (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-charcoal/25 text-charcoal-muted transition-colors duration-300 hover:border-gold-700 hover:text-gold-700 dark:border-ivory/15 dark:text-ivory-muted dark:hover:border-gold-500 dark:hover:text-gold-400"
-                    aria-label={`Novarav on ${s.label}`}
-                  >
-                    {Icon ? <Icon /> : s.label.slice(0, 1)}
-                  </a>
-                );
-              })}
-              {/* WhatsApp */}
-              <a
-                href={`https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(brand.whatsappDefaultMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-charcoal/25 text-charcoal-muted transition-colors duration-300 hover:border-[#25D366] hover:text-[#1A9A48] dark:border-ivory/15 dark:text-ivory-muted dark:hover:border-[#25D366] dark:hover:text-[#25D366]"
-                aria-label="Chat with Novarav on WhatsApp"
-              >
-                <MessageCircle size={15} />
-              </a>
-            </div>
+            <p className="text-[13.5px] leading-relaxed text-[#f6f0e6b8]">
+              Brand, web, SEO and performance marketing under one roof — built for measurable growth, not vanity metrics.
+            </p>
           </div>
 
-          {/* Navigate */}
-          <div className="flex flex-col gap-3 lg:gap-4">
-            <span className="eyebrow">Navigate</span>
-            <ul className="flex flex-col gap-2.5 lg:gap-3">
+          <div className="flex w-full flex-col gap-2.5 lg:w-auto lg:min-w-[380px]">
+            <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.22em] text-gold-400">
+              Start a conversation
+            </span>
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
+              <a
+                href={`mailto:${brand.email}`}
+                className="flex h-[50px] flex-1 items-center border border-ivory/15 bg-black/50 px-4 text-[13.5px] text-ivory/85 transition-colors hover:border-gold-400/50 hover:text-white"
+              >
+                {brand.email}
+              </a>
+              <Link
+                to="/contact"
+                className="mv-tag-btn flex h-[50px] shrink-0 items-center justify-center px-6 text-[13.5px] font-bold tracking-[0.02em] text-black sm:pl-10 sm:pr-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-2.5 top-1/2 hidden -translate-y-1/2 font-display text-xl leading-none text-black/20 sm:block"
+                >
+                  N
+                </span>
+                <span className="relative z-10">Start a project</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Sitemap Grid: 4 columns desktop, crisp + accordions on mobile */}
+        <div className="grid grid-cols-1 gap-x-8 py-8 md:grid-cols-2 md:gap-y-8 lg:grid-cols-[1fr_1.15fr_1fr_1.25fr] lg:py-10">
+          <FooterAccordion title="Navigate">
+            <ul className="flex flex-col gap-2.5">
               {navLinks.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}
-                    className="text-sm text-charcoal-muted transition-colors duration-300 hover:text-gold-700 dark:text-ivory-muted dark:hover:text-gold-300"
+                    className="text-[13.5px] text-[#f6f0e6b8] transition-colors hover:text-gold-400"
                   >
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </FooterAccordion>
 
-          {/* Services */}
-          <div className="flex flex-col gap-3 lg:gap-4">
-            <span className="eyebrow">Services</span>
-            <ul className="flex flex-col gap-2.5 lg:gap-3">
-              {services.slice(0, 5).map((s) => {
-                const slugMap = {
-                  'web-design': '/services/website-design',
-                  seo: '/services/seo-services',
-                  'performance-marketing': '/services/digital-marketing',
-                };
-                return (
-                  <li key={s.id}>
-                    <Link
-                      to={slugMap[s.id] || '/services'}
-                      className="text-sm text-charcoal-muted transition-colors duration-300 hover:text-gold-700 dark:text-ivory-muted dark:hover:text-gold-300"
-                    >
-                      {s.title}
-                    </Link>
-                  </li>
-                );
-              })}
+          <FooterAccordion title="Services">
+            <ul className="flex flex-col gap-2.5">
+              {services.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    to={SERVICE_SLUG_MAP[s.id] || '/services'}
+                    className="text-[13.5px] text-[#f6f0e6b8] transition-colors hover:text-gold-400"
+                  >
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </FooterAccordion>
 
-          {/* Contact */}
-          <div className="col-span-2 flex flex-col gap-3 lg:col-span-1 lg:gap-4">
-            <span className="eyebrow">Get in touch</span>
-            <ul className="flex flex-col gap-2.5 text-sm text-charcoal-muted dark:text-ivory-muted lg:gap-3">
+          <FooterAccordion title="Policies">
+            <ul className="flex flex-col gap-2.5">
+              {legalLinks.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    className="text-[13.5px] text-[#f6f0e6b8] transition-colors hover:text-gold-400"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FooterAccordion>
+
+          <FooterAccordion title="Contact Us">
+            <ul className="flex flex-col gap-2.5 text-[13.5px] text-[#f6f0e6b8]">
               <li>
-                <a href={`mailto:${brand.email}`} className="flex items-center gap-2 transition-colors hover:text-gold-700 dark:hover:text-gold-300">
-                  <Mail size={14} className="text-gold-700 dark:text-gold-500" /> {brand.email}
+                <a
+                  href={`tel:${brand.phoneHref}`}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gold-400"
+                >
+                  <Phone size={14} className="shrink-0 text-gold-400" />
+                  {brand.phoneDisplay}
                 </a>
-              </li>
-              <li>
-                <a href={`tel:${brand.phoneHref}`} className="flex items-center gap-2 transition-colors hover:text-gold-700 dark:hover:text-gold-300">
-                  <Phone size={14} className="text-gold-700 dark:text-gold-500" /> {brand.phoneDisplay}
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin size={14} className="mt-0.5 shrink-0 text-gold-700 dark:text-gold-500" /> {brand.address}
               </li>
               <li>
                 <a
-                  href={brand.gmbUrl}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-gold-700 transition-colors hover:underline dark:font-normal dark:text-gold-400 dark:hover:text-gold-300"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gold-400"
                 >
-                  View on Google Maps <ArrowUpRight size={13} />
+                  <MessageCircle size={14} className="shrink-0 text-gold-400" />
+                  WhatsApp Chat
                 </a>
               </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Legal strip */}
-      <div className="relative z-10 border-t border-charcoal/15 dark:border-ivory/10">
-        <div className="section-pad flex flex-col gap-4 py-6 text-xs text-charcoal-muted dark:text-ivory-muted sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-            <span>© {year} {brand.name}. All rights reserved.</span>
-            <div className="flex flex-wrap gap-4">
-              {legalLinks.map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  className="transition-colors hover:text-gold-700 dark:hover:text-gold-300"
+              <li>
+                <a
+                  href={`mailto:${brand.email}`}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gold-400"
                 >
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <span>
-              Designed &amp; built with intention · Led by{' '}
+                  <Mail size={14} className="shrink-0 text-gold-400" />
+                  {brand.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin size={14} className="mt-0.5 shrink-0 text-gold-400" />
+                <span>{brand.address}</span>
+              </li>
+            </ul>
+          </FooterAccordion>
+        </div>
+
+        {/* Social & Trust Strip */}
+        <div className="stitch-divider-x" aria-hidden="true" />
+        <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold-400">
+              Connect
+            </span>
+            {brand.socials.map((s) => (
               <a
-                href={brand.founderPortfolio}
+                key={s.label}
+                href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-gold-700 transition-colors hover:underline dark:font-normal dark:text-gold-400 dark:hover:text-gold-300"
+                className="flex h-9 items-center justify-center border border-ivory/15 bg-black/50 px-3.5 text-[12px] font-medium text-ivory/85 transition-colors hover:border-gold-400 hover:text-gold-400"
               >
-                {brand.founder}
+                {s.label}
               </a>
-            </span>
-            {/* Back to top */}
-            <button
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-charcoal/25 text-charcoal-muted transition-colors duration-300 hover:border-gold-700 hover:text-gold-700 dark:border-ivory/15 dark:text-ivory-muted dark:hover:border-gold-500 dark:hover:text-gold-400"
+            ))}
+            <a
+              href={brand.gmbUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-9 items-center justify-center border border-ivory/15 bg-black/50 px-3.5 text-[12px] font-medium text-ivory/85 transition-colors hover:border-gold-400 hover:text-gold-400"
             >
-              <ArrowUp size={14} />
-            </button>
+              Google Maps
+            </a>
           </div>
+
+          <span className="text-[12px] text-[#f6f0e6b8]">
+            Led by{' '}
+            <a
+              href={brand.founderPortfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold-400 hover:underline"
+            >
+              {brand.founder}
+            </a>
+          </span>
         </div>
+
+        {/* Copyright + sharp square back-to-top button */}
+        <div className="flex items-center justify-between gap-4 border-t border-ivory/10 pt-5 pb-6 text-[12px] text-[#f6f0e6b8]">
+          <span>
+            © {year} {brand.name}. All rights reserved.
+          </span>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border border-ivory/20 bg-black text-ivory transition-colors hover:border-gold-400 hover:text-gold-400"
+          >
+            <ArrowUp size={15} />
+          </button>
+        </div>
+
+        {/* Oversized Maviinci-style edge-to-edge solid pure-white geometric NOVARAV wordmark */}
+        <div className="pt-2 pb-4" aria-hidden="true">
+          <svg
+            viewBox="0 0 182 22"
+            fill="none"
+            className="mx-auto block h-auto w-full max-w-[1600px] text-white"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <g
+              stroke="currentColor"
+              strokeWidth="2.3"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            >
+              {/* N */}
+              <path d="M2 19.5V2.5L17.5 19.5V2.5" />
+              {/* O */}
+              <rect x="28" y="2.5" width="18" height="17" rx="6" />
+              {/* V */}
+              <path d="M55.5 2.5L64.5 19.5L73.5 2.5" />
+              {/* A */}
+              <path d="M81.5 19.5L90.5 2.5L99.5 19.5" />
+              {/* R */}
+              <path d="M110 19.5V2.5H119.5C123.5 2.5 125.5 4.6 125.5 7.4C125.5 10.2 123.5 12.2 119.5 12.2H110M119 12.2L126 19.5" />
+              {/* A */}
+              <path d="M135 19.5L144 2.5L153 19.5" />
+              {/* V */}
+              <path d="M161 2.5L170 19.5L179 2.5" />
+            </g>
+          </svg>
+        </div>
+
+        <div className="stitch-divider-x" aria-hidden="true" />
       </div>
     </footer>
   );

@@ -40,8 +40,8 @@ export default function BackgroundCanvas() {
   if (isLowEnd || isSmallViewport) return null;
 
   const isDark = theme === 'dark';
-  const edgeColor = isDark ? '#C9A227' : '#5A3D02'; // luminous gold in dark, bronze gold in light
-  const fogColor = isDark ? '#141519' : '#FAF6EC'; // softened ink / paper
+  const edgeColor = isDark ? '#DDB56C' : '#9D7130'; // Maviinci gold in dark, antique bronze in light
+  const fogColor = isDark ? '#000000' : '#F6F0E6'; // pure obsidian / warm cream
   const segments = isSmallViewport ? [34, 22] : [72, 46];
   const size = [90, 70];
 

@@ -28,6 +28,7 @@ const SERVICE_LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
@@ -37,13 +38,21 @@ export default function Navbar() {
   const progressX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
+    let lastY = window.scrollY;
     function onScroll() {
-      setScrolled(window.scrollY > 24);
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y > 160 && y > lastY + 4 && !open) {
+        setHidden(true);
+      } else if (y < lastY - 4 || y <= 80) {
+        setHidden(false);
+      }
+      lastY = y;
     }
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [open]);
 
   // Close drawer on route navigation
   useEffect(() => {
@@ -317,10 +326,12 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-signature ${
+          hidden && !open ? '-translate-y-full' : 'translate-y-0'
+        } ${
           scrolled
-            ? 'border-b border-charcoal/15 bg-paper/95 backdrop-blur-lg dark:border-ivory/10 dark:bg-[#0B0B0D]/95'
-            : 'border-b border-charcoal/10 bg-paper/90 backdrop-blur-md dark:border-ivory/10 dark:bg-[#0B0B0D]/90'
+            ? 'border-b border-black/15 bg-paper dark:border-ivory/12 dark:bg-black'
+            : 'border-b border-black/10 bg-paper/95 backdrop-blur-md dark:border-ivory/10 dark:bg-black/95'
         }`}
       >
         {/* Signature 3-column luxury bar: Menu left · Centered Brand · Utility Icons right */}

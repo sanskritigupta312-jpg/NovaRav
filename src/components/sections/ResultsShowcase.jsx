@@ -28,11 +28,11 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-white'
         <span className="h-px w-6 bg-gold-500" aria-hidden="true" />
       </h4>
 
-      {/* Simple flat pill tabs */}
+      {/* Joined square filter tabs (Maviinci-style collapsed border grid) */}
       <div
         role="tablist"
         aria-label={`${title} categories`}
-        className="mb-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"
+        className="mb-5 flex flex-wrap items-center justify-center"
       >
         {items.map((item, i) => {
           const active = i === index;
@@ -43,10 +43,10 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-white'
               role="tab"
               aria-selected={active}
               onClick={() => setIndex(i)}
-              className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-300 sm:px-5 sm:py-2.5 sm:text-sm ${
+              className={`-ml-px -mt-px border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-[13px] ${
                 active
-                  ? 'bg-gold-gradient font-semibold text-ink shadow-sm'
-                  : 'bg-paper-soft text-charcoal-muted hover:text-charcoal dark:bg-ink-soft dark:text-ivory-muted dark:hover:text-ivory'
+                  ? 'z-10 border-black bg-black text-gold-400 dark:border-gold-400 dark:bg-gold-400 dark:text-black'
+                  : 'border-black/20 bg-white text-black/75 hover:bg-paper-soft hover:text-black dark:border-ivory/20 dark:bg-ink-soft dark:text-ivory/80 dark:hover:text-gold-400'
               }`}
             >
               {item.tab}
@@ -65,7 +65,7 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-white'
           type="button"
           onClick={() => onZoom(current)}
           aria-label={`Zoom ${current.tab} screenshot`}
-          className={`group relative block aspect-[16/9] w-full overflow-hidden rounded-lg shadow-[0_18px_45px_-20px_rgba(0,0,0,0.45)] focus:outline-none sm:rounded-xl ${slideBg}`}
+          className={`group relative block aspect-[16/9] w-full overflow-hidden rounded-none border border-black/15 shadow-[0_18px_45px_-22px_rgba(0,0,0,0.5)] focus:outline-none dark:border-ivory/15 ${slideBg}`}
         >
           <motion.div
             className="flex h-full w-full will-change-transform"
@@ -117,7 +117,7 @@ export default function ResultsShowcase() {
     <section
       id="results"
       aria-label="Client results"
-      className="section-pad border-b border-charcoal/15 py-10 dark:border-ivory/10"
+      className="section-pad border-b border-black/15 bg-paper py-12 dark:border-ivory/10 dark:bg-ink-soft lg:py-16"
     >
       <SectionHeading
         eyebrow="Results"
