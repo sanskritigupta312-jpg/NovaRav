@@ -42,20 +42,21 @@ export default function FounderSpotlight() {
     <section className="section-pad py-10">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <RevealOnScroll direction="right">
-          <div
-            className="relative mx-auto w-full max-w-sm"
-            style={{ perspective: '900px' }}
-          >
-            {/* Subtle outer offset frame echoing the studio's editorial aesthetic */}
+          <div className="mx-auto w-full max-w-sm p-3">
             <div
-              aria-hidden="true"
-              className="absolute -inset-3 rounded-[2rem] border border-gold-500/25"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/60 dark:border-ivory/10 dark:bg-ink-raised/60"
-              style={{ transform: 'rotate(-2.5deg) translateY(6px)' }}
-            />
+              className="relative w-full"
+              style={{ perspective: '900px' }}
+            >
+              {/* Subtle outer offset frame contained cleanly inside section bounds */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 rounded-[2rem] border border-gold-500/25"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-[1.75rem] border border-charcoal/10 bg-paper-raised/60 dark:border-ivory/10 dark:bg-ink-raised/60"
+                style={{ transform: 'rotate(-2.5deg) translateY(6px)' }}
+              />
 
             <motion.div
               onMouseMove={handleMove}
@@ -114,13 +115,14 @@ export default function FounderSpotlight() {
                 </p>
               </div>
             </motion.div>
+            </div>
           </div>
         </RevealOnScroll>
 
         <div className="flex flex-col gap-4">
           <span className="eyebrow flex items-center gap-3">
             <span className="h-px w-8 bg-gold-500" />
-            Meet the founder
+            Leadership
           </span>
           <RevealOnScroll delay={0.05}>
             <h3 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-tight tracking-[-0.01em] text-balance text-charcoal dark:text-ivory">

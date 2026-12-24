@@ -32,16 +32,17 @@ const RESULTS = [
 
 export default function ResultsShowcase() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [zoomed, setZoomed] = useState(false);
 
-  // Auto-advance carousel smoothly every 5 seconds (paused while fullscreen zoom is open)
+  // Slow auto-advance every 7 seconds (paused while hovering or viewing fullscreen zoom)
   useEffect(() => {
-    if (zoomed) return undefined;
+    if (paused || zoomed) return undefined;
     const id = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % RESULTS.length);
-    }, 5000);
+    }, 7000);
     return () => window.clearInterval(id);
-  }, [zoomed]);
+  }, [paused, zoomed]);
 
   // Close zoom lightbox on Escape
   useEffect(() => {
@@ -96,31 +97,42 @@ export default function ResultsShowcase() {
         })}
       </div>
 
-      {/* Responsive carousel: wider edge-to-edge on mobile, comfortable compact height on desktop */}
-      <div className="-mx-4 sm:mx-auto sm:w-full sm:max-w-[820px]">
+      {/* Fixed aspect-ratio sliding track so height never collapses or shifts sections below */}
+      <div
+        className="-mx-4 sm:mx-auto sm:w-full sm:max-w-[820px]"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
         <button
           type="button"
           onClick={() => setZoomed(true)}
           aria-label={`Zoom ${current.tab} screenshot`}
-          className="group relative block w-full overflow-hidden rounded-lg shadow-[0_18px_45px_-20px_rgba(0,0,0,0.45)] focus:outline-none sm:rounded-xl"
+          className="group relative block aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#121316] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.45)] focus:outline-none sm:rounded-xl"
         >
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={current.id}
-              src={current.src}
-              alt={current.alt}
-              draggable={false}
-              onContextMenu={(e) => e.preventDefault()}
-              initial={{ opacity: 0, x: 36 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -36 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="block h-auto w-full select-none"
-            />
-          </AnimatePresence>
+          <motion.div
+            className="flex h-full w-full will-change-transform"
+            animate={{ x: `-${index * 100}%` }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {RESULTS.map((item) => (
+              <div
+                key={item.id}
+                className="flex h-full w-full shrink-0 items-center justify-center bg-[#121316]"
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  draggable={false}
+                  decoding="async"
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="block h-full w-full select-none object-contain"
+                />
+              </div>
+            ))}
+          </motion.div>
 
           {/* Subtle mobile-first zoom cue */}
-          <span className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-ink/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ivory backdrop-blur-sm transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100">
+          <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded-full bg-ink/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ivory backdrop-blur-sm transition-opacity duration-200 sm:opacity-0 sm:group-hover:opacity-100">
             <ZoomIn size={12} />
             Tap to view
           </span>
