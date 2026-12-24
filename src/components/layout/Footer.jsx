@@ -50,7 +50,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-charcoal/20 bg-paper-soft text-charcoal dark:border-ivory/10 dark:bg-ink dark:text-ivory">
+    <footer className="relative overflow-hidden border-t border-charcoal/20 bg-paper-soft text-charcoal dark:border-ivory/10 dark:bg-ink-soft/85 dark:text-ivory">
       {/* Matching light & dark growth-themed background artwork */}
       <img
         src="/footer-bg-light.jpg"
@@ -66,7 +66,7 @@ export default function Footer() {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-bottom dark:block"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-bottom opacity-35 dark:block"
       />
 
       <div className="section-pad relative z-10 py-10">
