@@ -226,6 +226,37 @@ export const KODESTREE_RESULTS = [
   },
 ];
 
+export const BLUEPEAK_RESULTS = [
+  {
+    id: 'bluepeak-profile',
+    tab: 'GMB Profile',
+    src: '/results/bluepeak-profile.jpg',
+    alt: 'Bluepeak Bird And Pigeon Netting Services Google Business Profile managed by Novarav',
+    caption: 'Bluepeak Bird And Pigeon Netting Services · 5.0 ★ (8 reviews), 284 interactions in Gurugram',
+  },
+  {
+    id: 'bluepeak-interactions',
+    tab: 'Interactions',
+    src: '/results/bluepeak-interactions.jpg',
+    alt: 'Bluepeak Bird And Pigeon Netting Services interactions showing 284 total interactions',
+    caption: '284 total Business Profile interactions (Jun–Nov 2026) · Peak 97 in Sept 2026',
+  },
+  {
+    id: 'bluepeak-calls',
+    tab: 'Calls',
+    src: '/results/bluepeak-calls.jpg',
+    alt: 'Bluepeak Bird And Pigeon Netting Services calls report showing 73 calls',
+    caption: '73 direct client calls (Jun–Nov 2026) · Peak 33 calls in Oct 2026',
+  },
+  {
+    id: 'bluepeak-views',
+    tab: 'Views & Searches',
+    src: '/results/bluepeak-views.jpg',
+    alt: 'Bluepeak Bird And Pigeon Netting Services views showing 1,785 profile views',
+    caption: '1,785 profile views · 163 searches ("pigeon net", "pigeon net installation", "anti bird net near me")',
+  },
+];
+
 export const RESULT_CATEGORIES = [
   {
     id: 'gmb',
@@ -277,6 +308,14 @@ export const RESULT_CATEGORIES = [
     client: 'Kodestree Technologies · Education Institution & Hiring',
     items: KODESTREE_RESULTS,
     slideBg: 'bg-white',
+    showOnHome: false,
+  },
+  {
+    id: 'bluepeak',
+    title: 'Bluepeak Bird And Pigeon Netting Services',
+    client: 'Bluepeak · Bird Control Service, Gurugram',
+    items: BLUEPEAK_RESULTS,
+    slideBg: 'bg-[#131313]',
     showOnHome: false,
   },
 ];
