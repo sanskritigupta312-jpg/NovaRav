@@ -85,17 +85,17 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper dark:to-[#050504]" />
       </div>
 
-      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[1.18fr_0.82fr] lg:gap-8 lg:py-8">
+      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[1.18fr_0.82fr] lg:gap-8 lg:py-5">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-between pt-[84px] pb-6 sm:pt-28 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
+          className="flex min-h-[100svh] flex-col justify-between pt-[84px] pb-6 sm:pt-24 sm:pb-6 lg:block lg:min-h-0 lg:pt-4 lg:pb-2"
         >
-          {/* Main hero content — lower-balanced so bottom gap is halved and moved above */}
+          {/* Main hero content — lower-balanced on mobile, crisp fitted rhythm on desktop */}
           <div className="flex flex-1 flex-col justify-end gap-4 pb-2 pt-8 lg:block lg:pb-0 lg:pt-0">
             {/* Eye-catching animated live status pill with orbiting dot */}
-            <motion.div variants={item} className="inline-flex w-fit items-center gap-2.5 sm:mb-4">
+            <motion.div variants={item} className="inline-flex w-fit items-center gap-2.5 sm:mb-3">
               <Link
                 to="/contact"
                 className="group inline-flex items-center gap-2.5 border border-gold-500/40 bg-paper-raised/80 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-black backdrop-blur-sm transition-colors hover:border-gold-500 hover:bg-gold-500/10 dark:border-gold-400/35 dark:bg-black/60 dark:text-ivory"
@@ -121,13 +121,13 @@ export default function Hero() {
             </motion.div>
 
             {/* Eyebrow matching every section heading (——— LABEL) */}
-            <motion.span variants={item} className="eyebrow flex items-center gap-3 sm:mb-5">
+            <motion.span variants={item} className="eyebrow flex items-center gap-3 sm:mb-2.5">
               <span className="h-px w-8 bg-gold-500" />
               {heroContent.eyebrow}
             </motion.span>
 
           {/* True semantic H1 in Marcellus — 3 balanced lines with inline italic gold punch word */}
-          <h1 className="font-display font-normal text-[clamp(2.9rem,11.2vw,5.1rem)] leading-[1.03] tracking-[0.002em] text-black dark:text-white sm:text-[clamp(3.25rem,5.4vw,5.1rem)]">
+          <h1 className="font-display font-normal text-[clamp(2.9rem,11.2vw,5.1rem)] leading-[1.03] tracking-[0.002em] text-black dark:text-white sm:text-[clamp(3.15rem,4.7vw,4.6rem)]">
             <motion.span variants={item} className="block text-balance">
               {heroContent.headlineTop}
             </motion.span>
@@ -145,7 +145,7 @@ export default function Hero() {
           {/* Clear, high-converting Instrument Sans lead copy */}
           <motion.p
             variants={item}
-            className="max-w-[46ch] font-sans text-[15px] leading-[1.6] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-6 sm:text-[17.5px] sm:leading-[1.65]"
+            className="max-w-[46ch] font-sans text-[15px] leading-[1.6] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.6]"
           >
             {heroContent.sub}
           </motion.p>
@@ -153,7 +153,7 @@ export default function Hero() {
           {/* Interactive continuously moving clickable service ticker (pauses on hover) */}
           <motion.div
             variants={item}
-            className="mask-fade-x group/marquee relative w-full max-w-xl overflow-hidden sm:mt-5"
+            className="mask-fade-x group/marquee relative w-full max-w-xl overflow-hidden sm:mt-3.5"
           >
             <div className="flex w-max animate-marquee items-center gap-2 group-hover/marquee:[animation-play-state:paused]">
               {[...QUICK_SERVICES, ...QUICK_SERVICES].map((svc, idx) => (
@@ -173,12 +173,12 @@ export default function Hero() {
           {/* Signature CTAs: side-by-side on ONE line on both mobile and desktop */}
           <motion.div
             variants={item}
-            className="grid w-full grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+            className="grid w-full grid-cols-2 gap-2.5 sm:mt-4 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
           >
             <MagneticButton className="w-full sm:w-auto" strength={10}>
               <Link
                 to={heroContent.ctaPrimary.to}
-                className="mv-tag-btn group flex h-[46px] w-full items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[12.5px] font-bold tracking-[0.01em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[56px] sm:w-auto sm:gap-3 sm:pl-[62px] sm:pr-8 sm:text-[14.5px]"
+                className="mv-tag-btn group flex h-[46px] w-full items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[12.5px] font-bold tracking-[0.01em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[50px] sm:w-auto sm:gap-3 sm:pl-[62px] sm:pr-8 sm:text-[14px]"
               >
                 {/* Clean embossed N mark comfortably clear of the left rivet */}
                 <svg
@@ -223,7 +223,7 @@ export default function Hero() {
 
             <Link
               to={heroContent.ctaSecondary.to}
-              className="btn-outline group h-[46px] w-full gap-1.5 whitespace-nowrap bg-paper/70 px-3 text-[12.5px] backdrop-blur-[3px] dark:bg-black/55 sm:h-[56px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14.5px]"
+              className="btn-outline group h-[46px] w-full gap-1.5 whitespace-nowrap bg-paper/70 px-3 text-[12.5px] backdrop-blur-[3px] dark:bg-black/55 sm:h-[50px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14px]"
             >
               <span>{heroContent.ctaSecondary.label}</span>
               <ArrowRight
@@ -238,7 +238,7 @@ export default function Hero() {
           {/* 3-pillar trust strip pinned cleanly at bottom of 100svh with zero unwanted gap */}
           <motion.div
             variants={item}
-            className="mt-4 grid grid-cols-3 items-center gap-1.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
+            className="mt-4 grid grid-cols-3 items-center gap-1.5 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
           >
             {TRUST_PILLARS.map(({ icon: Icon, label, sub }) => (
               <div key={label} className="flex items-center gap-1.5 sm:gap-3">
