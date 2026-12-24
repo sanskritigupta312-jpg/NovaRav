@@ -31,11 +31,34 @@ const GMB_RESULTS = [
   },
 ];
 
-// Add Meta Ads screenshot objects here ({ id, tab, src, alt }) and the
-// matching tabbed sliding carousel + zoom lightbox will render automatically.
-const META_ADS_RESULTS = [];
+const META_ADS_RESULTS = [
+  {
+    id: 'meta-results',
+    tab: 'Campaign Results',
+    src: '/results/meta-results.jpg',
+    alt: 'Meta Ads campaign results dashboard for Drakkar Active managed by Novarav',
+  },
+  {
+    id: 'meta-placements',
+    tab: 'Ad Placements',
+    src: '/results/meta-placements.jpg',
+    alt: 'Meta Ads multi-placement previews across Facebook and Instagram',
+  },
+  {
+    id: 'meta-stories',
+    tab: 'Stories & Reels',
+    src: '/results/meta-stories.jpg',
+    alt: 'Meta Ads Stories, Reels, and Feed previews for Drakkar Active',
+  },
+  {
+    id: 'meta-creatives',
+    tab: 'Video & Creatives',
+    src: '/results/meta-creatives.jpg',
+    alt: 'Meta Ads video and collage creative previews managed by Novarav',
+  },
+];
 
-function ResultCarousel({ title, items, onZoom, isZoomOpen }) {
+function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-[#121316]' }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -98,7 +121,7 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen }) {
               type="button"
               onClick={() => onZoom(current)}
               aria-label={`Zoom ${current.tab} screenshot`}
-              className="group relative block aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#121316] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.45)] focus:outline-none sm:rounded-xl"
+              className={`group relative block aspect-[16/9] w-full overflow-hidden rounded-lg shadow-[0_18px_45px_-20px_rgba(0,0,0,0.45)] focus:outline-none sm:rounded-xl ${slideBg}`}
             >
               <motion.div
                 className="flex h-full w-full will-change-transform"
@@ -108,7 +131,7 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen }) {
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex h-full w-full shrink-0 items-center justify-center bg-[#121316]"
+                    className={`flex h-full w-full shrink-0 items-center justify-center ${slideBg}`}
                   >
                     <img
                       src={item.src}
@@ -198,6 +221,7 @@ export default function ResultsShowcase() {
           items={META_ADS_RESULTS}
           onZoom={setZoomedItem}
           isZoomOpen={Boolean(zoomedItem)}
+          slideBg="bg-white"
         />
       </div>
 
