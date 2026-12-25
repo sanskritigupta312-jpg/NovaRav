@@ -182,16 +182,16 @@
 }
 
 /* Light mode card surface & contrast tuning */
-html:not(.dark) main .text-charcoal:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) main h1:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) main h2:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) main h3:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
-html:not(.dark) main h4:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main .text-charcoal:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) main h1:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) main h2:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) main h3:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) main h4:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
 html:not(.dark) header .text-charcoal {
   color: #000000;
 }
 
-html:not(.dark) main .text-charcoal-muted:not(:is(.bg-ink, .bg-ink\/95, .bg-black) *),
+html:not(.dark) main .text-charcoal-muted:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
 html:not(.dark) header .text-charcoal-muted {
   color: rgba(20, 17, 13, 0.78);
 }
@@ -218,17 +218,17 @@ html:not(.dark) .minimal-band-bg {
 /* Light mode unified antique BRONZE GOLD system (#9D7130 / #7D5822 / #5A3D02 / #3E2800)
    across ALL buttons, pills, borders, ticks, icons, links, and accents —
    while keeping dark mode & dark obsidian (.bg-ink / .bg-black / .bg-[#0F0E0D]) bands luminous #DDB56C */
-html:not(.dark) main .text-gold-400:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
-html:not(.dark) main .text-gold-500:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
-html:not(.dark) main .text-gold-600:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
-html:not(.dark) main .text-gold-700:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\], .bg-olive) *),
+html:not(.dark) main .text-gold-400:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\], .bg-olive) *),
+html:not(.dark) main .text-gold-500:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\], .bg-olive) *),
+html:not(.dark) main .text-gold-600:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\], .bg-olive) *),
+html:not(.dark) main .text-gold-700:not(.bg-black):not(.bg-ink):not(.bg-ink\/95):not(.bg-\[\#0F0E0D\]):not(.bg-olive):not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\], .bg-olive) *),
 html:not(.dark) header .text-gold-400,
 html:not(.dark) header .text-gold-500,
 html:not(.dark) header .text-gold-600,
 html:not(.dark) header .text-gold-700,
-html:not(.dark) .hover\:text-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
-html:not(.dark) .hover\:text-gold-600:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *),
-html:not(.dark) .hover\:text-gold-700:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-black, .bg-\[\#0F0E0D\]) *) {
+html:not(.dark) .hover\:text-gold-500:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .hover\:text-gold-600:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *),
+html:not(.dark) .hover\:text-gold-700:hover:not(:is(.bg-ink, .bg-ink\/95, .bg-ink\/90, .bg-ink\/75, .bg-ink-soft, .bg-black, .bg-black\/78, .bg-\[\#0F0E0D\]) *) {
   color: #5A3D02;
 }
 
