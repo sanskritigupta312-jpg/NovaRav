@@ -54,7 +54,7 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-gold-400/20 bg-[#0F0E0D] text-ivory">
-      <div className="section-pad relative z-10 pt-12 pb-8">
+      <div className="section-pad relative z-10 py-[25px]">
         {/* Top Row: Motto left + quick WhatsApp/Project enquiry tag right */}
         <div className="flex flex-col justify-between gap-8 border-b border-[rgba(212,169,95,0.16)] pb-10 lg:flex-row lg:items-end">
           <div className="flex max-w-md flex-col gap-3">
