@@ -41,9 +41,9 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Marcellus"', 'ui-serif', 'Georgia', 'serif'],
-        sans: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"Instrument Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"DM Serif Display"', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'display-xl': ['clamp(2.55rem, 5.2vw, 4.85rem)', { lineHeight: '1.04', letterSpacing: '0.002em' }],
