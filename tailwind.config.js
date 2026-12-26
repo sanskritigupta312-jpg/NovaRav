@@ -41,7 +41,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"DM Serif Display"', 'ui-serif', 'Georgia', 'serif'],
+        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
