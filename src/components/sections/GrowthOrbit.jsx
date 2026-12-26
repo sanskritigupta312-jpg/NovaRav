@@ -361,28 +361,28 @@ export default function GrowthOrbit() {
           className="mb-5"
         />
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_450px]">
-          {/* Left side: 6 crisp chamfered pillar cards */}
-          <div className="order-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:order-1">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_420px]">
+          {/* Left side: 6 compact chamfered pillar cards (10px padding) */}
+          <div className="order-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:order-1">
             {PILLARS.map((pillar, i) => {
               const Icon = pillar.icon;
               return (
                 <RevealOnScroll key={pillar.id} delay={(i % 2) * 0.05} className="h-full">
-                  <div className="chamfer-sm flex h-full items-center gap-3.5 border border-black/15 bg-white p-4 text-black transition-colors duration-300 hover:border-gold-600 dark:border-ivory/15 dark:bg-ink-raised dark:text-ivory sm:p-5">
+                  <div className="chamfer-sm flex h-full items-center gap-2.5 border border-black/15 bg-white p-2.5 text-black transition-colors duration-300 hover:border-gold-600 dark:border-ivory/15 dark:bg-ink-raised dark:text-ivory">
                     <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center bg-olive text-white"
-                      style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-3px' }}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center bg-olive text-white"
+                      style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-2.5px' }}
                     >
-                      <Icon size={17} strokeWidth={1.8} />
+                      <Icon size={14} strokeWidth={1.85} />
                     </span>
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <span className="font-mono text-[10px] uppercase tracking-widest2 text-gold-600 dark:text-gold-400">
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                      <span className="font-mono text-[9px] uppercase tracking-widest2 text-gold-600 dark:text-gold-400">
                         {pillar.label}
                       </span>
-                      <h3 className="font-display text-base font-medium leading-snug text-charcoal dark:text-ivory sm:text-lg">
+                      <h3 className="font-display text-[14.5px] font-medium leading-tight text-charcoal dark:text-ivory">
                         {pillar.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
+                      <p className="text-[12px] leading-snug text-charcoal-muted dark:text-ivory-muted">
                         {pillar.desc}
                       </p>
                     </div>

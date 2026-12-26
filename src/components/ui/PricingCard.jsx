@@ -8,7 +8,7 @@ export default function PricingCard({ plan, delay = 0 }) {
   return (
     <RevealOnScroll delay={delay} className="h-full">
       <div
-        className={`card relative flex h-full flex-col gap-4 p-5 sm:p-6 ${
+        className={`card relative flex h-full flex-col gap-3 p-3.5 sm:p-4 ${
           popular ? 'border-gold-500/50 shadow-gold' : ''
         }`}
       >

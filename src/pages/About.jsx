@@ -50,18 +50,18 @@ export default function About() {
           title="Our Values"
           className="mb-5"
         />
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {values.map((v, i) => (
             <RevealOnScroll key={v.title} delay={i * 0.08}>
-              <div className="card flex h-full gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/30 text-gold-500">
-                  <v.icon size={19} strokeWidth={1.75} />
+              <div className="card flex h-full items-center gap-3 p-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-500/30 text-gold-500">
+                  <v.icon size={16} strokeWidth={1.75} />
                 </span>
-                <div className="flex flex-col gap-2">
-                  <h3 className="font-display text-lg text-charcoal dark:text-ivory">
+                <div className="flex flex-col gap-0.5">
+                  <h3 className="font-display text-[15.5px] leading-snug text-charcoal dark:text-ivory">
                     {v.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-charcoal-muted dark:text-ivory-muted">
+                  <p className="text-[12.5px] leading-snug text-charcoal-muted dark:text-ivory-muted">
                     {v.desc}
                   </p>
                 </div>

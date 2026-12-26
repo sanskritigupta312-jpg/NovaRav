@@ -46,12 +46,12 @@ export default function ContactInfo() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-2.5">
       {items.map((item, i) => {
         const isCopied = copiedLabel === item.label;
         return (
           <RevealOnScroll key={item.label} delay={i * 0.06}>
-            <div className="group flex items-center justify-between gap-3 rounded-xl border border-charcoal/10 p-4 transition-colors duration-300 hover:border-gold-500/50 hover:bg-paper-soft dark:border-ivory/10 dark:hover:bg-ink-soft sm:p-5">
+            <div className="group flex items-center justify-between gap-2.5 rounded-xl border border-charcoal/10 p-3 transition-colors duration-300 hover:border-gold-500/50 hover:bg-paper-soft dark:border-ivory/10 dark:hover:bg-ink-soft">
               <a
                 href={item.href}
                 target={item.href.startsWith('http') ? '_blank' : undefined}
@@ -100,7 +100,7 @@ export default function ContactInfo() {
       })}
 
       <RevealOnScroll delay={items.length * 0.06}>
-        <div className="flex items-center gap-4 rounded-xl bg-ink p-4 text-ivory sm:p-5">
+        <div className="flex items-center gap-3 rounded-xl bg-ink p-3 text-ivory">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/30 text-gold-400">
             <Clock size={17} strokeWidth={1.75} />
           </span>

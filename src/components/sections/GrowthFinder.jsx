@@ -66,12 +66,12 @@ export default function GrowthFinder() {
         className="mb-5"
       />
 
-      <div className="chamfer-card border border-black/15 bg-white p-5 dark:border-ivory/15 dark:bg-black sm:p-7">
+      <div className="chamfer-card border border-black/15 bg-white p-3.5 dark:border-ivory/15 dark:bg-black sm:p-4">
         {/* Joined square selector tabs matching Maviinci filter chip grid */}
         <div
           role="tablist"
           aria-label="Choose a service"
-          className="mb-6 flex flex-wrap"
+          className="mb-4 flex flex-wrap"
         >
           {GOALS.map((goal) => {
             const Icon = goal.icon;
@@ -105,7 +105,7 @@ export default function GrowthFinder() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 items-center gap-6 border-t border-charcoal/10 pt-5 dark:border-ivory/10 lg:grid-cols-[1.15fr_0.85fr]"
+            className="grid grid-cols-1 items-center gap-4 border-t border-charcoal/10 pt-3.5 dark:border-ivory/10 lg:grid-cols-[1.15fr_0.85fr]"
           >
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -147,7 +147,7 @@ export default function GrowthFinder() {
               </div>
             </div>
 
-            <ol className="flex flex-col gap-2.5 rounded-xl border border-charcoal/10 bg-paper-soft/50 p-4 dark:border-ivory/10 dark:bg-ink/60">
+            <ol className="flex flex-col gap-2 rounded-xl border border-charcoal/10 bg-paper-soft/50 p-3 dark:border-ivory/10 dark:bg-ink/60">
               {current.steps.map((step, idx) => (
                 <li key={step} className="flex items-center gap-3 text-[13px] text-charcoal dark:text-ivory">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-500/40 bg-gold-500/10 font-mono text-[10px] text-gold-600 dark:text-gold-400">
