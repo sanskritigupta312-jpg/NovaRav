@@ -4,7 +4,6 @@ import GrowthOrbit from "../components/sections/GrowthOrbit";
 import ServicesGrid from "../components/sections/ServicesGrid";
 import ServiceStack from "../components/sections/ServiceStack";
 import ResultsShowcase from "../components/sections/ResultsShowcase";
-import FounderSpotlight from "../components/sections/FounderSpotlight";
 import WhyUs from "../components/sections/WhyUs";
 import Testimonials from "../components/sections/Testimonials";
 import GrowthFinder from "../components/sections/GrowthFinder";
@@ -26,7 +25,6 @@ export default function Home() {
       <ServicesGrid />
       <ServiceStack />
       <ResultsShowcase />
-      <FounderSpotlight />
       <WhyUs />
       <Testimonials />
       <GrowthFinder />
