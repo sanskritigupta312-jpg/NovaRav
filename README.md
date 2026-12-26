@@ -12,7 +12,7 @@ A production-grade, hardened website for **Novarav**, a digital growth agency le
 
 ## 🌟 Executive Overview
 
-**Novarav** is a digital marketing and growth agency built on a core philosophy: *“Attention is earned, not bought.”* The web platform delivers a sleek, performance-oriented experience that combines bespoke aesthetic craft with modern frontend engineering standards.
+**Novarav** is a digital marketing and growth agency built on a core philosophy: *“Smart marketing, built for you.”* The web platform delivers a sleek, performance-oriented experience that combines bespoke aesthetic craft with modern frontend engineering standards.
 
 ---
 

@@ -60,7 +60,7 @@ export default function Footer() {
           <div className="flex max-w-md flex-col gap-3">
             <Logo size="sm" invert />
             <p className="font-display text-[26px] leading-[1.15] text-white sm:text-[30px]">
-              Attention is <span className="italic text-gold-400">earned.</span>
+              Smart marketing, built for <span className="italic text-gold-400">you.</span>
             </p>
             <p className="text-[13.5px] leading-relaxed text-[#f6f0e6b8]">
               Brand, web, SEO and performance marketing under one roof — built for measurable growth, not vanity metrics.

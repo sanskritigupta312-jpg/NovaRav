@@ -90,7 +90,7 @@ export default function FounderSpotlight() {
               <div className="relative flex flex-col gap-4 py-1">
                 <span className="h-px w-10 bg-gold-400" />
                 <blockquote className="font-display text-xl font-normal leading-snug text-balance text-white sm:text-2xl">
-                  “Attention is <span className="italic text-gold-400">earned,</span> not bought.”
+                  “Smart marketing, built for <span className="italic text-gold-400">you.</span>”
                 </blockquote>
                 <p className="text-[13px] leading-relaxed text-ivory-muted">
                   We check every project personally and focus on real results that help your business grow.
