@@ -111,7 +111,7 @@ export default function WhyUs() {
           </div>
         </RevealOnScroll>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             to="/contact"
             className="inline-flex h-[50px] items-center gap-2.5 bg-black px-7 text-[13px] font-semibold tracking-[0.04em] text-ivory transition-colors hover:bg-[#1A1816]"
