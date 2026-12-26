@@ -24,7 +24,7 @@ function FooterAccordion({ title, children }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between py-3.5 text-left md:pointer-events-none md:cursor-default md:py-0 md:pb-4"
+        className="flex w-full items-center justify-between py-3.5 text-left md:pointer-events-none md:cursor-default md:py-0 md:pb-1.5"
       >
         <span className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400">
           {title}
@@ -113,7 +113,7 @@ export default function Footer() {
         {/* Sitemap Grid: 4 columns desktop, crisp + accordions on mobile */}
         <div className="grid grid-cols-1 gap-x-8 py-2.5 md:grid-cols-2 md:gap-y-8 lg:grid-cols-[1fr_1.15fr_1fr_1.25fr]">
           <FooterAccordion title="Navigate">
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-1">
               {navLinks.map((l) => (
                 <li key={l.to}>
                   <Link
@@ -128,7 +128,7 @@ export default function Footer() {
           </FooterAccordion>
 
           <FooterAccordion title="Services">
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-1">
               {services.map((s) => (
                 <li key={s.id}>
                   <Link
@@ -143,7 +143,7 @@ export default function Footer() {
           </FooterAccordion>
 
           <FooterAccordion title="Policies">
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-1">
               {legalLinks.map((l) => (
                 <li key={l.to}>
                   <Link
@@ -158,7 +158,7 @@ export default function Footer() {
           </FooterAccordion>
 
           <FooterAccordion title="Contact Us">
-            <ul className="flex flex-col gap-2.5 text-[13.5px] text-[#f6f0e6b8]">
+            <ul className="flex flex-col gap-1 text-[13.5px] text-[#f6f0e6b8]">
               <li>
                 <a
                   href={`tel:${brand.phoneHref}`}
