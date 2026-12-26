@@ -47,6 +47,7 @@ export default function WhyUs() {
           title="Why Choose Us"
           description="Clear work, direct ownership, and real growth numbers — side by side."
           align="center"
+          lightSurface
           className="mb-5"
         />
 
@@ -119,7 +120,10 @@ export default function WhyUs() {
             Start your growth plan
             <ArrowRight size={15} className="text-gold-400" />
           </Link>
-          <Link to="/results" className="btn-outline h-[50px] px-7 text-[13px]">
+          <Link
+            to="/results"
+            className="btn h-[50px] border border-dashed border-[#5A3D02]/80 px-7 text-[13px] font-semibold text-black transition-colors hover:bg-black/5 hover:text-[#5A3D02]"
+          >
             View verified results
           </Link>
         </div>

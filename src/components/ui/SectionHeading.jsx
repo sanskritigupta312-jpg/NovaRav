@@ -7,13 +7,26 @@ export default function SectionHeading({
   align = 'left',
   className = '',
   invert = false,
+  lightSurface = false,
   action,
 }) {
   const isCenter = align === 'center';
   const titleClass = 'font-display text-[1.45rem] sm:text-[1.75rem] font-medium leading-[1.12] tracking-[-0.015em]';
-  const titleColor = invert ? 'text-ivory' : 'text-charcoal dark:text-ivory';
-  const descColor = invert ? 'text-ivory-muted' : 'text-charcoal-muted dark:text-ivory-muted';
-  const eyebrowColor = invert ? '!text-gold-400' : '';
+  const titleColor = invert
+    ? 'text-ivory'
+    : lightSurface
+      ? '!text-black'
+      : 'text-charcoal dark:text-ivory';
+  const descColor = invert
+    ? 'text-ivory-muted'
+    : lightSurface
+      ? '!text-[#14110dc7]'
+      : 'text-charcoal-muted dark:text-ivory-muted';
+  const eyebrowColor = invert
+    ? '!text-gold-400'
+    : lightSurface
+      ? '!text-[#5A3D02]'
+      : '';
 
   if (isCenter) {
     return (

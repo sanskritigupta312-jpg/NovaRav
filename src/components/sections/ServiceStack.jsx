@@ -55,7 +55,7 @@ function StackCard({ card, index, total, progress }) {
   const targetScale = 1 - (total - 1 - index) * 0.035;
   const start = index / total;
   const scale = useTransform(progress, [start, 1], [1, targetScale]);
-  const topOffset = 82 + index * 14;
+  const topOffset = 78 + index * 10;
 
   return (
     <div
@@ -69,9 +69,9 @@ function StackCard({ card, index, total, progress }) {
         style={{ scale, transformOrigin: 'top center' }}
         className="chamfer-card group overflow-hidden border border-black/15 bg-white shadow-[0_22px_50px_-24px_rgba(0,0,0,0.28)] transition-colors duration-300 dark:border-ivory/15 dark:bg-[#0F0E0D] dark:shadow-[0_28px_60px_-22px_rgba(0,0,0,0.8)]"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr]">
-          {/* Editorial visual — object-contain so zero banner text/edges ever get cropped */}
-          <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[#060606] lg:aspect-auto lg:min-h-[320px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)]">
+          {/* Compact visual — object-contain so zero banner text/edges ever get cropped */}
+          <div className="relative flex aspect-[16/10] max-h-[210px] w-full items-center justify-center overflow-hidden bg-[#060606] sm:max-h-[240px] lg:aspect-auto lg:h-full lg:max-h-[280px] lg:min-h-[240px]">
             <img
               src={card.image}
               alt={card.alt}
@@ -82,7 +82,7 @@ function StackCard({ card, index, total, progress }) {
           </div>
 
           {/* Calm compact editorial copy */}
-          <div className="flex flex-col justify-between gap-3 p-4 sm:p-5 lg:p-6">
+          <div className="flex flex-col justify-between gap-2.5 p-4 sm:p-5">
             <div className="flex flex-col gap-2">
               <span className="eyebrow flex items-center gap-3">
                 <span className="h-px w-7 bg-gold-500" />
