@@ -39,7 +39,7 @@ export default function FounderSpotlight() {
   }
 
   return (
-    <section className="section-pad border-b border-black/15 bg-paper/60 py-10 dark:border-ivory/10 dark:bg-black/60">
+    <section className="section-pad border-b border-black/15 bg-paper/60 py-5 dark:border-ivory/10 dark:bg-black/60">
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <RevealOnScroll direction="right">
           <div className="mx-auto w-full max-w-sm p-3">

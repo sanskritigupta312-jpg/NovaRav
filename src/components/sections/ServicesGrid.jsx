@@ -18,7 +18,7 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
 
   return (
     <section className="border-b border-black/15 bg-black/90 text-ivory dark:border-ivory/10 dark:bg-black/80">
-      <div className="section-pad py-10">
+      <div className="section-pad py-5">
         {showHeading && (
           <SectionHeading
             eyebrow="What we do"

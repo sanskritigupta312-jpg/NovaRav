@@ -144,7 +144,7 @@ export default function ServiceStack() {
     <section
       id="featured-work"
       aria-label="Core services showcase"
-      className="section-pad border-b border-black/10 bg-paper/80 py-10 dark:border-ivory/10 dark:bg-ink-soft/75"
+      className="section-pad border-b border-black/10 bg-paper/80 py-5 dark:border-ivory/10 dark:bg-ink-soft/75"
     >
       <SectionHeading
         eyebrow="In Focus"

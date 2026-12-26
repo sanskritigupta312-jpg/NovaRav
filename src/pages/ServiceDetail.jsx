@@ -144,7 +144,7 @@ export default function ServiceDetail() {
       </div>
 
       {/* ── Service Types Grid ── */}
-      <section className="section-pad py-10">
+      <section className="section-pad py-5">
         <RevealOnScroll>
           <div className="mb-8 flex items-center gap-4">
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/15 dark:border-ivory/15 text-gold-500">
@@ -176,7 +176,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* ── Deliverables ── */}
-      <section className="section-pad py-10">
+      <section className="section-pad py-5">
         <RevealOnScroll>
           <div className="rounded-2xl border border-gold-500/20 bg-ink px-6 py-8 sm:px-10 sm:py-10">
             <p className="eyebrow mb-4 !text-gold-400 flex items-center gap-3">
@@ -206,7 +206,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="section-pad py-10">
+      <section className="section-pad py-5">
         <RevealOnScroll>
           <p className="eyebrow mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-gold-500" />
