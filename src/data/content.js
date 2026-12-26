@@ -37,8 +37,8 @@ export const navLinks = [
 
 export const heroContent = {
   eyebrow: 'Digital Marketing Agency',
-  headlineTop: 'Smart marketing',
-  headlineMid: '& websites,',
+  headlineTop: 'Smart Marketing',
+  headlineMid: '& Websites,',
   headlineBottomPrefix: 'built for',
   headlineGold: 'you.',
   sub: 'We help your business get more calls, more leads, and more customers through SEO, Google & Meta Ads, and fast websites.',
