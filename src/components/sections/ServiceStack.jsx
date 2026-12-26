@@ -157,8 +157,8 @@ export default function ServiceStack() {
         className="mb-5"
       />
 
-      {/* Full-width horizontal sticky stack matching earlier approved design */}
-      <div ref={stackRef} className="flex w-full flex-col gap-6 sm:gap-8 lg:gap-10">
+      {/* Centered slightly narrower horizontal sticky stack */}
+      <div ref={stackRef} className="mx-auto flex w-full max-w-5xl flex-col gap-6 sm:gap-8 lg:gap-10">
         {STACK_CARDS.map((card, index) => (
           <StackCard
             key={card.number}
