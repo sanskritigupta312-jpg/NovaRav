@@ -1,54 +1,54 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe, MessageCircle, Search, Share2, Target } from 'lucide-react';
+import { ArrowUpRight, MapPin, Megaphone, MessageCircle, Search, Target } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import { brand } from '../../data/content';
 
 const GOALS = [
   {
-    id: 'leads',
-    label: 'More Leads',
-    icon: Target,
-    service: 'Performance Marketing & SEM',
-    time: 'Signal in 2–4 weeks',
-    summary: 'High-intent Google & Meta ads built to bring steady inquiries straight to your phone or WhatsApp.',
-    steps: ['Audit offer & landing page', 'Launch targeted ad sets', 'Optimize weekly for lower cost'],
-    link: '/services/digital-marketing',
-    contactService: 'Google / Meta Ads',
-  },
-  {
-    id: 'seo',
-    label: 'Rank on Google',
-    icon: Search,
-    service: 'Search Engine Optimization',
-    time: 'Compounds in 3–6 months',
-    summary: 'Fix technical gaps, target real buyer keywords and build steady organic traffic without ad spend.',
-    steps: ['Technical site & speed check', 'Keyword & content plan', 'On-page & local Google Maps SEO'],
+    id: 'gmb-seo',
+    label: 'GMB SEO',
+    icon: MapPin,
+    service: 'GMB SEO (Google My Business)',
+    time: 'Signal in 3–6 weeks',
+    summary: 'Optimize your Google Business Profile to rank higher on Google Maps and bring more local calls and visits.',
+    steps: ['Audit & optimize your GMB profile', 'Add local keywords, posts & photos', 'Track calls, directions & reviews'],
     link: '/services/seo-services',
-    contactService: 'SEO',
+    contactService: 'GMB SEO',
   },
   {
-    id: 'website',
-    label: 'New Website',
-    icon: Globe,
-    service: 'Web Design & Development',
-    time: 'Live in 2–4 weeks',
-    summary: 'A fast, mobile-friendly site designed to build trust and turn visitors into real calls.',
-    steps: ['Clean structure & copy flow', 'Custom mobile-first design', 'Launch with speed & SEO ready'],
-    link: '/services/website-design',
-    contactService: 'Website Design',
+    id: 'meta-ads',
+    label: 'Meta Ads',
+    icon: Megaphone,
+    service: 'Meta Ads (Instagram & Facebook)',
+    time: 'Signal in 1–2 weeks',
+    summary: 'Targeted Instagram and Facebook ad campaigns built to bring steady leads and WhatsApp inquiries.',
+    steps: ['Audience targeting & ad creative setup', 'Launch lead & WhatsApp campaigns', 'Weekly testing for lower cost per lead'],
+    link: '/services/digital-marketing',
+    contactService: 'Meta Ads',
   },
   {
-    id: 'social',
-    label: 'Grow Social',
-    icon: Share2,
-    service: 'Social & Content Marketing',
-    time: 'Active in 1–2 weeks',
-    summary: 'Consistent reels, posts and brand visuals that keep your business visible and memorable.',
-    steps: ['Monthly content calendar', 'Reels & creative production', 'Community growth & reporting'],
-    link: '/services',
-    contactService: 'Social Media',
+    id: 'google-ads',
+    label: 'Google Ads',
+    icon: Target,
+    service: 'Google Ads (Search & Display)',
+    time: 'Signal in 1–2 weeks',
+    summary: 'High-intent Google search and call ads that put your business in front of ready-to-buy customers.',
+    steps: ['Keyword research & campaign setup', 'Launch high-intent search & call ads', 'Optimize bids weekly for better ROI'],
+    link: '/services/digital-marketing',
+    contactService: 'Google Ads',
+  },
+  {
+    id: 'website-seo',
+    label: 'Website SEO',
+    icon: Search,
+    service: 'Website SEO',
+    time: 'Compounds in 3–6 months',
+    summary: 'Fix technical gaps, target buyer keywords and build steady organic traffic without paying for every click.',
+    steps: ['Technical site & speed audit', 'On-page keywords & content plan', 'Backlinks & monthly ranking reports'],
+    link: '/services/seo-services',
+    contactService: 'Website SEO',
   },
 ];
 
@@ -62,7 +62,7 @@ export default function GrowthFinder() {
       <SectionHeading
         eyebrow="Interactive Guide"
         title="Find Your Plan"
-        description="Pick your main goal to see the best starting service and next steps."
+        description="Pick a service to see how it works and what we do first."
         className="mb-8"
       />
 
@@ -70,7 +70,7 @@ export default function GrowthFinder() {
         {/* Joined square selector tabs matching Maviinci filter chip grid */}
         <div
           role="tablist"
-          aria-label="Choose your business goal"
+          aria-label="Choose a service"
           className="mb-6 flex flex-wrap"
         >
           {GOALS.map((goal) => {
@@ -125,7 +125,7 @@ export default function GrowthFinder() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={`https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(
-                    `Hi Novarav — my goal is "${current.label}". I'd like to discuss ${current.service}.`
+                    `Hi Novarav — I'm interested in ${current.label}. I'd like to discuss ${current.service}.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
