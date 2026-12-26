@@ -58,7 +58,7 @@ export default function GrowthFinder() {
   const CurrentIcon = current.icon;
 
   return (
-    <section className="section-pad border-b border-black/15 bg-paper/68 py-10 dark:border-ivory/10 dark:bg-ink-soft/62">
+    <section className="section-pad border-b border-black/15 bg-paper/70 py-10 dark:border-ivory/10 dark:bg-ink-soft/60">
       <SectionHeading
         eyebrow="Interactive Guide"
         title="Find Your Plan"

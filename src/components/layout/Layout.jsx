@@ -14,7 +14,7 @@ export default function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-paper/93 text-charcoal dark:bg-ink/93 dark:text-ivory">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-paper/95 text-charcoal dark:bg-ink/95 dark:text-ivory">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold-gradient focus:px-5 focus:py-2.5 focus:text-xs focus:font-bold focus:text-ink focus:shadow-gold"

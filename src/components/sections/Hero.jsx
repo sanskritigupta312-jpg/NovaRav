@@ -25,7 +25,7 @@ const TRUST_PILLARS = [
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-black/10 bg-paper/78 dark:border-ivory/10 dark:bg-[#050504]/78 lg:pt-[64px]">
+    <section className="relative overflow-hidden border-b border-black/10 bg-paper/80 dark:border-ivory/10 dark:bg-[#050504]/80 lg:pt-[64px]">
       {/* Clean soft ambient glow instead of heavy stacked images/noise */}
       <div
         aria-hidden="true"
