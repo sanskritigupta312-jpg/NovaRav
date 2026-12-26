@@ -153,10 +153,10 @@ export default function ServiceStack() {
         className="mb-8 sm:mb-10"
       />
 
-      {/* Stack container — intentionally NO overflow-hidden so position: sticky works cleanly */}
+      {/* Stack container — full .section-pad width matching every other section */}
       <div
         ref={stackRef}
-        className="mx-auto flex max-w-5xl flex-col gap-6 pb-4 sm:gap-8 lg:gap-10"
+        className="flex w-full flex-col gap-6 pb-4 sm:gap-8 lg:gap-10"
       >
         {STACK_CARDS.map((card, index) => (
           <StackCard
