@@ -57,7 +57,7 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-white'
 
       {/* Fixed aspect-ratio sliding track so height never collapses or shifts sections below */}
       <div
-        className="-mx-4 w-[calc(100%+2rem)] sm:mx-auto sm:w-full sm:max-w-[820px]"
+        className="-mx-4 w-[calc(100%+2rem)] sm:mx-auto sm:w-full sm:max-w-[1100px]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
