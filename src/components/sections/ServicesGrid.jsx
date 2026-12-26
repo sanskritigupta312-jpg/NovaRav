@@ -41,7 +41,7 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
         )}
 
         {/* Compact chamfered cream cards on obsidian black band */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((service, i) => {
             const Icon = serviceIcons[service.icon] || serviceIcons.Sparkles;
             const isPopular = POPULAR_IDS.has(service.id);
@@ -49,14 +49,14 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
               <RevealOnScroll key={service.id} delay={(i % 3) * 0.06} className="h-full">
                 <Link
                   to={SERVICE_ROUTES[service.id] || '/services'}
-                  className="chamfer-card group relative flex h-full flex-col gap-2.5 bg-[#F6F0E6] p-3.5 text-black transition-transform duration-300 hover:-translate-y-1 sm:p-4"
+                  className="chamfer-card group relative flex h-full flex-col gap-2 bg-[#F6F0E6] p-2.5 text-black transition-transform duration-300 hover:-translate-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="flex h-8 w-8 items-center justify-center bg-olive text-white transition-transform duration-300 group-hover:scale-105"
-                      style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-2.5px' }}
+                      className="flex h-7 w-7 items-center justify-center bg-olive text-white transition-transform duration-300 group-hover:scale-105"
+                      style={{ outline: '1px dashed rgba(246, 240, 230, 0.5)', outlineOffset: '-2px' }}
                     >
-                      <Icon size={15} strokeWidth={1.7} />
+                      <Icon size={13.5} strokeWidth={1.75} />
                     </span>
                     {isPopular ? (
                       <span className="sewn-badge">Popular</span>
@@ -67,22 +67,22 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
                     )}
                   </div>
 
-                  <div className="flex flex-1 flex-col gap-1">
-                    <h4 className="font-display text-[17px] leading-snug text-black">
+                  <div className="flex flex-1 flex-col gap-0.5">
+                    <h4 className="font-display text-[15.5px] font-medium leading-tight text-black">
                       {service.title}
                     </h4>
-                    <p className="text-[12.5px] leading-snug text-[#14110db8]">
+                    <p className="text-[12px] leading-snug text-[#14110db8]">
                       {service.short}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-black/15 pt-2.5">
-                    <span className="font-sans text-[10px] font-bold uppercase tracking-[0.16em] text-[#7D5822]">
+                  <div className="flex items-center justify-between border-t border-black/15 pt-2">
+                    <span className="font-sans text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#7D5822]">
                       Explore service
                     </span>
-                    <span className="flex h-7 w-7 items-center justify-center border border-black/25 bg-transparent text-black transition-colors duration-300 group-hover:border-black group-hover:bg-black group-hover:text-white">
+                    <span className="flex h-6 w-6 items-center justify-center border border-black/25 bg-transparent text-black transition-colors duration-300 group-hover:border-black group-hover:bg-black group-hover:text-white">
                       <ArrowRight
-                        size={13}
+                        size={12}
                         className="transition-transform duration-300 group-hover:translate-x-0.5"
                       />
                     </span>

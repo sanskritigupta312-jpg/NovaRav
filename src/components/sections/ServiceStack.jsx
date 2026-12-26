@@ -71,7 +71,7 @@ function StackCard({ card, index, total, progress }) {
       >
         <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr]">
           {/* Editorial visual */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-soft dark:bg-[#161513] lg:aspect-auto lg:min-h-[370px]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-soft dark:bg-[#161513] lg:aspect-auto lg:min-h-[300px]">
             <img
               src={card.image}
               alt={card.alt}
@@ -79,26 +79,26 @@ function StackCard({ card, index, total, progress }) {
               decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 ease-signature group-hover:scale-[1.04]"
             />
-            <span className="absolute left-4 top-4 inline-flex items-center border border-ivory/25 bg-black/70 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-ivory backdrop-blur-sm">
+            <span className="absolute left-3 top-3 inline-flex items-center border border-ivory/25 bg-black/70 px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-ivory backdrop-blur-sm">
               {card.number} / 0{total}
             </span>
           </div>
 
-          {/* Calm editorial copy */}
-          <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col gap-3">
+          {/* Calm compact editorial copy */}
+          <div className="flex flex-col justify-between gap-3 p-4 sm:p-5 lg:p-6">
+            <div className="flex flex-col gap-2">
               <span className="eyebrow flex items-center gap-3">
                 <span className="h-px w-7 bg-gold-500" />
                 {card.eyebrow}
               </span>
-              <h3 className="font-display text-[1.65rem] leading-[1.12] text-charcoal dark:text-ivory sm:text-[2.05rem]">
+              <h3 className="font-display text-[1.4rem] leading-[1.12] text-charcoal dark:text-ivory sm:text-[1.75rem]">
                 {card.title}
               </h3>
-              <p className="max-w-md text-[14.5px] leading-relaxed text-charcoal-muted dark:text-ivory-muted">
+              <p className="max-w-md text-[13.5px] leading-snug text-charcoal-muted dark:text-ivory-muted">
                 {card.desc}
               </p>
 
-              <ul className="mt-2 flex flex-col gap-2 border-t border-black/10 pt-4 dark:border-ivory/10">
+              <ul className="mt-1 flex flex-col gap-1.5 border-t border-black/10 pt-2.5 dark:border-ivory/10">
                 {card.points.map((pt) => (
                   <li
                     key={pt}

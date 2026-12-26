@@ -15,12 +15,12 @@ export default function OnDemandServices() {
         className="mb-5"
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         {onDemandServices.map((s, i) => {
           const Icon = serviceIcons[s.icon];
           return (
             <RevealOnScroll key={s.id} delay={i * 0.08} className="h-full">
-              <div className="card flex h-full flex-col gap-2.5 p-3.5">
+              <div className="card flex h-full flex-col gap-2 p-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full border border-charcoal/15 text-gold-500 dark:border-ivory/15">
                   <Icon size={16} strokeWidth={1.75} />
                 </span>
