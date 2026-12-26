@@ -195,7 +195,7 @@ export default function ContactForm() {
             name="phone"
             value={form.phone}
             onChange={handleChange}
-            placeholder="9000000000"
+            placeholder="+91 90000 00000"
             className={`${inputClass} ${phoneError ? 'border-red-500/70 focus:border-red-500' : ''}`}
           />
           {phoneError && <span className="text-[11px] text-red-500">{phoneError}</span>}
