@@ -22,7 +22,7 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-white'
   return (
     <div className="flex flex-col items-center">
       {/* Category subheading */}
-      <h4 className="mb-4 flex items-center justify-center gap-2.5 text-center font-display text-xl font-medium text-charcoal dark:text-ivory sm:text-2xl">
+      <h4 className="mb-2.5 flex items-center justify-center gap-2.5 text-center font-display text-xl font-medium text-charcoal dark:text-ivory sm:text-2xl">
         <span className="h-px w-6 bg-gold-500" aria-hidden="true" />
         <span>{title}</span>
         <span className="h-px w-6 bg-gold-500" aria-hidden="true" />
@@ -32,7 +32,7 @@ function ResultCarousel({ title, items, onZoom, isZoomOpen, slideBg = 'bg-white'
       <div
         role="tablist"
         aria-label={`${title} categories`}
-        className="mb-5 flex flex-wrap items-center justify-center"
+        className="mb-3 flex flex-wrap items-center justify-center"
       >
         {items.map((item, i) => {
           const active = i === index;
@@ -127,7 +127,7 @@ export default function ResultsShowcase() {
         className="mb-5"
       />
 
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-5">
         {RESULT_CATEGORIES.filter((c) => c.showOnHome !== false).map((category) => (
           <ResultCarousel
             key={category.id}

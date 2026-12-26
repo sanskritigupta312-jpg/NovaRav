@@ -71,10 +71,10 @@ export default function Results() {
           })}
         </div>
 
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-5">
           {visibleCategories.map((category) => (
-            <div key={category.id} className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-charcoal/10 pb-2.5 dark:border-ivory/10">
+            <div key={category.id} className="flex flex-col gap-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-charcoal/10 pb-2 dark:border-ivory/10">
                 <h3 className="flex items-center gap-2.5 font-display text-xl font-medium text-charcoal dark:text-ivory sm:text-2xl">
                   <span className="h-px w-6 bg-gold-500" aria-hidden="true" />
                   {category.title}
@@ -84,7 +84,7 @@ export default function Results() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {category.items.map((item) => (
                   <button
                     key={item.id}
