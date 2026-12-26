@@ -358,10 +358,10 @@ export default function GrowthOrbit() {
           eyebrow="What We Offer"
           title="Growth Services"
           description="Hover or tap any orbiting platform to see how SEO, ads, AI tools and analytics connect inside Novarav."
-          className="mb-5"
+          className="mb-2.5"
         />
 
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-6 xl:grid-cols-[minmax(0,1fr)_325px]">
           {/* Left side: 6 compact chamfered pillar cards (10px padding) */}
           <div className="order-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:order-1">
             {PILLARS.map((pillar, i) => {
@@ -393,9 +393,9 @@ export default function GrowthOrbit() {
           </div>
 
           {/* Right side: 3D Tilted Crossing-Ellipse Solar System */}
-          <div className="order-1 flex items-center justify-center py-6 lg:order-2 lg:py-0">
+          <div className="order-1 flex items-center justify-center py-2 lg:order-2 lg:py-0">
             <div
-              className="relative aspect-square w-full max-w-[335px] select-none sm:max-w-[400px] lg:max-w-[410px] xl:max-w-[450px]"
+              className="relative aspect-square w-full max-w-[290px] select-none sm:max-w-[320px] lg:max-w-[310px] xl:max-w-[325px]"
               style={{ perspective: '1050px', transformStyle: 'preserve-3d' }}
             >
               {/* Soft breathing layered nebula corona behind the solar system */}
