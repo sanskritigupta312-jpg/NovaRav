@@ -47,12 +47,12 @@ export default function WhyUs() {
           title="Why Choose Us"
           description="Clear work, direct ownership, and real growth numbers — side by side."
           align="center"
-          className="mb-8 sm:mb-10"
+          className="mb-5"
         />
 
         {/* 4-Column Sharp KPI Strip */}
         <RevealOnScroll>
-          <div className="mb-8 grid grid-cols-2 border border-black/20 bg-white lg:grid-cols-4">
+          <div className="mb-5 grid grid-cols-2 border border-black/20 bg-white lg:grid-cols-4">
             {KPIS.map((kpi, idx) => (
               <div
                 key={kpi.label}

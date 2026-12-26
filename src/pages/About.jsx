@@ -48,7 +48,7 @@ export default function About() {
         <SectionHeading
           eyebrow="Our values"
           title="Our Values"
-          className="mb-8 sm:mb-10"
+          className="mb-5"
         />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {values.map((v, i) => (

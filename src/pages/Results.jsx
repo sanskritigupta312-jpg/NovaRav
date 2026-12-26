@@ -48,7 +48,7 @@ export default function Results() {
         <div
           role="tablist"
           aria-label="Filter results by category"
-          className="mb-8 flex flex-wrap items-center"
+          className="mb-5 flex flex-wrap items-center"
         >
           {FILTER_TABS.map((tab) => {
             const active = tab.id === activeFilter;

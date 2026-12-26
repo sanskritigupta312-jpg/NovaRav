@@ -25,7 +25,7 @@ export default function ServicesGrid({ limit, showHeading = true, showCta = true
             title="Our Services"
             description="Websites, SEO, ads and social media — all handled by one accountable team."
             invert
-            className="mb-8 sm:mb-10"
+            className="mb-5"
             action={
               showCta && (
                 <Link

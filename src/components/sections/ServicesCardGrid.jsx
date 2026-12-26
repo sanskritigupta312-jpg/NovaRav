@@ -22,7 +22,7 @@ export default function ServicesCardGrid({ showHeading = true }) {
   return (
     <section className="section-pad border-b border-charcoal/15 py-5 dark:border-ivory/10">
       {showHeading && (
-        <div className="mb-8 flex flex-col items-start justify-between gap-6 sm:mb-10 lg:flex-row lg:items-end">
+        <div className="mb-5 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Our Services"
             title="All Services"
@@ -33,7 +33,7 @@ export default function ServicesCardGrid({ showHeading = true }) {
 
       {/* Stats bar */}
       <RevealOnScroll>
-        <div className="mb-10 grid grid-cols-3 gap-4 rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-paper-raised dark:bg-ink-soft px-5 py-5 sm:px-10 sm:py-6 sm:grid-cols-3">
+        <div className="mb-6 grid grid-cols-3 gap-4 rounded-2xl border border-charcoal/10 dark:border-ivory/10 bg-paper-raised dark:bg-ink-soft px-5 py-5 sm:px-10 sm:py-6 sm:grid-cols-3">
           {[
             { value: '40+', label: 'Categories' },
             { value: '1200+', label: 'Website Themes' },

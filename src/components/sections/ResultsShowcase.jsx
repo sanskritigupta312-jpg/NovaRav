@@ -124,7 +124,7 @@ export default function ResultsShowcase() {
         title="Client Results"
         description="Real marketing results managed by Novarav."
         align="center"
-        className="mb-8"
+        className="mb-5"
       />
 
       <div className="flex flex-col gap-10">

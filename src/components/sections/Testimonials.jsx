@@ -12,7 +12,7 @@ export default function Testimonials() {
           title="Client Reviews"
           invert
           align="center"
-          className="mb-8 sm:mb-10"
+          className="mb-5"
         />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">

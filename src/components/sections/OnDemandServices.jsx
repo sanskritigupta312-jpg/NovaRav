@@ -12,7 +12,7 @@ export default function OnDemandServices() {
         eyebrow="Custom work"
         title="Custom Services"
         description="Tell us what you need and we'll share a clear price within a day."
-        className="mb-8 sm:mb-10"
+        className="mb-5"
       />
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">

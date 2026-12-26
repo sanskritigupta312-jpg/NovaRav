@@ -28,7 +28,7 @@ export default function Pricing() {
       <OnDemandServices />
 
       <section className="section-pad border-b border-charcoal/15 py-5 dark:border-ivory/10">
-        <SectionHeading eyebrow="FAQ" title="FAQs" className="mb-8 sm:mb-10" />
+        <SectionHeading eyebrow="FAQ" title="FAQs" className="mb-5" />
         <RevealOnScroll>
           <Accordion items={pricingFaqs} />
         </RevealOnScroll>

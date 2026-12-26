@@ -150,7 +150,7 @@ export default function ServiceStack() {
         eyebrow="In Focus"
         title="How We Grow Your Business"
         description="Scroll through the four core systems we use to bring steady calls, leads and rankings."
-        className="mb-8 sm:mb-10"
+        className="mb-5"
       />
 
       {/* Stack container — full .section-pad width matching every other section */}

@@ -63,7 +63,7 @@ export default function GrowthFinder() {
         eyebrow="Interactive Guide"
         title="Find Your Plan"
         description="Pick a service to see how it works and what we do first."
-        className="mb-8"
+        className="mb-5"
       />
 
       <div className="chamfer-card border border-black/15 bg-white p-5 dark:border-ivory/15 dark:bg-black sm:p-7">

@@ -129,7 +129,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* ── Hero Image ── */}
-      <div className="section-pad mb-10">
+      <div className="section-pad mb-5">
         <RevealOnScroll>
           <div className="overflow-hidden rounded-2xl border border-charcoal/10 dark:border-ivory/10 h-72 sm:h-96">
             <img
@@ -146,7 +146,7 @@ export default function ServiceDetail() {
       {/* ── Service Types Grid ── */}
       <section className="section-pad py-5">
         <RevealOnScroll>
-          <div className="mb-8 flex items-center gap-4">
+          <div className="mb-5 flex items-center gap-4">
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/15 dark:border-ivory/15 text-gold-500">
               <Icon size={20} strokeWidth={1.75} />
             </span>

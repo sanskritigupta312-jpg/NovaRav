@@ -358,7 +358,7 @@ export default function GrowthOrbit() {
           eyebrow="What We Offer"
           title="Growth Services"
           description="Hover or tap any orbiting platform to see how SEO, ads, AI tools and analytics connect inside Novarav."
-          className="mb-8 sm:mb-10"
+          className="mb-5"
         />
 
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_450px]">
