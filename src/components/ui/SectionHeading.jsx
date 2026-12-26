@@ -17,7 +17,7 @@ export default function SectionHeading({
 
   if (isCenter) {
     return (
-      <div className={`mx-auto flex max-w-xl flex-col items-center gap-1.5 text-center ${className}`}>
+      <div className={`mx-auto flex max-w-xl flex-col items-center gap-0.5 text-center ${className}`}>
         {eyebrow && (
           <RevealOnScroll direction="none">
             <span className={`eyebrow flex items-center gap-3 ${eyebrowColor}`}>
@@ -35,7 +35,7 @@ export default function SectionHeading({
         )}
         {description && (
           <RevealOnScroll delay={0.1}>
-            <p className={`text-[13px] ${descColor} leading-relaxed text-balance`}>
+            <p className={`text-[13px] ${descColor} leading-snug text-balance`}>
               {description}
             </p>
           </RevealOnScroll>
@@ -46,11 +46,11 @@ export default function SectionHeading({
 
   return (
     <div
-      className={`flex w-full flex-col gap-4 ${
+      className={`flex w-full flex-col gap-3 ${
         action ? 'sm:flex-row sm:items-end sm:justify-between' : ''
       } ${className}`}
     >
-      <div className="flex flex-col items-start gap-1.5 text-left">
+      <div className="flex flex-col items-start gap-0.5 text-left">
         {eyebrow && (
           <RevealOnScroll direction="none">
             <span className={`eyebrow flex items-center gap-3 ${eyebrowColor}`}>
@@ -68,7 +68,7 @@ export default function SectionHeading({
         )}
         {description && (
           <RevealOnScroll delay={0.1}>
-            <p className={`max-w-xl text-[13px] ${descColor} leading-relaxed`}>
+            <p className={`max-w-xl text-[13px] ${descColor} leading-snug`}>
               {description}
             </p>
           </RevealOnScroll>

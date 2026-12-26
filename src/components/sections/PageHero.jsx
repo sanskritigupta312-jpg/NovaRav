@@ -8,7 +8,7 @@ export default function PageHero({ eyebrow, title, description, showDivider = tr
       }`}
     >
       <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-gold-500/10 blur-[120px]" />
-      <div className="section-pad relative flex flex-col items-start gap-2.5">
+      <div className="section-pad relative flex flex-col items-start gap-1">
         <motion.span
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

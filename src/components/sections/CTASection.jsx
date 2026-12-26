@@ -28,7 +28,7 @@ export default function CTASection() {
             className="pointer-events-none absolute inset-3 border border-dashed border-gold-400/30"
           />
 
-          <span className="relative mb-4 inline-flex items-center gap-3 font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400">
+          <span className="relative mb-1.5 inline-flex items-center gap-3 font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-gold-400">
             <span className="h-px w-8 bg-gold-400" />
             Let&rsquo;s talk
             <span className="h-px w-8 bg-gold-400" />
@@ -36,7 +36,7 @@ export default function CTASection() {
           <h3 className="relative font-display text-[clamp(1.9rem,3.4vw,2.9rem)] leading-[1.08] text-balance text-white">
             Let&rsquo;s Work <span className="italic text-gold-400">Together</span>
           </h3>
-          <p className="relative mx-auto mt-3 max-w-lg text-[14.5px] leading-relaxed text-[#f6f0e6d1]">
+          <p className="relative mx-auto mt-1.5 max-w-lg text-[14.5px] leading-snug text-[#f6f0e6d1]">
             Tell us your goals. We&rsquo;ll share a simple, honest plan to help your business grow.
           </p>
           <div className="relative mt-8 flex flex-wrap items-center justify-center gap-4">
