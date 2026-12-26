@@ -58,10 +58,10 @@ const fragmentShader = `
     vec3 color = mix(uFogColor, uColor, elevationFactor);
 
     // Fades into the page's own background color at the horizon, so the
-    // terrain reads as emerging from the void rather than being clipped.
+    // terrain stays calm, minimal and never competes with page copy.
     float fogFactor = clamp((vViewZ - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
     vec3 finalColor = mix(color, uFogColor, fogFactor);
-    float alpha = (1.0 - fogFactor * 0.88) * 0.95;
+    float alpha = (1.0 - fogFactor * 0.92) * 0.34;
 
     gl_FragColor = vec4(finalColor, alpha);
   }

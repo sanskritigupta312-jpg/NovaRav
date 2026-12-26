@@ -8,13 +8,13 @@ import { heroContent } from '../../data/content';
 const container = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.08 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.06 },
   },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
 const TRUST_PILLARS = [
@@ -23,45 +23,20 @@ const TRUST_PILLARS = [
   { icon: ShieldCheck, label: 'Proven results', sub: 'Tracked & verified' },
 ];
 
-const QUICK_SERVICES = [
-  { label: 'SEO Services', to: '/services/seo-services' },
-  { label: 'Google Ads', to: '/services/digital-marketing' },
-  { label: 'Meta Ads', to: '/services/digital-marketing' },
-  { label: 'Website Design', to: '/services/website-design' },
-  { label: 'GMB Local SEO', to: '/services/seo-services' },
-  { label: 'Brand Strategy', to: '/services' },
-];
-
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-black/15 bg-paper/40 dark:border-ivory/10 dark:bg-[#050504]/40 lg:pt-[64px]">
-      {/* Subtle film-grain backdrop texture */}
-      <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.025] dark:opacity-[0.045]" />
-
-      {/* Desktop: blend sculptural silk ribbons seamlessly WITH the live 3D WebGL waves behind */}
+    <section className="relative overflow-hidden border-b border-black/10 bg-paper/78 dark:border-ivory/10 dark:bg-[#050504]/78 lg:pt-[64px]">
+      {/* Clean soft ambient glow instead of heavy stacked images/noise */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[769px]:block"
-      >
-        <img
-          src="/hero-desktop-light.jpg"
-          alt=""
-          decoding="async"
-          fetchPriority="high"
-          className="h-full w-full object-cover object-center opacity-75 mix-blend-multiply dark:hidden"
-        />
-        <img
-          src="/hero-desktop-dark.jpg"
-          alt=""
-          decoding="async"
-          fetchPriority="high"
-          className="hidden h-full w-full object-cover object-center opacity-80 mix-blend-screen dark:block"
-        />
-        {/* Subtle left readability wash keeping headline razor sharp */}
-        <div className="absolute inset-0 bg-gradient-to-r from-paper/50 via-transparent to-transparent dark:from-black/50 dark:via-transparent dark:to-transparent" />
-      </div>
+        className="pointer-events-none absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full bg-gold-500/[0.08] blur-[120px] dark:bg-gold-400/[0.09]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-[-10%] h-[320px] w-[320px] rounded-full bg-gold-500/[0.06] blur-[110px] dark:bg-gold-400/[0.06]"
+      />
 
-      {/* Mobile / tablet luxury sculptural background covering the full 100svh hero screen */}
+      {/* Mobile subtle softened background so phone hero stays clean & readable */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] overflow-hidden min-[769px]:hidden"
@@ -71,174 +46,94 @@ export default function Hero() {
           alt=""
           decoding="async"
           fetchPriority="high"
-          className="h-full w-full object-cover object-bottom opacity-95 dark:hidden"
+          className="h-full w-full object-cover object-bottom opacity-40 dark:hidden"
         />
         <img
           src="/hero-mobile-dark.jpg"
           alt=""
           decoding="async"
           fetchPriority="high"
-          className="hidden h-full w-full object-cover object-bottom opacity-95 dark:block"
+          className="hidden h-full w-full object-cover object-bottom opacity-45 dark:block"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-paper/40 via-transparent to-transparent dark:from-black/45 dark:via-transparent dark:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-paper/55 via-paper/15 to-transparent dark:from-black/70 dark:via-black/25 dark:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper dark:to-[#050504]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-paper/75 via-paper/45 to-paper dark:from-[#050504]/75 dark:via-[#050504]/45 dark:to-[#050504]" />
       </div>
 
-      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-10 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[1.18fr_0.82fr] lg:gap-8 lg:py-5">
+      <div className="section-pad relative grid grid-cols-1 items-center gap-0 pb-6 lg:min-h-[calc(100svh-64px)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:py-10">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex min-h-[100svh] flex-col justify-between pt-[84px] pb-6 sm:pt-24 sm:pb-6 lg:block lg:min-h-0 lg:pt-4 lg:pb-2"
+          className="flex min-h-[100svh] flex-col justify-between pt-[88px] pb-6 sm:pt-24 sm:pb-8 lg:block lg:min-h-0 lg:pt-0 lg:pb-0"
         >
-          {/* Main hero content — lower-balanced on mobile, crisp fitted rhythm on desktop */}
-          <div className="flex flex-1 flex-col justify-end gap-4 pb-2 pt-8 lg:block lg:pb-0 lg:pt-0">
-            {/* Eye-catching animated live status pill with orbiting dot */}
-            <motion.div variants={item} className="inline-flex w-fit items-center gap-2.5 sm:mb-3">
-              <Link
-                to="/contact"
-                className="group inline-flex items-center gap-2.5 border border-gold-500/40 bg-paper-raised/80 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-black backdrop-blur-sm transition-colors hover:border-gold-500 hover:bg-gold-500/10 dark:border-gold-400/35 dark:bg-black/60 dark:text-ivory"
-              >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-600 dark:bg-gold-400" />
-                </span>
-                <span>Booking New Clients</span>
-                <ArrowRight
-                  size={12}
-                  className="text-gold-600 transition-transform duration-300 group-hover:translate-x-0.5 dark:text-gold-400"
-                />
-              </Link>
-              <motion.span
-                aria-hidden="true"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-                className="hidden h-5 w-5 items-center justify-center rounded-full border border-dashed border-gold-600/60 dark:border-gold-400/60 sm:inline-flex"
-              >
-                <span className="h-1 w-1 rounded-full bg-gold-600 dark:bg-gold-400" />
-              </motion.span>
-            </motion.div>
-
-            {/* Eyebrow matching every section heading (——— LABEL) */}
-            <motion.span variants={item} className="eyebrow flex items-center gap-3 sm:mb-2.5">
+          {/* Main calm, focused hero message */}
+          <div className="flex flex-1 flex-col justify-end gap-4 pb-4 pt-8 lg:block lg:pb-0 lg:pt-0">
+            {/* Eyebrow */}
+            <motion.span variants={item} className="eyebrow flex items-center gap-3 sm:mb-4">
               <span className="h-px w-8 bg-gold-500" />
               {heroContent.eyebrow}
             </motion.span>
 
-          {/* True semantic H1 in Marcellus — 3 balanced lines with inline italic gold punch word */}
-          <h1 className="font-display font-normal text-[clamp(2.9rem,11.2vw,5.1rem)] leading-[1.03] tracking-[0.002em] text-black dark:text-white sm:text-[clamp(3.15rem,4.7vw,4.6rem)]">
-            <motion.span variants={item} className="block text-balance">
-              {heroContent.headlineTop}
-            </motion.span>
-            <motion.span variants={item} className="block text-balance">
-              {heroContent.headlineMid}
-            </motion.span>
-            <motion.span variants={item} className="block text-balance">
-              {heroContent.headlineBottomPrefix}{' '}
-              <span className="italic text-gold-600 dark:text-gold-400">
-                {heroContent.headlineGold}
-              </span>
-            </motion.span>
-          </h1>
+            {/* Primary H1 */}
+            <h1 className="font-display font-normal text-[clamp(2.85rem,10.8vw,4.9rem)] leading-[1.04] tracking-[0.002em] text-black dark:text-white sm:text-[clamp(3.2rem,4.8vw,4.7rem)]">
+              <motion.span variants={item} className="block text-balance">
+                {heroContent.headlineTop}
+              </motion.span>
+              <motion.span variants={item} className="block text-balance">
+                {heroContent.headlineMid}
+              </motion.span>
+              <motion.span variants={item} className="block text-balance">
+                {heroContent.headlineBottomPrefix}{' '}
+                <span className="italic text-gold-600 dark:text-gold-400">
+                  {heroContent.headlineGold}
+                </span>
+              </motion.span>
+            </h1>
 
-          {/* Clear, high-converting Instrument Sans lead copy */}
-          <motion.p
-            variants={item}
-            className="max-w-[46ch] font-sans text-[15px] leading-[1.6] text-charcoal-muted dark:text-[#f6f0e6d1] sm:mt-3.5 sm:text-[16.5px] sm:leading-[1.6]"
-          >
-            {heroContent.sub}
-          </motion.p>
+            {/* Concise lead description */}
+            <motion.p
+              variants={item}
+              className="max-w-[46ch] font-sans text-[15px] leading-[1.65] text-charcoal-muted dark:text-[#f6f0e6cc] sm:mt-5 sm:text-[16.5px]"
+            >
+              {heroContent.sub}
+            </motion.p>
 
-          {/* Interactive continuously moving clickable service ticker (pauses on hover) */}
-          <motion.div
-            variants={item}
-            className="mask-fade-x group/marquee relative w-full max-w-xl overflow-hidden sm:mt-3.5"
-          >
-            <div className="flex w-max animate-marquee items-center gap-2 group-hover/marquee:[animation-play-state:paused]">
-              {[...QUICK_SERVICES, ...QUICK_SERVICES].map((svc, idx) => (
+            {/* Clean side-by-side CTAs */}
+            <motion.div
+              variants={item}
+              className="grid w-full grid-cols-2 gap-2.5 pt-2 sm:mt-7 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4 sm:pt-0"
+            >
+              <MagneticButton className="w-full sm:w-auto" strength={10}>
                 <Link
-                  key={`${svc.label}-${idx}`}
-                  to={svc.to}
-                  className="inline-flex shrink-0 items-center gap-1.5 border border-gold-600/35 bg-paper-raised/70 px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] text-black transition-all duration-200 hover:border-black hover:bg-black hover:text-white dark:border-gold-400/30 dark:bg-black/65 dark:text-ivory dark:hover:border-gold-400 dark:hover:bg-gold-400 dark:hover:text-black"
+                  to={heroContent.ctaPrimary.to}
+                  className="mv-tag-btn group flex h-[48px] w-full items-center justify-center gap-1.5 whitespace-nowrap px-4 text-[12.5px] font-bold tracking-[0.01em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[52px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14px]"
                 >
-                  <span className="h-1 w-1 rounded-full bg-gold-600 dark:bg-gold-400" />
-                  <span>{svc.label}</span>
-                  <ArrowRight size={11} className="opacity-70" />
+                  <span className="relative z-10">{heroContent.ctaPrimary.label}</span>
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={2}
+                    className="relative z-10 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:h-[17px] sm:w-[17px]"
+                  />
                 </Link>
-              ))}
-            </div>
-          </motion.div>
+              </MagneticButton>
 
-          {/* Signature CTAs: side-by-side on ONE line on both mobile and desktop */}
-          <motion.div
-            variants={item}
-            className="grid w-full grid-cols-2 gap-2.5 sm:mt-4 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4"
-          >
-            <MagneticButton className="w-full sm:w-auto" strength={10}>
               <Link
-                to={heroContent.ctaPrimary.to}
-                className="mv-tag-btn group flex h-[46px] w-full items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[12.5px] font-bold tracking-[0.01em] text-black transition-transform duration-300 active:scale-[0.99] sm:h-[50px] sm:w-auto sm:gap-3 sm:pl-[62px] sm:pr-8 sm:text-[14px]"
+                to={heroContent.ctaSecondary.to}
+                className="btn-outline group h-[48px] w-full gap-1.5 whitespace-nowrap bg-paper/75 px-3 text-[12.5px] backdrop-blur-[2px] dark:bg-black/45 sm:h-[52px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14px]"
               >
-                {/* Clean embossed N mark comfortably clear of the left rivet */}
-                <svg
-                  viewBox="0 0 44 36"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 hidden h-[26px] w-[32px] -translate-y-1/2 text-black/28 sm:block"
-                >
-                  <path
-                    d="M4 32 C4 16, 4.5 9, 8.5 5.5 C11.5 3, 14.5 5.5, 19.5 13 L30.5 29 C33 32.5, 36.5 32.5, 38 29 C39.5 25.5, 40 16, 40 4"
-                    stroke="currentColor"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9 32 C9 20, 9.5 13.5, 12.2 11 C14.2 9.2, 16 11, 20.5 17.5 L29.5 30.5 C31.5 33.2, 34 33, 35.2 30.5 C36.2 28, 36.5 18, 36.5 8"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity="0.7"
-                  />
-                </svg>
-                {/* Subtle metallic rivet dots at left/right ends */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-2 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] sm:block"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-2 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.75)] sm:block"
-                />
-                <span className="relative z-10">{heroContent.ctaPrimary.label}</span>
+                <span>{heroContent.ctaSecondary.label}</span>
                 <ArrowRight
                   size={15}
-                  strokeWidth={2}
-                  className="relative z-10 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:h-[17px] sm:w-[17px]"
+                  strokeWidth={1.8}
+                  className="shrink-0 text-gold-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-gold-400 sm:h-[17px] sm:w-[17px]"
                 />
               </Link>
-            </MagneticButton>
-
-            <Link
-              to={heroContent.ctaSecondary.to}
-              className="btn-outline group h-[46px] w-full gap-1.5 whitespace-nowrap bg-paper/70 px-3 text-[12.5px] backdrop-blur-[3px] dark:bg-black/55 sm:h-[50px] sm:w-auto sm:gap-2.5 sm:px-7 sm:text-[14px]"
-            >
-              <span>{heroContent.ctaSecondary.label}</span>
-              <ArrowRight
-                size={15}
-                strokeWidth={1.8}
-                className="shrink-0 text-gold-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-gold-400 sm:h-[17px] sm:w-[17px]"
-              />
-            </Link>
-          </motion.div>
+            </motion.div>
           </div>
 
-          {/* 3-pillar trust strip pinned cleanly at bottom of 100svh with zero unwanted gap */}
+          {/* 3-pillar trust strip */}
           <motion.div
             variants={item}
-            className="mt-4 grid grid-cols-3 items-center gap-1.5 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:gap-7"
+            className="mt-5 grid grid-cols-3 items-center gap-1.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-8"
           >
             {TRUST_PILLARS.map(({ icon: Icon, label, sub }) => (
               <div key={label} className="flex items-center gap-1.5 sm:gap-3">
@@ -261,36 +156,14 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right visual card + notched proof ticket (cleared from floating bottom-right buttons) */}
+        {/* Right visual card on desktop only — single calm focal element */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="flex flex-col items-center gap-4 pt-10 lg:items-end lg:pt-0 lg:pr-14"
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
+          className="hidden flex-col items-end lg:flex lg:pr-10"
         >
           <HeroMark />
-
-          <Link
-            to="/results"
-            className="chamfer-sm group relative hidden w-full max-w-sm border border-gold-500/35 bg-black px-5 py-4 text-ivory transition-colors hover:border-gold-400 dark:bg-ink-soft lg:block"
-          >
-            <div className="pointer-events-none absolute inset-1.5 border border-dashed border-gold-400/35" />
-            <span className="block font-sans text-[9.5px] font-bold uppercase tracking-[0.2em] text-gold-400">
-              Verified Client Work
-            </span>
-            <div className="mt-1 flex items-baseline justify-between gap-3">
-              <span className="font-display text-[22px] leading-tight text-white">
-                7+ Active Growth Accounts
-              </span>
-              <ArrowRight
-                size={15}
-                className="shrink-0 text-gold-400 transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </div>
-            <p className="mt-1 text-[11.5px] text-ivory-muted">
-              GMB SEO · Meta Ads · Google Ads · Web &amp; GA4
-            </p>
-          </Link>
         </motion.div>
       </div>
     </section>
