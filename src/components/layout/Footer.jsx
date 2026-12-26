@@ -198,7 +198,7 @@ export default function Footer() {
 
         {/* Social & Trust Strip */}
         <div className="stitch-divider-x" aria-hidden="true" />
-        <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 py-[5px] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold-400">
               Connect
@@ -238,7 +238,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright + sharp square back-to-top button */}
-        <div className="flex items-center justify-between gap-4 border-t border-ivory/10 py-5 text-[12px] text-[#f6f0e6b8]">
+        <div className="flex items-center justify-between gap-4 border-t border-ivory/10 py-[5px] text-[12px] text-[#f6f0e6b8]">
           <span>
             © {year} {brand.name}. All rights reserved.
           </span>
