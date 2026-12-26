@@ -156,7 +156,7 @@ export default function ServiceStack() {
       {/* Stack container — full .section-pad width matching every other section */}
       <div
         ref={stackRef}
-        className="flex w-full flex-col gap-6 pb-4 sm:gap-8 lg:gap-10"
+        className="flex w-full flex-col gap-6 sm:gap-8 lg:gap-10"
       >
         {STACK_CARDS.map((card, index) => (
           <StackCard
