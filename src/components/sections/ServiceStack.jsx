@@ -70,18 +70,15 @@ function StackCard({ card, index, total, progress }) {
         className="chamfer-card group overflow-hidden border border-black/15 bg-white shadow-[0_22px_50px_-24px_rgba(0,0,0,0.28)] transition-colors duration-300 dark:border-ivory/15 dark:bg-[#0F0E0D] dark:shadow-[0_28px_60px_-22px_rgba(0,0,0,0.8)]"
       >
         <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr]">
-          {/* Editorial visual */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-soft dark:bg-[#161513] lg:aspect-auto lg:min-h-[300px]">
+          {/* Editorial visual — object-contain so zero banner text/edges ever get cropped */}
+          <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[#060606] lg:aspect-auto lg:min-h-[320px]">
             <img
               src={card.image}
               alt={card.alt}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover transition-transform duration-700 ease-signature group-hover:scale-[1.04]"
+              className="h-full w-full object-contain transition-transform duration-700 ease-signature group-hover:scale-[1.03]"
             />
-            <span className="absolute left-3 top-3 inline-flex items-center border border-ivory/25 bg-black/70 px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-ivory backdrop-blur-sm">
-              {card.number} / 0{total}
-            </span>
           </div>
 
           {/* Calm compact editorial copy */}
