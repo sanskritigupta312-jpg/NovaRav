@@ -24,7 +24,7 @@ export default function Logo({
       ? 'h-[17px] w-auto sm:h-[19px]'
       : size === 'lg'
         ? 'h-[26px] w-auto'
-        : 'h-[21px] w-auto sm:h-[26px] md:h-[28px]';
+        : 'h-[18px] w-auto sm:h-[20px] lg:h-[21px]';
   const wordColor = invert ? 'text-[#FFFFFF]' : 'text-[#000000] dark:text-[#FFFFFF]';
 
   const gStart = isDark ? '#F3DFA0' : '#5A3D02';
