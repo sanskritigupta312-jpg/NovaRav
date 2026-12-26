@@ -23,8 +23,8 @@ export default function Home() {
       <MarqueeStrip />
       <GrowthOrbit />
       <ServicesGrid />
-      <ServiceStack />
       <ResultsShowcase />
+      <ServiceStack />
       <WhyUs />
       <Testimonials />
       <GrowthFinder />
