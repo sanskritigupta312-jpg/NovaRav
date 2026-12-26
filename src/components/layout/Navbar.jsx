@@ -333,9 +333,11 @@ export default function Navbar() {
             : 'border-b border-black/10 bg-paper/95 backdrop-blur-md dark:border-ivory/10 dark:bg-black/95'
         }`}
       >
-        {/* Signature 3-column luxury bar: Menu left · Big Bold Centered Brand · Crisp Pure-White Icons right */}
-        <div className="section-pad grid h-[64px] grid-cols-[1fr_auto_1fr] items-center gap-2">
-          {/* Left: bespoke staggered 3-line reference hamburger trigger */}
+        {/* Responsive 3-column luxury bar:
+            Mobile/Tablet (<lg): Menu left · Centered Brand · Utility Icons right
+            Desktop (lg+): Logo left · Centered Nav Links (no hamburger) · Utility Icons right */}
+        <div className="section-pad grid h-[64px] grid-cols-[1fr_auto_1fr] items-center gap-2 lg:gap-6">
+          {/* Left: hamburger on mobile/tablet, logo on desktop */}
           <div className="flex items-center justify-start">
             <button
               type="button"
@@ -343,7 +345,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="site-drawer"
               onClick={() => setOpen((v) => !v)}
-              className="-ml-1.5 flex h-10 w-11 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400"
+              className="-ml-1.5 flex h-10 w-11 items-center justify-center rounded-[3px] text-[#000000] transition-colors duration-200 hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400 lg:hidden"
             >
               <svg
                 viewBox="0 0 28 20"
@@ -357,11 +359,81 @@ export default function Navbar() {
                 <line x1="1" y1="17" x2="27" y2="17" stroke="currentColor" strokeWidth="2.1" strokeLinecap="square" />
               </svg>
             </button>
+
+            <div className="hidden lg:flex lg:items-center">
+              <Logo size="md" showMark={false} />
+            </div>
           </div>
 
-          {/* Center: Bold large NOVARAV wordmark */}
+          {/* Center: wordmark on mobile/tablet, menu links on desktop */}
           <div className="flex items-center justify-center">
-            <Logo size="md" showMark={false} />
+            <div className="lg:hidden">
+              <Logo size="md" showMark={false} />
+            </div>
+
+            <nav
+              aria-label="Primary navigation"
+              className="hidden lg:flex lg:items-center lg:gap-1 xl:gap-2"
+            >
+              {navLinks.map((link) => {
+                const active = isActivePath(link.to);
+                const linkClasses = `relative inline-flex h-[40px] items-center gap-1 whitespace-nowrap px-3 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-200 xl:px-3.5 ${
+                  active
+                    ? 'text-gold-600 dark:text-gold-400'
+                    : 'text-[#000000] hover:text-gold-600 dark:text-[#FFFFFF] dark:hover:text-gold-400'
+                }`;
+
+                if (link.to === '/services') {
+                  return (
+                    <div key={link.to} className="group/services relative">
+                      <NavLink to="/services" onClick={handleNavClick} className={linkClasses}>
+                        <span>{link.label}</span>
+                        <ChevronDown
+                          size={13}
+                          strokeWidth={2}
+                          className="opacity-70 transition-transform duration-200 group-hover/services:rotate-180"
+                        />
+                        {active && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-x-3 bottom-1 h-[1.5px] bg-gold-600 dark:bg-gold-400 xl:inset-x-3.5"
+                          />
+                        )}
+                      </NavLink>
+
+                      {/* Clean architectural dropdown on hover/focus */}
+                      <div className="pointer-events-none invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-2 opacity-0 transition-all duration-200 group-hover/services:pointer-events-auto group-hover/services:visible group-hover/services:opacity-100 group-focus-within/services:pointer-events-auto group-focus-within/services:visible group-focus-within/services:opacity-100">
+                        <div className="border border-black/15 bg-paper py-1.5 shadow-xl dark:border-ivory/15 dark:bg-[#0F0E0D]">
+                          {SERVICE_LINKS.map((sub) => (
+                            <Link
+                              key={sub.to}
+                              to={sub.to}
+                              onClick={handleNavClick}
+                              className="flex items-center justify-between px-4 py-2.5 text-[12.5px] font-medium text-charcoal transition-colors hover:bg-gold-500/10 hover:text-gold-600 dark:text-ivory/90 dark:hover:bg-gold-400/10 dark:hover:text-gold-400"
+                            >
+                              <span>{sub.label}</span>
+                              <ArrowRight size={13} className="opacity-60" />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <NavLink key={link.to} to={link.to} onClick={handleNavClick} className={linkClasses}>
+                    <span>{link.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-3 bottom-1 h-[1.5px] bg-gold-600 dark:bg-gold-400 xl:inset-x-3.5"
+                      />
+                    )}
+                  </NavLink>
+                );
+              })}
+            </nav>
           </div>
 
           {/* Right: large crisp pure-white utility icons */}
