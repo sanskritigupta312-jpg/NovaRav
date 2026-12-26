@@ -361,14 +361,14 @@ export default function Navbar() {
             </button>
 
             <div className="hidden lg:flex lg:items-center">
-              <Logo size="md" showMark={false} />
+              <Logo size="md" />
             </div>
           </div>
 
           {/* Center: wordmark on mobile/tablet, menu links on desktop */}
           <div className="flex items-center justify-center">
             <div className="lg:hidden">
-              <Logo size="md" showMark={false} />
+              <Logo size="md" />
             </div>
 
             <nav

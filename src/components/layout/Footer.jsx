@@ -83,26 +83,14 @@ export default function Footer() {
                 className="mv-tag-btn flex h-[50px] shrink-0 items-center justify-center px-6 text-[13.5px] font-bold tracking-[0.02em] text-black sm:pl-10 sm:pr-6"
               >
                 <svg
-                  viewBox="0 0 44 36"
-                  fill="none"
+                  viewBox="0 0 100 92"
+                  fill="currentColor"
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-2.5 top-1/2 hidden h-[20px] w-[24px] -translate-y-1/2 text-black/28 sm:block"
+                  className="pointer-events-none absolute left-2.5 top-1/2 hidden h-[20px] w-auto -translate-y-1/2 text-black/28 sm:block"
                 >
-                  <path
-                    d="M4 32 C4 16, 4.5 9, 8.5 5.5 C11.5 3, 14.5 5.5, 19.5 13 L30.5 29 C33 32.5, 36.5 32.5, 38 29 C39.5 25.5, 40 16, 40 4"
-                    stroke="currentColor"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9 32 C9 20, 9.5 13.5, 12.2 11 C14.2 9.2, 16 11, 20.5 17.5 L29.5 30.5 C31.5 33.2, 34 33, 35.2 30.5 C36.2 28, 36.5 18, 36.5 8"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity="0.7"
-                  />
+                  <path d="M6 6 L6 72 L17 61 L17 29 L72 84 L78 78 Z" />
+                  <path d="M21.5 41.5 L21.5 53.5 L54 86 L60 80 Z" />
+                  <path d="M27 13 L33 7 L83 57 L83 19 L94 8 L94 80 Z" />
                 </svg>
                 <span className="relative z-10">Start a project</span>
               </Link>
@@ -272,8 +260,6 @@ export default function Footer() {
               <rect x="28" y="2.5" width="18" height="17" rx="6" />
               {/* V */}
               <path d="M55.5 2.5L64.5 19.5L73.5 2.5" />
-              {/* A */}
-              <path d="M81.5 19.5L90.5 2.5L99.5 19.5" />
               {/* R */}
               <path d="M110 19.5V2.5H119.5C123.5 2.5 125.5 4.6 125.5 7.4C125.5 10.2 123.5 12.2 119.5 12.2H110M119 12.2L126 19.5" />
               {/* A */}
@@ -281,6 +267,14 @@ export default function Footer() {
               {/* V */}
               <path d="M161 2.5L170 19.5L179 2.5" />
             </g>
+            {/* Illuminated center apex Λ */}
+            <path
+              d="M81.5 19.5L90.5 2.5L99.5 19.5"
+              stroke="#DDB56C"
+              strokeWidth="2.3"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
           </svg>
         </div>
 

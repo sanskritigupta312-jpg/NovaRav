@@ -482,11 +482,17 @@ export default function GrowthOrbit() {
                       <path d="M2 19.5V2.5L17.5 19.5V2.5" />
                       <rect x="28" y="2.5" width="18" height="17" rx="6" />
                       <path d="M55.5 2.5L64.5 19.5L73.5 2.5" />
-                      <path d="M81.5 19.5L90.5 2.5L99.5 19.5" />
                       <path d="M110 19.5V2.5H119.5C123.5 2.5 125.5 4.6 125.5 7.4C125.5 10.2 123.5 12.2 119.5 12.2H110M119 12.2L126 19.5" />
                       <path d="M135 19.5L144 2.5L153 19.5" />
                       <path d="M161 2.5L170 19.5L179 2.5" />
                     </g>
+                    <path
+                      d="M81.5 19.5L90.5 2.5L99.5 19.5"
+                      stroke={isDark ? '#DDB56C' : '#5A3D02'}
+                      strokeWidth="2.85"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
+                    />
                   </svg>
                 )}
               </div>
