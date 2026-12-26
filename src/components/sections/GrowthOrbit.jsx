@@ -357,7 +357,7 @@ export default function GrowthOrbit() {
         <SectionHeading
           eyebrow="What We Offer"
           title="Growth Services"
-          description="Hover or tap any orbiting platform to see how SEO, ads, AI tools and analytics connect inside Novarav."
+          description="Everything your business needs to grow online — all in one place."
           className="mb-2.5"
         />
 
