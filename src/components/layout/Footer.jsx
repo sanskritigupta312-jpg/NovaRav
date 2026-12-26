@@ -56,7 +56,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-gold-400/20 bg-[#0F0E0D] text-ivory">
       <div className="section-pad relative z-10 py-[25px]">
         {/* Top Row: Motto left + quick WhatsApp/Project enquiry tag right */}
-        <div className="flex flex-col justify-between gap-8 border-b border-[rgba(212,169,95,0.16)] pb-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-[rgba(212,169,95,0.16)] pb-2.5 lg:flex-row lg:items-end">
           <div className="flex max-w-md flex-col gap-3">
             <Logo size="sm" invert />
             <p className="font-display text-[26px] leading-[1.15] text-white sm:text-[30px]">
@@ -111,7 +111,7 @@ export default function Footer() {
         </div>
 
         {/* Sitemap Grid: 4 columns desktop, crisp + accordions on mobile */}
-        <div className="grid grid-cols-1 gap-x-8 py-5 md:grid-cols-2 md:gap-y-8 lg:grid-cols-[1fr_1.15fr_1fr_1.25fr]">
+        <div className="grid grid-cols-1 gap-x-8 py-2.5 md:grid-cols-2 md:gap-y-8 lg:grid-cols-[1fr_1.15fr_1fr_1.25fr]">
           <FooterAccordion title="Navigate">
             <ul className="flex flex-col gap-2.5">
               {navLinks.map((l) => (
