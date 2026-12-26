@@ -56,7 +56,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-gold-400/20 bg-[#0F0E0D] text-ivory">
       <div className="section-pad relative z-10 py-[25px]">
         {/* Top Row: Motto left + quick WhatsApp/Project enquiry tag right */}
-        <div className="flex flex-col justify-between gap-8 border-b border-[rgba(212,169,95,0.16)] pb-10 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-[rgba(212,169,95,0.16)] pb-5 lg:flex-row lg:items-end">
           <div className="flex max-w-md flex-col gap-3">
             <Logo size="sm" invert />
             <p className="font-display text-[26px] leading-[1.15] text-white sm:text-[30px]">
@@ -111,7 +111,7 @@ export default function Footer() {
         </div>
 
         {/* Sitemap Grid: 4 columns desktop, crisp + accordions on mobile */}
-        <div className="grid grid-cols-1 gap-x-8 py-8 md:grid-cols-2 md:gap-y-8 lg:grid-cols-[1fr_1.15fr_1fr_1.25fr] lg:py-10">
+        <div className="grid grid-cols-1 gap-x-8 py-5 md:grid-cols-2 md:gap-y-8 lg:grid-cols-[1fr_1.15fr_1fr_1.25fr]">
           <FooterAccordion title="Navigate">
             <ul className="flex flex-col gap-2.5">
               {navLinks.map((l) => (
@@ -198,7 +198,7 @@ export default function Footer() {
 
         {/* Social & Trust Strip */}
         <div className="stitch-divider-x" aria-hidden="true" />
-        <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold-400">
               Connect
@@ -238,7 +238,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright + sharp square back-to-top button */}
-        <div className="flex items-center justify-between gap-4 border-t border-ivory/10 pt-5 pb-6 text-[12px] text-[#f6f0e6b8]">
+        <div className="flex items-center justify-between gap-4 border-t border-ivory/10 py-5 text-[12px] text-[#f6f0e6b8]">
           <span>
             © {year} {brand.name}. All rights reserved.
           </span>
@@ -253,7 +253,7 @@ export default function Footer() {
         </div>
 
         {/* Oversized Maviinci-style edge-to-edge solid pure-white geometric NOVARAV wordmark */}
-        <div className="pt-2 pb-4" aria-hidden="true">
+        <div className="py-2" aria-hidden="true">
           <svg
             viewBox="0 0 182 22"
             fill="none"
