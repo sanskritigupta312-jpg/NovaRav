@@ -60,14 +60,14 @@ for (let i = 0; i < STACK_CARDS.length; i += 2) {
 function ServiceCardItem({ card }) {
   return (
     <article className="chamfer-card group flex h-full flex-col overflow-hidden border border-black/15 bg-white shadow-[0_20px_45px_-22px_rgba(0,0,0,0.28)] transition-colors duration-300 dark:border-ivory/15 dark:bg-[#0F0E0D] dark:shadow-[0_26px_55px_-22px_rgba(0,0,0,0.8)]">
-      {/* Compact graphic visual — object-contain so zero text/edges ever get cropped */}
-      <div className="relative flex aspect-[16/9] max-h-[240px] w-full items-center justify-center overflow-hidden bg-[#060606] sm:max-h-[260px] lg:max-h-[300px]">
+      {/* Full-width edge-to-edge graphic visual with zero black sidebars */}
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#060606]">
         <img
           src={card.image}
           alt={card.alt}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-contain transition-transform duration-700 ease-signature group-hover:scale-[1.03]"
+          className="block h-full w-full object-cover object-center transition-transform duration-700 ease-signature group-hover:scale-[1.03]"
         />
       </div>
 
