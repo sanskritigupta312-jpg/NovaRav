@@ -131,13 +131,13 @@ export default function ServiceDetail() {
       {/* ── Hero Image ── */}
       <div className="section-pad mb-5">
         <RevealOnScroll>
-          <div className="overflow-hidden rounded-2xl border border-charcoal/10 dark:border-ivory/10 h-72 sm:h-96">
+          <div className="mx-auto flex max-w-3xl items-center justify-center overflow-hidden rounded-2xl border border-charcoal/10 bg-white dark:border-ivory/15">
             <img
               src={service.image}
               alt={service.title}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              className="block h-auto max-h-[460px] w-full object-contain"
             />
           </div>
         </RevealOnScroll>

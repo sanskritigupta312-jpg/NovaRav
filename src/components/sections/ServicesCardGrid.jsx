@@ -73,14 +73,13 @@ export default function ServicesCardGrid({ showHeading = true }) {
                   
                   {/* Image */}
                   <div className="relative lg:w-2/5 shrink-0">
-                    <div className="overflow-hidden rounded-2xl border border-white/10 aspect-video lg:aspect-[4/3] shadow-xl">
+                    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-charcoal/10 bg-white shadow-xl dark:border-white/10">
                       <img
                         src={service.image}
                         alt={service.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
                     </div>
                     {/* Price badge on image */}
                     <div className="absolute -bottom-3 left-4 rounded-xl bg-gold-gradient px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-ink font-bold shadow-lg">
